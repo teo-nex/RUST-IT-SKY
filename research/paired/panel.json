@@ -1,0 +1,122 @@
+[
+  {
+    "name": "native-a",
+    "order": [
+      "solo",
+      "swarm"
+    ],
+    "budget": 0,
+    "native_count": 12,
+    "modules": 12,
+    "checks": 24012,
+    "fixture": "c29ca1f90f38fe8b2299e2bd360ca1b5c9c0a7a15913b22c0f83fa17a997011d"
+  },
+  {
+    "name": "native-b",
+    "order": [
+      "swarm",
+      "solo"
+    ],
+    "budget": 0,
+    "native_count": 12,
+    "modules": 12,
+    "checks": 24012,
+    "fixture": "4921ffa04c4cad29ea52b1015dd94e6645053470c1d0ba0800c2586666c3e526"
+  },
+  {
+    "name": "mix-a",
+    "order": [
+      "solo",
+      "swarm"
+    ],
+    "budget": 4,
+    "native_count": 8,
+    "modules": 12,
+    "checks": 16276,
+    "fixture": "6a0b5689453fd18fb64efaa9af2d4d9b1fbac5baf2a68b5de7cc32215743f6c0"
+  },
+  {
+    "name": "mix-b",
+    "order": [
+      "swarm",
+      "solo"
+    ],
+    "budget": 4,
+    "native_count": 8,
+    "modules": 12,
+    "checks": 16276,
+    "fixture": "5d10ce607b85e3cc03214cc31ac507157c8077c9f6c33408da16507d1d20031a"
+  },
+  {
+    "name": "arrays",
+    "order": [
+      "solo",
+      "swarm"
+    ],
+    "budget": 6,
+    "native_count": 0,
+    "modules": 6,
+    "checks": 402,
+    "fixture": "a2976f5d3a0a37d5d3413f2e0cc46b44f15b32cc811f7eae034c832fb3232c46"
+  },
+  {
+    "name": "text",
+    "order": [
+      "swarm",
+      "solo"
+    ],
+    "budget": 6,
+    "native_count": 0,
+    "modules": 6,
+    "checks": 402,
+    "fixture": "ff252260c13cb19a13dc7521c9315f35b64305aeb41e64b561bedc7c2bd18df5"
+  },
+  {
+    "name": "accounts",
+    "order": [
+      "solo",
+      "swarm"
+    ],
+    "budget": 3,
+    "native_count": 0,
+    "modules": 3,
+    "checks": 168,
+    "fixture": "da4de7492d122293d62c4694f475a6fe54a91af9d970f5800fdeb3a9a30e35a7"
+  },
+  {
+    "name": "formula",
+    "order": [
+      "swarm",
+      "solo"
+    ],
+    "budget": 3,
+    "native_count": 0,
+    "modules": 3,
+    "checks": 222,
+    "fixture": "9c924c41adba625a7639e7dd2fc50225c52a1d9f9dde87f1f5c274e8ce76a91b"
+  },
+  {
+    "name": "routes",
+    "order": [
+      "solo",
+      "swarm"
+    ],
+    "budget": 3,
+    "native_count": 0,
+    "modules": 3,
+    "checks": 165,
+    "fixture": "0dd7d0380e0654fb6545174fbe57b1953398a720a5d96486723fe51a6470de3a"
+  },
+  {
+    "name": "rooms",
+    "order": [
+      "swarm",
+      "solo"
+    ],
+    "budget": 3,
+    "native_count": 0,
+    "modules": 3,
+    "checks": 165,
+    "fixture": "dc3798d4b06e86df4a34dec57fb543a5ec807d4b2995cc7370b2b8328f4a4de6"
+  }
+]

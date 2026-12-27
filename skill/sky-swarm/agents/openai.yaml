@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sky Swarm"
+  short_description: "Перенос кода на Rust силами до 64 агентов Terra"
+  default_prompt: "Используй $sky-swarm для переноса проекта на Rust. Подготовь тесты, распараллель независимые модули и проверь интеграцию."

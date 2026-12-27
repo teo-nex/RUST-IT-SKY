@@ -1,0 +1,665 @@
+{
+  "installed_sha256": "b85eefe43ca6a1d5b3e6c029aebc17184668b96191f31a4ce96e9e7c7bf968c2",
+  "cli_probe": {
+    "elapsed_ms": 684,
+    "model_calls": 0,
+    "simultaneous_mcp": 64
+  },
+  "codex_skill": [
+    {
+      "name": "sky-swarm",
+      "enabled": true,
+      "path": "/Users/nexcore/.codex/skills/sky-swarm/SKILL.md",
+      "scope": "user"
+    }
+  ],
+  "runs": {
+    "live": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/5120f43385c0bb705a98f2a612417d740bc77a23f24890d0b20b6465a1b85b0f/run-1798374603560041000",
+      "summary": {
+        "cache_hits": 0,
+        "elapsed_ms": 25708,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 3,
+        "passed": 3,
+        "peak_dispatched": 2,
+        "reported_new_tokens": {
+          "cached_input_tokens": 14332,
+          "input_tokens": 20347,
+          "output_tokens": 453,
+          "reasoning_tokens": 22
+        },
+        "reserved": 3,
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 3,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "clip": {
+          "mode": "new",
+          "state": "passed",
+          "ms": 8840,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-c5210a35a737b78b3563e474/job-1798374603713-1",
+          "request_id": "ss_7980cee0a02bda20dedf0291fa5b7464c06863b553be5cde",
+          "start": 1798374603.714,
+          "end": 1798374611.75,
+          "observed_attempts": 2,
+          "known_tokens": {
+            "cached_input_tokens": 2320,
+            "input_tokens": 4896,
+            "output_tokens": 122
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_tokens": 0
+          },
+          "receipt_sha": "35634de74629fb5f83ac6bbb36c1a35cb2aade737d5ad0138fc5125c738dfda8"
+        },
+        "distance": {
+          "mode": "new",
+          "state": "passed",
+          "ms": 12220,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-8b1f32e0a7197d9f382c532a/job-1798374603710-1",
+          "request_id": "ss_480229ef91696f019aaabece32ea0f076d6cb5e28e83af4d",
+          "start": 1798374603.71,
+          "end": 1798374615.199,
+          "observed_attempts": 3,
+          "known_tokens": {
+            "cached_input_tokens": 4925,
+            "input_tokens": 7618,
+            "output_tokens": 157,
+            "reasoning_tokens": 10
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 2,
+            "input_tokens": 3,
+            "output_tokens": 3,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "d866c2ac35951e9fee3adb2cae71ded3d479ea0531caaf4b4bcaaa9bace650d8"
+        },
+        "intensity": {
+          "mode": "new",
+          "state": "passed",
+          "ms": 13287,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-4213e7b4e4d6f9d01928baf9/job-1798374615853-1",
+          "request_id": "ss_7af153e30f609c693da304914dba70b236f49f73f008e25e",
+          "start": 1798374615.853,
+          "end": 1798374628.498,
+          "observed_attempts": 3,
+          "known_tokens": {
+            "cached_input_tokens": 7087,
+            "input_tokens": 7833,
+            "output_tokens": 174,
+            "reasoning_tokens": 12
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3,
+            "input_tokens": 3,
+            "output_tokens": 3,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "8314eb68ea1d549c67b6611c4b070f80e8fbe9e579e7e86f6a1e4cbe7e3f4169"
+        }
+      },
+      "rust_sha256": {
+        "distance.rs": "dd455d1280a61b2d3544a97343856b2a8ef420f3e72cd346ea2dc387d6bff63c",
+        "intensity.rs": "8c47ece0df3f2c9c5046f42ce27ad44bf6a0b6334bd53282fa466b99de441d95",
+        "accept_distance.rs": "a21d39e94a38c52639f61eb65121ce93625d8d29c5c3bfc97ab7eb37282e9cea",
+        "lib.rs": "79e67d7a1a7daa54b327743dfb361f85d523a87dda7c4ae48330a1e5c8d4883b",
+        "accept_intensity.rs": "17b309fba37335223aacc5a58a55a5768b2bb6cf2a30ee21fc1191aeb23d52d2",
+        "clip.rs": "828bdb4b99451779d3353b195c4530798d1a6570c8ef1f2becfdfb4f0d37b648",
+        "accept_clip.rs": "4a27d9ceeb4d2176ba951aaa292646319b3cfae00a16db4b098a5aae64eb074c"
+      }
+    },
+    "packed": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/5120f43385c0bb705a98f2a612417d740bc77a23f24890d0b20b6465a1b85b0f/run-1798374923961107000",
+      "summary": {
+        "cache_hits": 0,
+        "elapsed_ms": 23445,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 1,
+        "observed_new_attempts": 4,
+        "pack": 3,
+        "passed": 3,
+        "peak_dispatched": 1,
+        "reported_attempts_by_counter": {
+          "cached_input_tokens": 3,
+          "input_tokens": 4,
+          "output_tokens": 4,
+          "reasoning_tokens": 2
+        },
+        "reported_new_tokens": {
+          "cached_input_tokens": 8623,
+          "input_tokens": 11870,
+          "output_tokens": 358,
+          "reasoning_tokens": 41
+        },
+        "reserved": 1,
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 3,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "clip+distance+intensity": {
+          "mode": "new",
+          "state": "passed",
+          "ms": 23325,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-8e730e65c9d5ba7e24dcbe28/job-1798374924102-1",
+          "request_id": "ss_a17d98c56f3b6bd5708b83f5d8ce0c7421ece64945db75ba",
+          "start": 1798374924.102,
+          "end": 1798374947.104,
+          "observed_attempts": 4,
+          "known_tokens": {
+            "cached_input_tokens": 8623,
+            "input_tokens": 11870,
+            "output_tokens": 358,
+            "reasoning_tokens": 41
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3,
+            "input_tokens": 4,
+            "output_tokens": 4,
+            "reasoning_tokens": 2
+          },
+          "receipt_sha": "977ea6e7c108ff84afce08ddbf96f2f33eb65035261ac38c6017990f0c221bea"
+        }
+      },
+      "rust_sha256": {
+        "distance.rs": "dd455d1280a61b2d3544a97343856b2a8ef420f3e72cd346ea2dc387d6bff63c",
+        "intensity.rs": "8c47ece0df3f2c9c5046f42ce27ad44bf6a0b6334bd53282fa466b99de441d95",
+        "accept_distance.rs": "a21d39e94a38c52639f61eb65121ce93625d8d29c5c3bfc97ab7eb37282e9cea",
+        "lib.rs": "79e67d7a1a7daa54b327743dfb361f85d523a87dda7c4ae48330a1e5c8d4883b",
+        "accept_intensity.rs": "17b309fba37335223aacc5a58a55a5768b2bb6cf2a30ee21fc1191aeb23d52d2",
+        "clip.rs": "828bdb4b99451779d3353b195c4530798d1a6570c8ef1f2becfdfb4f0d37b648",
+        "accept_clip.rs": "4a27d9ceeb4d2176ba951aaa292646319b3cfae00a16db4b098a5aae64eb074c"
+      }
+    },
+    "reverse": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/4a4e9b7ece5e3659898a000f10251d312510c8224bf7d177767a2c179f3e8e53/run-1798374837083350000",
+      "summary": {
+        "cache_hits": 0,
+        "elapsed_ms": 10545,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 1,
+        "passed": 1,
+        "peak_dispatched": 1,
+        "reported_new_tokens": {
+          "cached_input_tokens": 2352,
+          "input_tokens": 5468,
+          "output_tokens": 219,
+          "reasoning_tokens": 19
+        },
+        "reserved": 1,
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 1,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "signals": {
+          "mode": "new",
+          "state": "passed",
+          "ms": 10425,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-d2b6a458b897bd491099f1ae/job-1798374837209-1",
+          "request_id": "ss_0571b53f93bdc4faa4e6f0e20ba7d9eb0439160a9fa3ba88",
+          "start": 1798374837.21,
+          "end": 1798374847.292,
+          "observed_attempts": 2,
+          "known_tokens": {
+            "cached_input_tokens": 2352,
+            "input_tokens": 5468,
+            "output_tokens": 219,
+            "reasoning_tokens": 19
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "63a775f951a11cb14093da1b2050e35c5f9d778a87be54554486484e9f1640b0"
+        }
+      },
+      "rust_sha256": {
+        "lib.rs": "dc0c52c3d8e53ab62363419db5b03046deaef11c004a14897276c960de553858",
+        "signals.rs": "1f6b84d4137630626bcac7e06218c4951c94b5ff40d8709890123829ced2ea6c",
+        "accept_signals.rs": "bf86e3d59cef96367e83052f224cb33d87ab7e30009745acc4975d50825e2f46"
+      }
+    },
+    "recover": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/4a4e9b7ece5e3659898a000f10251d312510c8224bf7d177767a2c179f3e8e53/run-1798374858654256000",
+      "summary": {
+        "cache_hits": 0,
+        "elapsed_ms": 316,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 0,
+        "passed": 1,
+        "peak_dispatched": 1,
+        "reported_new_tokens": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reserved": 0,
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 1,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "signals": {
+          "mode": "recovery",
+          "state": "passed",
+          "ms": 178,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-d2b6a458b897bd491099f1ae/job-1798374837209-1",
+          "request_id": "ss_0571b53f93bdc4faa4e6f0e20ba7d9eb0439160a9fa3ba88",
+          "start": 1798374837.21,
+          "end": 1798374847.292,
+          "observed_attempts": 2,
+          "known_tokens": {
+            "cached_input_tokens": 2352,
+            "input_tokens": 5468,
+            "output_tokens": 219,
+            "reasoning_tokens": 19
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "63a775f951a11cb14093da1b2050e35c5f9d778a87be54554486484e9f1640b0"
+        }
+      },
+      "rust_sha256": {
+        "lib.rs": "dc0c52c3d8e53ab62363419db5b03046deaef11c004a14897276c960de553858",
+        "signals.rs": "1f6b84d4137630626bcac7e06218c4951c94b5ff40d8709890123829ced2ea6c",
+        "accept_signals.rs": "bf86e3d59cef96367e83052f224cb33d87ab7e30009745acc4975d50825e2f46"
+      }
+    },
+    "cache-final": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/5120f43385c0bb705a98f2a612417d740bc77a23f24890d0b20b6465a1b85b0f/run-1798375065851605000",
+      "summary": {
+        "cache_hits": 3,
+        "elapsed_ms": 405,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 0,
+        "observed_new_attempts": 0,
+        "pack": 1,
+        "passed": 3,
+        "peak_dispatched": 2,
+        "recovered": 0,
+        "reported_attempts_by_counter": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reported_new_tokens": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reserved": 0,
+        "run": "/Users/nexcore/.local/state/sky-swarm/5120f43385c0bb705a98f2a612417d740bc77a23f24890d0b20b6465a1b85b0f/run-1798375065851605000",
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 3,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "clip": {
+          "mode": "cache",
+          "state": "passed",
+          "ms": 126,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-c5210a35a737b78b3563e474/job-1798374603713-1",
+          "request_id": "ss_7980cee0a02bda20dedf0291fa5b7464c06863b553be5cde",
+          "start": 1798374603.714,
+          "end": 1798374611.75,
+          "observed_attempts": 2,
+          "known_tokens": {
+            "cached_input_tokens": 2320,
+            "input_tokens": 4896,
+            "output_tokens": 122
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_tokens": 0
+          },
+          "receipt_sha": "35634de74629fb5f83ac6bbb36c1a35cb2aade737d5ad0138fc5125c738dfda8"
+        },
+        "distance": {
+          "mode": "cache",
+          "state": "passed",
+          "ms": 127,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-8b1f32e0a7197d9f382c532a/job-1798374603710-1",
+          "request_id": "ss_480229ef91696f019aaabece32ea0f076d6cb5e28e83af4d",
+          "start": 1798374603.71,
+          "end": 1798374615.199,
+          "observed_attempts": 3,
+          "known_tokens": {
+            "cached_input_tokens": 4925,
+            "input_tokens": 7618,
+            "output_tokens": 157,
+            "reasoning_tokens": 10
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 2,
+            "input_tokens": 3,
+            "output_tokens": 3,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "d866c2ac35951e9fee3adb2cae71ded3d479ea0531caaf4b4bcaaa9bace650d8"
+        },
+        "intensity": {
+          "mode": "cache",
+          "state": "passed",
+          "ms": 113,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-4213e7b4e4d6f9d01928baf9/job-1798374615853-1",
+          "request_id": "ss_7af153e30f609c693da304914dba70b236f49f73f008e25e",
+          "start": 1798374615.853,
+          "end": 1798374628.498,
+          "observed_attempts": 3,
+          "known_tokens": {
+            "cached_input_tokens": 7087,
+            "input_tokens": 7833,
+            "output_tokens": 174,
+            "reasoning_tokens": 12
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3,
+            "input_tokens": 3,
+            "output_tokens": 3,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "8314eb68ea1d549c67b6611c4b070f80e8fbe9e579e7e86f6a1e4cbe7e3f4169"
+        }
+      },
+      "rust_sha256": {
+        "distance.rs": "dd455d1280a61b2d3544a97343856b2a8ef420f3e72cd346ea2dc387d6bff63c",
+        "intensity.rs": "8c47ece0df3f2c9c5046f42ce27ad44bf6a0b6334bd53282fa466b99de441d95",
+        "accept_distance.rs": "a21d39e94a38c52639f61eb65121ce93625d8d29c5c3bfc97ab7eb37282e9cea",
+        "lib.rs": "79e67d7a1a7daa54b327743dfb361f85d523a87dda7c4ae48330a1e5c8d4883b",
+        "accept_intensity.rs": "17b309fba37335223aacc5a58a55a5768b2bb6cf2a30ee21fc1191aeb23d52d2",
+        "clip.rs": "828bdb4b99451779d3353b195c4530798d1a6570c8ef1f2becfdfb4f0d37b648",
+        "accept_clip.rs": "4a27d9ceeb4d2176ba951aaa292646319b3cfae00a16db4b098a5aae64eb074c"
+      }
+    },
+    "cache-pack-final": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/5120f43385c0bb705a98f2a612417d740bc77a23f24890d0b20b6465a1b85b0f/run-1798375066365618000",
+      "summary": {
+        "cache_hits": 1,
+        "elapsed_ms": 251,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 0,
+        "observed_new_attempts": 0,
+        "pack": 3,
+        "passed": 3,
+        "peak_dispatched": 1,
+        "recovered": 0,
+        "reported_attempts_by_counter": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reported_new_tokens": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reserved": 0,
+        "run": "/Users/nexcore/.local/state/sky-swarm/5120f43385c0bb705a98f2a612417d740bc77a23f24890d0b20b6465a1b85b0f/run-1798375066365618000",
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 3,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "clip+distance+intensity": {
+          "mode": "cache",
+          "state": "passed",
+          "ms": 107,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-8e730e65c9d5ba7e24dcbe28/job-1798374924102-1",
+          "request_id": "ss_a17d98c56f3b6bd5708b83f5d8ce0c7421ece64945db75ba",
+          "start": 1798374924.102,
+          "end": 1798374947.104,
+          "observed_attempts": 4,
+          "known_tokens": {
+            "cached_input_tokens": 8623,
+            "input_tokens": 11870,
+            "output_tokens": 358,
+            "reasoning_tokens": 41
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 3,
+            "input_tokens": 4,
+            "output_tokens": 4,
+            "reasoning_tokens": 2
+          },
+          "receipt_sha": "977ea6e7c108ff84afce08ddbf96f2f33eb65035261ac38c6017990f0c221bea"
+        }
+      },
+      "rust_sha256": {
+        "distance.rs": "dd455d1280a61b2d3544a97343856b2a8ef420f3e72cd346ea2dc387d6bff63c",
+        "intensity.rs": "8c47ece0df3f2c9c5046f42ce27ad44bf6a0b6334bd53282fa466b99de441d95",
+        "accept_distance.rs": "a21d39e94a38c52639f61eb65121ce93625d8d29c5c3bfc97ab7eb37282e9cea",
+        "lib.rs": "79e67d7a1a7daa54b327743dfb361f85d523a87dda7c4ae48330a1e5c8d4883b",
+        "accept_intensity.rs": "17b309fba37335223aacc5a58a55a5768b2bb6cf2a30ee21fc1191aeb23d52d2",
+        "clip.rs": "828bdb4b99451779d3353b195c4530798d1a6570c8ef1f2becfdfb4f0d37b648",
+        "accept_clip.rs": "4a27d9ceeb4d2176ba951aaa292646319b3cfae00a16db4b098a5aae64eb074c"
+      }
+    },
+    "reverse-final": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/4a4e9b7ece5e3659898a000f10251d312510c8224bf7d177767a2c179f3e8e53/run-1798375066749419000",
+      "summary": {
+        "cache_hits": 1,
+        "elapsed_ms": 253,
+        "error": null,
+        "integrated": true,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 0,
+        "observed_new_attempts": 0,
+        "pack": 1,
+        "passed": 1,
+        "peak_dispatched": 1,
+        "recovered": 0,
+        "reported_attempts_by_counter": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reported_new_tokens": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reserved": 0,
+        "run": "/Users/nexcore/.local/state/sky-swarm/4a4e9b7ece5e3659898a000f10251d312510c8224bf7d177767a2c179f3e8e53/run-1798375066749419000",
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 1,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "signals": {
+          "mode": "cache",
+          "state": "passed",
+          "ms": 109,
+          "model": "codex/gpt-6.1-terra",
+          "evidence": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-d2b6a458b897bd491099f1ae/job-1798374837209-1",
+          "request_id": "ss_0571b53f93bdc4faa4e6f0e20ba7d9eb0439160a9fa3ba88",
+          "start": 1798374837.21,
+          "end": 1798374847.292,
+          "observed_attempts": 2,
+          "known_tokens": {
+            "cached_input_tokens": 2352,
+            "input_tokens": 5468,
+            "output_tokens": 219,
+            "reasoning_tokens": 19
+          },
+          "usage_counts": {
+            "cache_write_12h_tokens": 0,
+            "cache_write_30m_tokens": 0,
+            "cache_write_tokens": 0,
+            "cached_input_tokens": 1,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_tokens": 1
+          },
+          "receipt_sha": "63a775f951a11cb14093da1b2050e35c5f9d778a87be54554486484e9f1640b0"
+        }
+      },
+      "rust_sha256": {
+        "lib.rs": "dc0c52c3d8e53ab62363419db5b03046deaef11c004a14897276c960de553858",
+        "signals.rs": "1f6b84d4137630626bcac7e06218c4951c94b5ff40d8709890123829ced2ea6c",
+        "accept_signals.rs": "bf86e3d59cef96367e83052f224cb33d87ab7e30009745acc4975d50825e2f46"
+      }
+    },
+    "zero": {
+      "path": "/Users/nexcore/.local/state/sky-swarm/474d817dad85d70125adbbcffa96f8167cacedeac5fc26645351af0f015c18d6/run-1798375163361161000",
+      "summary": {
+        "cache_hits": 0,
+        "elapsed_ms": 0,
+        "error": "incomplete modules",
+        "integrated": false,
+        "model": "codex/gpt-6.1-terra",
+        "new_delegations": 0,
+        "observed_new_attempts": 0,
+        "pack": 1,
+        "passed": 0,
+        "peak_dispatched": 2,
+        "recovered": 0,
+        "reported_attempts_by_counter": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reported_new_tokens": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "reserved": 0,
+        "run": "/Users/nexcore/.local/state/sky-swarm/474d817dad85d70125adbbcffa96f8167cacedeac5fc26645351af0f015c18d6/run-1798375163361161000",
+        "sky": "0.1.0-beta.5.0.10",
+        "total": 3,
+        "usage_incomplete": 0
+      },
+      "batches": {
+        "clip": {
+          "state": "failed",
+          "ms": 0,
+          "request_id": "ss_7980cee0a02bda20dedf0291fa5b7464c06863b553be5cde",
+          "error": "new delegation budget exhausted"
+        },
+        "distance": {
+          "state": "failed",
+          "ms": 0,
+          "request_id": "ss_480229ef91696f019aaabece32ea0f076d6cb5e28e83af4d",
+          "error": "new delegation budget exhausted"
+        },
+        "intensity": {
+          "state": "blocked"
+        }
+      },
+      "rust_sha256": {}
+    },
+    "pilot": {
+      "request_id": "swarm_pilot_clip_01",
+      "state": "FAILED",
+      "evidence_directory": "/Users/nexcore/.local/share/sky-codex-5.0.10/runs/agent-54c1641924d13faf747068e8/job-1798374278160-1",
+      "usage": {
+        "cache_write_12h_tokens": null,
+        "cache_write_30m_tokens": null,
+        "cache_write_tokens": null,
+        "cached_input_tokens": null,
+        "estimated_attempts": 0,
+        "input_tokens": 14109,
+        "known_tokens": {
+          "cached_input_tokens": 10847,
+          "input_tokens": 14109,
+          "output_tokens": 327,
+          "reasoning_tokens": 68
+        },
+        "observed_attempts": 5,
+        "output_tokens": 327,
+        "reasoning_tokens": null,
+        "reported_attempts": 5,
+        "state": "complete",
+        "unknown_usage_attempts": 0,
+        "usage_counts": {
+          "cache_write_12h_tokens": 0,
+          "cache_write_30m_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_input_tokens": 4,
+          "input_tokens": 5,
+          "output_tokens": 5,
+          "reasoning_tokens": 4
+        },
+        "usage_evidence": "reported"
+      },
+      "error": "BLOCKED",
+      "model": "codex/gpt-6.1-terra"
+    }
+  }
+}

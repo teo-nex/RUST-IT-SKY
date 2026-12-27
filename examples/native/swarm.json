@@ -1,0 +1,1 @@
+{"jobs":[{"id":"signals","read":["scale.json","clip.json"],"api":"pub fn scale(x: i32) -> i32 from ARM64 assembly and pub fn clip(n: i64) -> u8 from the JS function. Both are pure integer functions."}]}

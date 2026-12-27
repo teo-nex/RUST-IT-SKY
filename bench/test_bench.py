@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import heavy
 import report
 import run
 
@@ -39,6 +40,37 @@ class Bench(unittest.TestCase):
             altered = root / "extra" / "holdout" / "nearest_span.rs"
             altered.write_text("")
             self.assertEqual(run.different_fixture("extra", root / "extra"), altered)
+
+    def test_heavy_revision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "original", Path(tmp) / "revised"
+            heavy.generate(a)
+            heavy.generate(b, revise=True)
+            self.assertEqual(
+                sum(json.loads((a / "counts.json").read_text()).values()), 696
+            )
+            self.assertEqual(
+                sum(json.loads((b / "counts.json").read_text()).values()), 720
+            )
+            changed = {
+                str(f.relative_to(a))
+                for f in a.rglob("*")
+                if f.is_file() and f.read_bytes() != (b / f.relative_to(a)).read_bytes()
+            }
+            self.assertEqual(
+                changed,
+                {
+                    "inputs/lex.py",
+                    "holdout/lex.rs",
+                    "holdout/postfix.rs",
+                    "holdout/evaluate.rs",
+                    "counts.json",
+                },
+            )
+            self.assertIn(
+                'Some(-3); assert_eq!(crate::evaluate::evaluate("-7÷3"), expected);',
+                (b / "holdout/evaluate.rs").read_text(),
+            )
 
     def test_peak(self):
         self.assertEqual(report.concurrency([(0, 2), (2, 5), (5, 5)]), (1, 5))

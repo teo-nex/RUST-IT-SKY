@@ -136,6 +136,7 @@ fn budget_zero_cannot_start_model() {
         base: t.path().into(),
         version: "fixture".into(),
         budget: 0,
+        api_only: false,
         spent: 0.into(),
     };
     let mut row = json!({});
@@ -244,4 +245,37 @@ fn format_final_harness_preserves_owned_modules() {
     assert_eq!(suite["a.rs"], "pub fn f()->i32{1}");
     assert_eq!(suite["Cargo.toml"], check::MANIFEST);
     check::verify(&suite, &["a".into()]).unwrap();
+}
+
+#[test]
+fn interface_skips_transitive_bodies_but_real_code_is_tested() {
+    let dir = fixture(json!([
+        job("base", &[]),
+        job("middle", &["base"]),
+        job("top", &["middle"])
+    ]));
+    let plan = load(&dir).unwrap();
+    let ids = vec!["top".to_owned()];
+    let mut deps = Files::from([
+        ("base".into(), "pub fn f()->u32{42}".into()),
+        ("middle".into(), "pub fn f()->u32{crate::base::f()}".into()),
+    ]);
+    let (stubs, contract) = interface::direct(&plan, &ids, &deps).unwrap();
+    assert_eq!(stubs.keys().collect::<Vec<_>>(), ["middle"]);
+    assert!(!contract.contains("base") && !stubs["middle"].contains("base"));
+    let run = |real: &Files| {
+        let mut files = plan.suite(real, &ids);
+        files.insert(
+            "top.rs".into(),
+            "pub fn f()->u32{crate::middle::f()}".into(),
+        );
+        check::verify(&files, &ids)
+    };
+    run(&deps).unwrap();
+    deps.insert("middle".into(), "pub fn f()->u32{0}".into());
+    assert_eq!(
+        interface::direct(&plan, &ids, &deps).unwrap(),
+        (stubs, contract)
+    );
+    assert!(run(&deps).is_err());
 }

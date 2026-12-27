@@ -1,7 +1,9 @@
 mod check;
+mod interface;
 mod meter;
 mod plan;
 mod pool;
+mod repair;
 mod reverse;
 mod sky;
 mod worker;
@@ -45,7 +47,7 @@ fn probe(count: usize) -> Result<()> {
     );
     Ok(())
 }
-const HELP: &str = "sky-swarm reverse native FILE SYMBOL | reverse js APP_DIR PATH FUNCTION\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--jobs 64] [--pack 1..8]\nRun from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
+const HELP: &str = "sky-swarm reverse native FILE SYMBOL | reverse js APP_DIR PATH FUNCTION\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api] [--jobs 64] [--pack 1..8]\nRun from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
 fn state_dir() -> Result<PathBuf> {
     let root = env::current_dir()?.canonicalize()?;
     Ok(PathBuf::from(env::var_os("HOME").context("HOME")?)
@@ -86,7 +88,7 @@ fn main() -> Result<()> {
             pair.len() == 2
                 && ((pair[0] == "--jobs" && cmd != "plan")
                     || (pair[0] == "--pack" && cmd != "probe")
-                    || (pair[0] == "--budget" && cmd == "run"))
+                    || (matches!(pair[0].as_str(), "--budget" | "--deps") && cmd == "run"))
                 && args.iter().filter(|v| *v == &pair[0]).count() == 1,
             "{HELP}"
         );
@@ -109,6 +111,12 @@ fn main() -> Result<()> {
     }
     let budget = number(&args, "--budget", usize::MAX)?;
     ensure!(budget <= 4096, "explicit --budget 0..4096 required");
+    let dep_policy = args
+        .windows(2)
+        .find(|p| p[0] == "--deps")
+        .map(|p| p[1].as_str())
+        .unwrap_or("full");
+    ensure!(matches!(dep_policy, "full" | "api"), "--deps full|api");
     let (base, version) = sky::installation()?;
     check::preflight()?;
     let state = state_dir()?;
@@ -131,6 +139,7 @@ fn main() -> Result<()> {
         base,
         version,
         budget,
+        api_only: dep_policy == "api",
         spent: 0.into(),
     };
     let t = Instant::now();
@@ -187,7 +196,7 @@ fn main() -> Result<()> {
     }
     let summary = json!({
         "run":run,"model":sky::MODEL,"sky":engine.version,
-        "elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
+        "deps":dep_policy,"elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
         "cache_hits":result.records.values().filter(|r|r["mode"]=="cache" && r["state"]=="passed").count(),
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),

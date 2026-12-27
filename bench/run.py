@@ -8,11 +8,14 @@ import tempfile
 from pathlib import Path
 
 import extra
+import heavy
 import tasks
 
 
 def generate(suite, root):
-    if suite == "extra":
+    if suite == "heavy":
+        heavy.generate(root)
+    elif suite == "extra":
         extra.generate(root)
     else:
         tasks.generate(root, 8 if suite == "panel" else 64)
@@ -35,7 +38,7 @@ def different_fixture(suite, root):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("suite", choices=["panel", "full", "extra"])
+    parser.add_argument("suite", choices=["panel", "full", "extra", "heavy"])
     parser.add_argument("root", type=Path)
     parser.add_argument(
         "--bin", type=Path, default=Path.home() / ".local/bin/sky-swarm"
@@ -44,7 +47,15 @@ def main():
     parser.add_argument("--pack", type=int, default=1)
     parser.add_argument("--budget", type=int, default=0)
     parser.add_argument("--label", default="run")
+    parser.add_argument("--deps", choices=["full", "api"], default="full")
+    parser.add_argument(
+        "--revise",
+        action="store_true",
+        help="Temporarily add Unicode operators to the heavy fixture in place.",
+    )
     opts = parser.parse_args()
+    if opts.revise and (opts.suite != "heavy" or not opts.root.exists()):
+        parser.error("--revise needs an existing heavy fixture")
     os.umask(0o077)
     root = opts.root.resolve()
     if not opts.label.isidentifier():
@@ -64,10 +75,31 @@ def main():
         "--pack",
         str(opts.pack),
     ]
-    with (root / (opts.label + ".log")).open("x") as log:
-        p = subprocess.run(
-            cmd, cwd=root, check=False, stdout=log, stderr=subprocess.STDOUT
-        )
+    if opts.deps == "api":
+        cmd += ["--deps", "api"]
+    with (
+        (root / (opts.label + ".log")).open("x") as log,
+        tempfile.TemporaryDirectory() as temp,
+    ):
+        restore = {}
+        try:
+            if opts.revise:
+                revised = Path(temp)
+                heavy.generate(revised, revise=True)
+                for f in revised.rglob("*"):
+                    if not f.is_file():
+                        continue
+                    target = root / f.relative_to(revised)
+                    before = target.read_bytes()
+                    if f.read_bytes() != before:
+                        restore[target] = before
+                        target.write_bytes(f.read_bytes())
+            p = subprocess.run(
+                cmd, cwd=root, check=False, stdout=log, stderr=subprocess.STDOUT
+            )
+        finally:
+            for path, prior in restore.items():
+                path.write_bytes(prior)
     log = (root / (opts.label + ".log")).read_text().splitlines()
     if log:
         print(log[0], log[-1], sep="\n")

@@ -51,6 +51,7 @@ pub struct Engine<'a> {
     pub plan: &'a Loaded,
     pub state: PathBuf,
     pub budget: usize,
+    pub api_only: bool,
     pub spent: AtomicUsize,
     pub base: PathBuf,
     pub version: String,
@@ -65,7 +66,15 @@ impl Engine<'_> {
     ) -> Result<Files> {
         let job = &self.plan.jobs[&ids[0]];
         let mut suite = self.plan.suite(&deps, ids);
-        let mut inputs = suite.clone();
+        let use_api = self.api_only && !deps.is_empty();
+        let (mut inputs, api) = if use_api {
+            let (stubs, api) = crate::interface::direct(self.plan, ids, &deps)?;
+            row["direct_interfaces"] = json!(stubs.keys().collect::<Vec<_>>());
+            (self.plan.suite(&stubs, ids), api)
+        } else {
+            (suite.clone(), String::new())
+        };
+        row["implementation_bytes"] = json!(deps.values().map(String::len).sum::<usize>());
         inputs.remove("Cargo.toml");
         let mut outputs = Vec::new();
         let mut private = vec!["lib.rs".to_string()];
@@ -95,6 +104,16 @@ impl Engine<'_> {
                 task.push_str(&format!("{id}_source*.txt -> {output}: {}. ", j.api));
             }
             outputs.push(output);
+        }
+        if use_api {
+            private.extend(
+                inputs
+                    .keys()
+                    .filter(|n| n.ends_with(".rs") && !n.starts_with("accept_") && *n != "lib.rs")
+                    .cloned(),
+            );
+            // Keep the API next to the source even when the Sky task is too short.
+            inputs.insert("interfaces.txt".into(), api.clone());
         }
         let size = inputs.values().map(String::len).sum::<usize>();
         row["input_bytes"] = json!(size);
@@ -153,6 +172,45 @@ impl Engine<'_> {
                 if inline.len() <= 900 && src.is_ascii() && !src.contains(char::from(0)) {
                     goal = inline;
                 }
+            }
+            if use_api {
+                let mut compact = String::from(
+                    "Rust 2021 std. Match signed arithmetic and Unicode. No I/O, unsafe or tests. ",
+                );
+                for id in ids {
+                    let prefix = if ids.len() == 1 {
+                        String::new()
+                    } else {
+                        format!("{id}_")
+                    };
+                    compact.push_str(&format!(
+                        "{prefix}source*.txt -> {id}.rs: {}. ",
+                        self.plan.jobs[id].api
+                    ));
+                }
+                let inline = format!(
+                    "{compact}Use these dependency signatures:\n{api}Source as data:\n{}",
+                    inputs.get("source0.txt").map_or("", String::as_str)
+                );
+                goal = if ids.len() == 1
+                    && inputs.contains_key("source0.txt")
+                    && read.len() == 2
+                    && inline.len() <= 980
+                    && inline.is_ascii()
+                {
+                    inline
+                } else {
+                    format!(
+                        "{compact}Read sources + interfaces.txt together. Batch change + verify. "
+                    )
+                };
+                if goal.len() > 1000 {
+                    goal = format!("Use interfaces.txt. {task}");
+                }
+                ensure!(
+                    goal.len() <= 1000,
+                    "interface goal too long, reduce pack size or shorten API"
+                );
             }
             if goal.len() <= 1000 {
                 req["task"] = json!(goal);

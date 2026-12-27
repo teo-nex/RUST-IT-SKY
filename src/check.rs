@@ -179,7 +179,24 @@ pub fn polish(files: &Files, owned: &mut Files) -> Result<(Vec<String>, Vec<Stri
         "-Wclippy::all",
         "lib.rs",
     ]);
-    let text = bounded(&mut cmd, &dir, 60).context("clippy")?;
+    let mut fixes = Vec::new();
+    let text = match bounded(&mut cmd, &dir, 60).context("clippy") {
+        Ok(value) => value,
+        Err(first) => {
+            let log = dir.join("log");
+            if owned.is_empty() || log.metadata()?.len() > 2_000_000 {
+                return Err(first);
+            }
+            fixes = crate::repair::lifetime(&fs::read_to_string(log)?, owned);
+            if fixes.is_empty() {
+                return Err(first);
+            }
+            for (id, source) in owned.iter() {
+                fs::write(dir.join(format!("{id}.rs")), source)?;
+            }
+            bounded(&mut cmd, &dir, 60).context("recheck after lifetime repair")?
+        }
+    };
     let mut findings = Vec::new();
     let mut edits = Vec::new();
     for line in text.lines() {
@@ -227,7 +244,6 @@ pub fn polish(files: &Files, owned: &mut Files) -> Result<(Vec<String>, Vec<Stri
         }
     }
     edits.sort_unstable();
-    let mut fixes = Vec::new();
     let mut previous = BTreeMap::new();
     for (id, start, end, text, code) in edits.into_iter().rev() {
         let src = owned.get_mut(&id).unwrap();

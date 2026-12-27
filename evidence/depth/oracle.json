@@ -1,0 +1,152 @@
+{
+  "first": {
+    "records": {
+      "changed": 2,
+      "tested": 60
+    },
+    "transfers": {
+      "changed": 2,
+      "tested": 60
+    },
+    "settle": {
+      "changed": 2,
+      "tested": 60
+    },
+    "lex": {
+      "changed": 3,
+      "tested": 82
+    },
+    "postfix": {
+      "changed": 3,
+      "tested": 82
+    },
+    "evaluate": {
+      "changed": 2,
+      "tested": 82
+    },
+    "services": {
+      "changed": 2,
+      "tested": 58
+    },
+    "arrivals": {
+      "changed": 2,
+      "tested": 58
+    },
+    "risk": {
+      "changed": 2,
+      "tested": 58
+    },
+    "bookings": {
+      "changed": 1,
+      "tested": 59
+    },
+    "shortlist": {
+      "changed": 1,
+      "tested": 59
+    },
+    "occupancy": {
+      "changed": 1,
+      "tested": 59
+    }
+  },
+  "middle": {
+    "records": {
+      "changed": 0,
+      "tested": 60
+    },
+    "transfers": {
+      "changed": 2,
+      "tested": 60
+    },
+    "settle": {
+      "changed": 2,
+      "tested": 60
+    },
+    "lex": {
+      "changed": 0,
+      "tested": 82
+    },
+    "postfix": {
+      "changed": 4,
+      "tested": 82
+    },
+    "evaluate": {
+      "changed": 4,
+      "tested": 82
+    },
+    "services": {
+      "changed": 0,
+      "tested": 58
+    },
+    "arrivals": {
+      "changed": 2,
+      "tested": 58
+    },
+    "risk": {
+      "changed": 1,
+      "tested": 58
+    },
+    "bookings": {
+      "changed": 0,
+      "tested": 59
+    },
+    "shortlist": {
+      "changed": 33,
+      "tested": 59
+    },
+    "occupancy": {
+      "changed": 31,
+      "tested": 59
+    }
+  },
+  "last": {
+    "records": {
+      "changed": 0,
+      "tested": 60
+    },
+    "transfers": {
+      "changed": 0,
+      "tested": 60
+    },
+    "settle": {
+      "changed": 38,
+      "tested": 60
+    },
+    "lex": {
+      "changed": 0,
+      "tested": 82
+    },
+    "postfix": {
+      "changed": 0,
+      "tested": 82
+    },
+    "evaluate": {
+      "changed": 3,
+      "tested": 82
+    },
+    "services": {
+      "changed": 0,
+      "tested": 58
+    },
+    "arrivals": {
+      "changed": 0,
+      "tested": 58
+    },
+    "risk": {
+      "changed": 44,
+      "tested": 58
+    },
+    "bookings": {
+      "changed": 0,
+      "tested": 59
+    },
+    "shortlist": {
+      "changed": 0,
+      "tested": 59
+    },
+    "occupancy": {
+      "changed": 31,
+      "tested": 59
+    }
+  }
+}

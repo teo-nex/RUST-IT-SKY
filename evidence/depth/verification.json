@@ -1,0 +1,138 @@
+{
+  "binary_sha256": "ef4f594c61c7f13754af9ce517febec4ccfee15410c3fc136633647f08c09bef",
+  "baseline": {
+    "a1": {
+      "passed": 12,
+      "hits": 12,
+      "new": 0
+    },
+    "a2": {
+      "passed": 12,
+      "hits": 12,
+      "new": 0
+    },
+    "b1": {
+      "passed": 12,
+      "hits": 12,
+      "new": 0
+    },
+    "b2": {
+      "passed": 12,
+      "hits": 12,
+      "new": 0
+    }
+  },
+  "failed_checks": {
+    "first_b1_bookings": {
+      "error": "TOOL_FAILED",
+      "checks": [
+        {
+          "backend_ok": false,
+          "exit_code": null,
+          "timed_out": null,
+          "integrity_ok": true
+        }
+      ]
+    },
+    "first_b1_lex": {
+      "error": "TOOL_FAILED",
+      "checks": [
+        {
+          "backend_ok": false,
+          "exit_code": null,
+          "timed_out": null,
+          "integrity_ok": true
+        }
+      ]
+    },
+    "first_b1_records": {
+      "error": "TOOL_FAILED",
+      "checks": [
+        {
+          "backend_ok": false,
+          "exit_code": null,
+          "timed_out": null,
+          "integrity_ok": true
+        }
+      ]
+    },
+    "first_b1_services": {
+      "error": "TOOL_FAILED",
+      "checks": [
+        {
+          "backend_ok": false,
+          "exit_code": null,
+          "timed_out": null,
+          "integrity_ok": true
+        }
+      ]
+    }
+  },
+  "completed": {
+    "first_a1": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "first_b2": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "first_a2": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "middle_a1": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "middle_b1": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "middle_b2": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "middle_a2": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "last_a1": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "last_b1": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": [
+        "evaluate.rs:25 clippy::needless_borrows_for_generic_args"
+      ]
+    },
+    "last_b2": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    },
+    "last_a2": {
+      "verified_files": 26,
+      "test_modules": 12,
+      "clippy": []
+    }
+  },
+  "verified_scopes": 72,
+  "preflight_interruption": {
+    "before": "first_b2",
+    "cause": "sandbox-exec could not find rustc",
+    "before_delegation": true,
+    "new": 0
+  },
+  "unique_receipts": 72
+}

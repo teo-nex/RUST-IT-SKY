@@ -1,5 +1,7 @@
 # RUST IT SKY
 
+[Исследование стоимости повторных правок](research/depth/README.md) · [Готовый пост](research/depth/POST.txt) · [Карточки](research/depth/RUST-IT-SKY.pdf)
+
 **Sky Swarm v0.3.0** · [Тяжёлые задачи и повторные правки](HEAVY.md) · [Сводка эксперимента](evidence/v03/comparison.json)
 
 **v0.2.0** · [Бенчмарк 64 потоков и затраты](BENCHMARK.md) · [Результаты по запросам](evidence/v02/attempts.csv)

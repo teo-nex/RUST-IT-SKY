@@ -1,0 +1,31 @@
+[
+  {
+    "case": "new_rule",
+    "mismatch_minutes": [
+      1107,
+      1142
+    ],
+    "passed": 10,
+    "total": 12,
+    "integrated": false,
+    "candidate": false,
+    "mode": "cache",
+    "stage": "rust_tests",
+    "model_calls": 0,
+    "blocked": [
+      "risk"
+    ]
+  },
+  {
+    "case": "restored",
+    "mismatch_minutes": null,
+    "passed": 12,
+    "total": 12,
+    "integrated": true,
+    "candidate": true,
+    "mode": "cache",
+    "stage": "verified",
+    "model_calls": 0,
+    "blocked": []
+  }
+]

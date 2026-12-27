@@ -62,15 +62,22 @@ def prepare(base, client):
         root = base / name
         project = root / "port"
         if nn:
-            limits.fixture(root, nn, offset)
-            client.call(
-                "swarm_prepare",
-                kind="native",
-                path=str(root / "kernel"),
-                recipe=str(root / "recipe.json"),
-                output=str(project),
-            )
-            jobs = read(project / "swarm.json")["jobs"]
+            native = limits.fixture(root, nn, offset)
+            if client is None:
+                # Offline grading needs only the independent exam and module IDs.
+                for folder in ("tests", "holdout"):
+                    shutil.copytree(root / folder, project / folder)
+                (project / "inputs").mkdir()
+                jobs = [{"id": j["id"]} for j in native]
+            else:
+                client.call(
+                    "swarm_prepare",
+                    kind="native",
+                    path=str(root / "kernel"),
+                    recipe=str(root / "recipe.json"),
+                    output=str(project),
+                )
+                jobs = read(project / "swarm.json")["jobs"]
         else:
             for d in ("inputs", "tests", "holdout"):
                 (project / d).mkdir(parents=True)
@@ -87,8 +94,9 @@ def prepare(base, client):
             for path in [*j["read"], f"tests/{mod}.rs", f"holdout/{mod}.rs"]:
                 shutil.copyfile(library / path, project / path)
         save(project / "swarm.json", {"jobs": jobs})
-        plan = client.call("swarm_plan", project=str(project))
-        assert plan["modules"] == plan["holdout_modules"] == len(jobs)
+        if client is not None:
+            plan = client.call("swarm_plan", project=str(project))
+            assert plan["modules"] == plan["holdout_modules"] == len(jobs)
         manifest.append(
             {
                 "name": name,
@@ -307,7 +315,9 @@ def main():
         panel = read(base / "panel.json")
         if not args.live:
             return
-        assert len(panel) == 10 and sum(m["budget"] for m in panel) == 32
+        frozen = Path(__file__).resolve().parents[1] / "research/paired/panel.json"
+        if panel != read(frozen):
+            raise SystemExit("fixture mismatch with registered study")
         for spec in panel:
             for arm in spec["order"]:
                 row = attempt(base, spec, arm, client, tc)

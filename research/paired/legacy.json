@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "sky",
+    "binary": "30b0d297e9f2b86ca1a7a84a1d32687c9b25c3d548493eed89ebef9a50edceb4",
+    "fixture": "057fb7b12cc09a917d41ee454d9657571e34828a5a5aad79f6678eba2e7d5467",
+    "candidate": "08564e5ea593fa97669cbfbf03ccde2d1f25afd5a61be461394a80586ecaca60",
+    "exam_tests": 256,
+    "tool_ms": 293880,
+    "prep_ms": 84,
+    "delegations": 128,
+    "local": 0,
+    "cache_hits": 0,
+    "attempts": 162,
+    "usd": 0.1593131
+  },
+  {
+    "arm": "replay",
+    "binary": "30b0d297e9f2b86ca1a7a84a1d32687c9b25c3d548493eed89ebef9a50edceb4",
+    "fixture": "057fb7b12cc09a917d41ee454d9657571e34828a5a5aad79f6678eba2e7d5467",
+    "candidate": "08564e5ea593fa97669cbfbf03ccde2d1f25afd5a61be461394a80586ecaca60",
+    "exam_tests": 256,
+    "tool_ms": 11697,
+    "prep_ms": null,
+    "delegations": 0,
+    "local": 0,
+    "cache_hits": 128,
+    "attempts": 0,
+    "usd": 0.0
+  },
+  {
+    "arm": "local",
+    "binary": "30b0d297e9f2b86ca1a7a84a1d32687c9b25c3d548493eed89ebef9a50edceb4",
+    "fixture": "057fb7b12cc09a917d41ee454d9657571e34828a5a5aad79f6678eba2e7d5467",
+    "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec",
+    "exam_tests": 256,
+    "tool_ms": 8766,
+    "prep_ms": 79,
+    "delegations": 0,
+    "local": 128,
+    "cache_hits": 0,
+    "attempts": 0,
+    "usd": 0.0
+  }
+]

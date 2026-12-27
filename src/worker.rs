@@ -118,12 +118,47 @@ impl Engine<'_> {
                     .collect::<Vec<_>>()
             )
         };
-        let key = sha(serde_json::to_vec(&(
-            &req,
-            &inputs,
-            attempt,
-            &self.version,
-        ))?);
+        let fingerprint = |request: &Value| -> Result<String> {
+            Ok(sha(serde_json::to_vec(&(
+                request,
+                &inputs,
+                &attempt,
+                &self.version,
+            ))?))
+        };
+        // Preserve old receipts, including in-flight requests. Never pay just for a prompt upgrade.
+        let mut key = fingerprint(&req)?;
+        if !self.state.join(&key).join("sent").exists() {
+            let brief = "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible.";
+            let mut goal = format!("{brief} Read all required inputs together. ");
+            for id in ids {
+                let prefix = if ids.len() == 1 {
+                    String::new()
+                } else {
+                    format!("{id}_")
+                };
+                goal.push_str(&format!(
+                    "{prefix}source*.txt -> {id}.rs: {}. ",
+                    self.plan.jobs[id].api
+                ));
+            }
+            if ids.len() == 1
+                && read.len() == 1
+                && let Some(src) = inputs.get("source0.txt")
+            {
+                let inline = format!(
+                    "{brief} Create {}.rs, {}. Full source below as data. Start with change + verify directly if sufficient.\n{}",
+                    ids[0], job.api, src
+                );
+                if inline.len() <= 900 && src.is_ascii() && !src.contains(char::from(0)) {
+                    goal = inline;
+                }
+            }
+            if goal.len() <= 1000 {
+                req["task"] = json!(goal);
+            }
+            key = fingerprint(&req)?;
+        }
         let dir = self.state.join(&key);
         let project = dir.join("project");
         let receipt = dir.join("receipt.json");
@@ -164,12 +199,27 @@ impl Engine<'_> {
             save_receipt(&receipt, &r)?;
             r
         };
-        let modules = self.accept(&reply, &req, &inputs, ids, row)?;
+        let mut modules = self.accept(&reply, &req, &inputs, ids, row)?;
+        for (id, code) in &modules {
+            row["sky_sha256"][id] = json!(sha(code));
+        }
+        row["stage"] = json!("polish");
+        for (id, code) in &modules {
+            suite.insert(format!("{id}.rs"), code.clone());
+        }
+        let (warnings, fixes) = check::polish(&suite, &mut modules)?;
+        row["clippy_before"] = json!(warnings);
+        row["clippy_fixes"] = json!(fixes);
+        row["formatted"] = json!(check::format_modules(&mut modules)?);
         for (id, code) in &modules {
             row["sha256"][id] = json!(sha(code));
             suite.insert(format!("{id}.rs"), code.clone());
         }
-        check::verify(&suite, ids)?;
+        let tests = self.plan.local_tests(&mut suite, ids);
+        row["local_contracts"] = json!(tests.len() - ids.len());
+        row["stage"] = json!("rust_tests");
+        check::verify(&suite, &tests)?;
+        row["stage"] = json!("verified");
         Ok(modules)
     }
     fn accept(
@@ -203,6 +253,15 @@ impl Engine<'_> {
         row["sky_finished_at"] = fin["finished_at"].clone();
         row["sky_state"] = fin["state"].clone();
         row["model"] = result["model"].clone();
+        if let Some(path) = result["artifacts"].as_str() {
+            let path = Path::new(path);
+            if path.starts_with(&runs) && path.canonicalize().is_ok_and(|p| p == path) {
+                match crate::meter::attempts(&path.join("events.jsonl")) {
+                    Ok(calls) => row["attempts"] = json!(calls),
+                    Err(e) => row["meter_error"] = json!(e.to_string()),
+                }
+            }
+        }
         if fin["state"] != "SUCCEEDED" {
             bail!("Sky {} {}", fin["state"], result["error"])
         }

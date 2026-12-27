@@ -153,3 +153,95 @@ fn budget_zero_cannot_start_model() {
     );
     assert!(!std::path::Path::new(row["folder"].as_str().unwrap()).exists());
 }
+
+#[test]
+fn holdout_is_local_and_can_veto() {
+    let dir = fixture(json!([job("a", &[])]));
+    fs::create_dir(dir.path().join("holdout")).unwrap();
+    let secret = "#[test] fn hidden_sentinel(){assert_eq!(crate::a::f(), 7);}";
+    fs::write(dir.path().join("holdout/a.rs"), secret).unwrap();
+    let plan = load(&dir).unwrap();
+    let ids = vec!["a".into()];
+    assert!(
+        !plan.inputs["a"]
+            .values()
+            .any(|v| v.contains("hidden_sentinel"))
+    );
+    let mut files = plan.suite(&answer(&ids), &ids);
+    assert!(!files.values().any(|v| v.contains("hidden_sentinel")));
+    check::verify(&files, &ids).unwrap();
+    let all = plan.local_tests(&mut files, &ids);
+    assert!(
+        check::verify(&files, &all)
+            .unwrap_err()
+            .to_string()
+            .contains("test suite")
+    );
+    let mut spec = job("a", &[]);
+    spec["read"] = json!(["holdout/a.rs"]);
+    fs::write(
+        dir.path().join("swarm.json"),
+        json!({"jobs":[spec]}).to_string(),
+    )
+    .unwrap();
+    assert!(load(&dir).is_err());
+}
+
+#[test]
+fn polish_only_touches_outputs_and_is_stable() {
+    let a = "pub fn even(x: usize)->bool{x % 2 == 0}";
+    let mut owned = Files::from([("a".into(), a.into())]);
+    let mut files = Files::from([
+        ("lib.rs".into(), "pub mod a;pub mod b;".into()),
+        ("a.rs".into(), a.into()),
+        ("b.rs".into(), a.into()),
+    ]);
+    let (warnings, fixes) = check::polish(&files, &mut owned).unwrap();
+    assert_eq!(warnings.len(), 2);
+    assert_eq!(fixes.len(), 1);
+    assert_eq!(owned.len(), 1);
+    assert!(owned["a"].contains(".is_multiple_of(2)"));
+    assert_eq!(check::format_modules(&mut owned).unwrap(), ["a"]);
+    assert!(check::format_modules(&mut owned).unwrap().is_empty());
+    files.insert("a.rs".into(), owned["a"].clone());
+    assert_eq!(check::lint(&files).unwrap().len(), 1);
+}
+
+#[test]
+fn usage_separates_cache_hits_from_billing() {
+    let t = tempfile::tempdir().unwrap();
+    let path = t.path().join("events.jsonl");
+    let usage = json!({"input_tokens":100,"output_tokens":20,"cached_input_tokens":80});
+    let trace = format!(
+        "{}\n{}\n",
+        json!({"event":"model_request","ts_ms":100,"model":sky::MODEL}),
+        json!({"event":"model_response","ts_ms":150,"usage":usage})
+    );
+    fs::write(&path, trace).unwrap();
+    let rows = meter::attempts(&path).unwrap();
+    let row = json!({"attempts":rows,"usage":{"state":"complete","observed_attempts":1}});
+    let m = meter::aggregate(&[&row]);
+    assert_eq!(m["api_usd_est"], 0.000124);
+    assert_eq!(m["provider_cached_input_fraction_min"], 0.8);
+}
+
+#[test]
+fn format_final_harness_preserves_owned_modules() {
+    let mut suite = Files::from([
+        (
+            "lib.rs".into(),
+            "pub mod a;#[cfg(test)] mod accept_a;".into(),
+        ),
+        (
+            "accept_a.rs".into(),
+            "#[test] fn probe(){assert_eq!(crate::a::f(),1);}".into(),
+        ),
+        ("a.rs".into(), "pub fn f()->i32{1}".into()),
+        ("Cargo.toml".into(), check::MANIFEST.into()),
+    ]);
+    assert_eq!(check::format_harness(&mut suite).unwrap(), 2);
+    assert_eq!(check::format_harness(&mut suite).unwrap(), 0);
+    assert_eq!(suite["a.rs"], "pub fn f()->i32{1}");
+    assert_eq!(suite["Cargo.toml"], check::MANIFEST);
+    check::verify(&suite, &["a".into()]).unwrap();
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.3-astra",
+  "scope": "Benchmark development, debugging, local tests and analysis. Excludes v0.1.0, activity after cutoff, final response and workers.",
+  "since_utc": "2026-12-27T12:43:01.747Z",
+  "cutoff_utc": "2026-12-27T13:07:42.813Z",
+  "source": "Codex token_count cumulative delta, component totals cross-checked against last_token_usage",
+  "usage": {
+    "input_tokens": 7102858,
+    "cached_input_tokens": 6978135,
+    "output_tokens": 31642,
+    "reasoning_output_tokens": 3741,
+    "total_tokens": 7134500,
+    "cache_write_input_tokens": 0
+  },
+  "max_request_input": 191536,
+  "cached_fraction": 0.9824404486194149,
+  "standard_usd_per_million": {
+    "input": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "parent_api_usd_est": 5.054718,
+  "terra_api_usd_est": 0.14426195,
+  "combined_api_usd_est": 5.19897995
+}

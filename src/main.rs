@@ -1,4 +1,5 @@
 mod check;
+mod meter;
 mod plan;
 mod pool;
 mod reverse;
@@ -102,7 +103,7 @@ fn main() -> Result<()> {
     if cmd == "plan" {
         println!(
             "{}",
-            json!({"model":sky::MODEL,"modules":plan.jobs.len(),"widest_layer":plan.width,"max_new_delegations":plan.batches(pack).len(),"selected_bytes":plan.inputs.values().flat_map(|f|f.values()).map(String::len).sum::<usize>()})
+            json!({"model":sky::MODEL,"modules":plan.jobs.len(),"holdout_modules":plan.holdout.len(),"widest_layer":plan.width,"max_new_delegations":plan.batches(pack).len(),"selected_bytes":plan.inputs.values().flat_map(|f|f.values()).map(String::len).sum::<usize>()})
         );
         return Ok(());
     }
@@ -137,12 +138,23 @@ fn main() -> Result<()> {
         engine.job(lane, id, deps, row)
     });
     let complete = result.modules.len() == plan.jobs.len();
+    let mut lint = None;
+    let mut formatted_harness = None;
     let integrated = (|| -> Result<()> {
         ensure!(complete, "incomplete modules");
         let ids = plan.jobs.keys().cloned().collect::<Vec<_>>();
-        let suite = plan.suite(&result.modules, &ids);
-        check::verify(&suite, &ids)?;
+        let mut suite = plan.suite(&result.modules, &ids);
+        formatted_harness = Some(check::format_harness(&mut suite)?);
+        if plan.holdout.is_empty() {
+            check::verify(&suite, &ids)?;
+        } else {
+            // Run all contracts together without exporting local-only tests.
+            let mut local = suite.clone();
+            let tests = plan.local_tests(&mut local, &ids);
+            check::verify(&local, &tests)?;
+        }
         check::library(&suite)?;
+        lint = Some(check::lint(&suite)?);
         let stage = run.join("stage");
         fs::create_dir(&stage)?;
         check::write(&stage, &suite)?;
@@ -179,7 +191,12 @@ fn main() -> Result<()> {
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
         "cache_hits":result.records.values().filter(|r|r["mode"]=="cache" && r["state"]=="passed").count(),
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),
-        "pack":pack,"reported_new_tokens":usage,"reported_attempts_by_counter":coverage,
+        "meter":meter::aggregate(&new),
+        "local_modules_with_holdout":plan.holdout.len(),
+        "formatted_harness_files":formatted_harness,
+        "formatted_modules":result.records.values().filter_map(|r|r["formatted"].as_array()).map(Vec::len).sum::<usize>(),
+        "clippy_fixes":result.records.values().filter_map(|r|r["clippy_fixes"].as_array()).map(Vec::len).sum::<usize>(),
+        "clippy":lint,"pack":pack,"reported_new_tokens":usage,"reported_attempts_by_counter":coverage,
         "observed_new_attempts":new.iter().filter_map(|r|r["usage"]["observed_attempts"].as_u64()).sum::<u64>(),
         "usage_incomplete":new.iter().filter(|r|r["usage"]["state"]!="complete").count(),
         "passed":result.modules.len(),"total":plan.jobs.len(),"integrated":integrated.is_ok(),

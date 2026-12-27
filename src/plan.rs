@@ -31,6 +31,7 @@ fn limit() -> usize {
 pub struct Loaded {
     pub jobs: BTreeMap<String, Job>,
     pub inputs: BTreeMap<String, Files>,
+    pub holdout: BTreeMap<String, String>,
     pub ancestors: BTreeMap<String, BTreeSet<String>>,
     pub width: usize,
 }
@@ -72,6 +73,7 @@ impl Loaded {
         );
         let mut jobs = BTreeMap::new();
         let mut inputs = BTreeMap::new();
+        let mut holdout = BTreeMap::new();
         let mut total = 0;
         for job in spec.jobs {
             let id = &job.id;
@@ -89,6 +91,10 @@ impl Loaded {
             );
             let mut files = Files::new();
             for (i, path) in job.read.iter().enumerate() {
+                ensure!(
+                    !path.to_ascii_lowercase().starts_with("holdout/"),
+                    "holdout cannot be sent"
+                );
                 let src = input(root, path, job.context).with_context(|| path.clone())?;
                 files.insert(format!("source{i}.txt"), src);
             }
@@ -99,6 +105,13 @@ impl Loaded {
                 "missing contract for {id}"
             );
             files.insert(format!("accept_{id}.rs"), test);
+            let private = format!("holdout/{id}.rs");
+            if root.join(&private).try_exists()? {
+                let test = input(root, &private, 512000)?;
+                ensure!(test.contains("#[test]"), "missing local test for {id}");
+                total += test.len();
+                holdout.insert(id.clone(), test);
+            }
             let bytes = files.values().map(String::len).sum::<usize>();
             total += bytes;
             ensure!(
@@ -137,6 +150,7 @@ impl Loaded {
         Ok(Self {
             jobs,
             inputs,
+            holdout,
             ancestors,
             width,
         })
@@ -171,6 +185,22 @@ impl Loaded {
             batches.push(current)
         }
         batches
+    }
+    // Called only on the local copy, after the Sky receipt and hashes are checked.
+    pub fn local_tests(&self, suite: &mut Files, ids: &[String]) -> Vec<String> {
+        let mut tests = ids.to_vec();
+        for id in ids {
+            if let Some(test) = self.holdout.get(id) {
+                let marker = format!("_{id}");
+                tests.push(marker.clone());
+                suite
+                    .get_mut("lib.rs")
+                    .unwrap()
+                    .push_str(&format!("#[cfg(test)] mod accept_{marker};\n"));
+                suite.insert(format!("accept_{marker}.rs"), test.clone());
+            }
+        }
+        tests
     }
     pub fn suite(&self, modules: &Files, ids: &[String]) -> Files {
         let mut lib = String::from("#![forbid(unsafe_code)]\n");

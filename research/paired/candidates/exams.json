@@ -1,0 +1,42 @@
+{
+  "native-a": {
+    "tests": "8c4928a20a8b2645d1febb5a1a9a864fae8fa61c3005ace7b1ba7dbdf7f810bc",
+    "holdout": "561daf5bc3fadc03dd4221d4bd8d58c90b0f1c662ee468a0c491b9b49bde6ddc"
+  },
+  "native-b": {
+    "tests": "bd5e948c7fe2468aafd4509c71f6d8511099e8ae29e2bad3d0ed03676ee973c3",
+    "holdout": "9eea265f95e76e3ca679852e5a2821fbaad11ac6da64291baa34546f441f3ac8"
+  },
+  "mix-a": {
+    "tests": "ceb6938ffa88774e1e912fbcddd2de17b925cb619bf2670ffc1fe22c556f337d",
+    "holdout": "2b289f6e3c56e7a2e5ff86bf9f40c3b9985bd4c18c94828e01f8ae9165d2004d"
+  },
+  "mix-b": {
+    "tests": "a0765751becc1b4b7d05762ac59bc53d310dbc107ca23e0c412c5528c7972d10",
+    "holdout": "672c89234c68f62b0d726e8dc5ecafe24a20c6ca1d1cf44758d8f61bea4e5978"
+  },
+  "arrays": {
+    "tests": "1df5902339fdf87f0b32d38283ec8a107830ef7b44e84ddf31d33cd151260a59",
+    "holdout": "a5592684240f7d0715528751e9a7abf5a54a48033606060ef54d97213e50ec8b"
+  },
+  "text": {
+    "tests": "2865f233d0ab7f5e1a69ad1d89b991c950f5f83980605ef3e9164dc64a68a2cd",
+    "holdout": "a9db613cc30ca98dcaa9160086eb13a0cc44ef5a7073eb670d7ea84c9e2faa57"
+  },
+  "accounts": {
+    "tests": "beb2bb36cd2afa8dadc00ec97adc1b7b5e059424aca06a01c36670f0170956a7",
+    "holdout": "87c15486695601cddfd7a6b5a5d2996e096f864782cda8f2e90fc0f2bdd76b01"
+  },
+  "formula": {
+    "tests": "411b0537b4479c7153e4e977adfd9c7349c966a2fdb3f4cc23a2523661e86675",
+    "holdout": "ea69114029dc7bdad220ba7d50b3af39747e3d453e6c3008d56d34a412cfa97a"
+  },
+  "routes": {
+    "tests": "f7bc8649c984c7189347fc7673bd5ec1df5e51ab147d1b920324cf0374cc1781",
+    "holdout": "0483842b1bf5d34383560fbfd3da048b608704d1663eddeaa3834f7ab04a3c7b"
+  },
+  "rooms": {
+    "tests": "ad9282ee4748700a750fcf71b89ba54fa90a2307e91e0153327ae6746b68370d",
+    "holdout": "e6f73ec1f3f7e2a0e796554c2835193f7b7d364c80bc23b2f7b95317c545920c"
+  }
+}

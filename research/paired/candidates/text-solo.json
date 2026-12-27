@@ -1,0 +1,8 @@
+{
+  "last_two": "pub fn last_two(s: &str) -> String {\n    let start = s.char_indices().rev().nth(1).map_or(0, |(i, _)| i);\n    s[start..].to_owned()\n}",
+  "reverse_words": "pub fn reverse_words(s: &str) -> String {\n    s.split(|c: char| c.is_whitespace() || ('\\u{1c}'..='\\u{1f}').contains(&c))\n        .rev().filter(|w| !w.is_empty()).collect::<Vec<_>>().join(\" \")\n}",
+  "codepoint_sum": "pub fn codepoint_sum(s: &str) -> i64 {\n    s.chars().map(|c| c as i64).sum()\n}",
+  "initials": "pub fn initials(s: &str) -> String {\n    s.split(|c: char| c.is_whitespace() || ('\\u{1c}'..='\\u{1f}').contains(&c))\n        .filter_map(|w| w.chars().next()).collect()\n}",
+  "remove_vowels": "pub fn remove_vowels(s: &str) -> String {\n    s.chars().filter(|&c| !\"aeiouAEIOU\".contains(c)).collect()\n}",
+  "mod_hour": "pub fn mod_hour(n: i64) -> i64 {\n    n.rem_euclid(24)\n}"
+}

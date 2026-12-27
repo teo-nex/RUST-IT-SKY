@@ -1,0 +1,14 @@
+{
+  "op200": "pub fn op200(x: i32) -> i32 { x.wrapping_mul(7).wrapping_add(0x263) }",
+  "op201": "pub fn op201(x: i32) -> i32 { x.max(0x266) }",
+  "op202": "pub fn op202(x: i32) -> i32 { x.min(0x269) }",
+  "op203": "pub fn op203(x: i32) -> i32 { x.wrapping_mul(10).wrapping_add(!0x26b) }",
+  "op204": "pub fn op204(x: i32) -> i32 { 0x26f_i32.wrapping_sub(x) }",
+  "op205": "pub fn op205(x: i32) -> i32 { x.wrapping_abs().wrapping_add(0x272) }",
+  "op206": "pub fn op206(x: i32) -> i32 { x.wrapping_add(if x < 0x275 { 13 } else { -13 }) }",
+  "op207": "pub fn op207(x: i32) -> i32 { x.wrapping_mul(14).wrapping_add(0x2290) }",
+  "op208": "pub fn op208(x: i32) -> i32 { x.wrapping_mul(15).wrapping_add(0x27b) }",
+  "op209": "pub fn op209(x: i32) -> i32 { x.max(0x27e) }",
+  "op210": "pub fn op210(x: i32) -> i32 { x.min(0x281) }",
+  "op211": "pub fn op211(x: i32) -> i32 { x.wrapping_mul(3).wrapping_sub(0x284) }"
+}

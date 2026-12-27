@@ -1,0 +1,8 @@
+{
+  "last_two": "pub fn last_two(s: &str) -> String {\n    let start = s.char_indices().rev().nth(1).map_or(0, |(i, _)| i);\n    s[start..].to_string()\n}\n",
+  "reverse_words": "pub fn reverse_words(s: &str) -> String {\n    s.split(|c: char| c.is_whitespace() || matches!(c, '\\u{1c}'..='\\u{1f}'))\n        .filter(|word| !word.is_empty())\n        .rev()\n        .collect::<Vec<_>>()\n        .join(\" \")\n}\n",
+  "codepoint_sum": "pub fn codepoint_sum(s: &str) -> i64 {\n    s.chars().map(|c| i64::from(u32::from(c))).sum()\n}\n",
+  "initials": "pub fn initials(s: &str) -> String {\n    s.split(|c: char| c.is_whitespace() || matches!(c, '\\u{001c}'..='\\u{001f}'))\n        .filter_map(|word| word.chars().next())\n        .collect()\n}\n",
+  "remove_vowels": "pub fn remove_vowels(s: &str) -> String {\n    s.chars()\n        .filter(|c| !matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'A' | 'E' | 'I' | 'O' | 'U'))\n        .collect()\n}\n",
+  "mod_hour": "pub fn mod_hour(n: i64) -> i64 {\n    n.rem_euclid(24)\n}\n"
+}

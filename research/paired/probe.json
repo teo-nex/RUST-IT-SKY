@@ -1,0 +1,22 @@
+{
+  "requested": "codex/gpt-6.3-astra",
+  "effort_requested": "medium",
+  "request_sha256": "4ca35aaa08d1d950f72943358ccc658f055ef427a7a75833654c8da4bf9c41c5",
+  "request_bytes": 1020,
+  "start_ms": 1798406021215,
+  "http": 200,
+  "model": "gpt-6.3-astra",
+  "effort_actual": "medium",
+  "state": "completed",
+  "input": 246,
+  "cached": 0,
+  "output": 37,
+  "reasoning": 0,
+  "cache_write": 0,
+  "total": 283,
+  "tool": "submit_port",
+  "result_sha256": "69bad4cc188e2c5681aa3d33440ccbd583fcee463c5d50419298fe830754e5ca",
+  "end_ms": 1798406023665,
+  "ms": 2451,
+  "valid_args": true
+}

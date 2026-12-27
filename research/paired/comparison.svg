@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<title>Стоимость API и время переноса на Rust</title>
+<rect width="1200" height="1200" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="44" y="46" text-anchor="start" font-size="16" fill="#53687a" font-weight="700">RUST IT SKY     /     10 ПАРНЫХ ЗАПУСКОВ     /     72 МОДУЛЯ</text>
+<text x="44" y="100" text-anchor="start" font-size="38" fill="#162a3d" font-weight="700">Сколько стоит перенос на Rust и сколько он длится</text>
+<rect x="45" y="131" width="28.000" height="12" rx="3" fill="#3759bf"/>
+<text x="83" y="144" text-anchor="start" font-size="19" fill="#3759bf" font-weight="700">Astra   ·   принято 10 из 10</text>
+<rect x="385" y="131" width="28.000" height="12" rx="3" fill="#007959"/>
+<text x="423" y="144" text-anchor="start" font-size="19" fill="#007959" font-weight="700">Astra + Sky   ·   принято 10 из 10</text>
+<text x="44" y="196" text-anchor="start" font-size="20" fill="#162a3d" font-weight="700">Задача</text>
+<text x="252" y="196" text-anchor="start" font-size="20" fill="#162a3d" font-weight="700">API на попытку, центы США</text>
+<text x="727" y="196" text-anchor="start" font-size="20" fill="#162a3d" font-weight="700">Время до результата, секунды</text>
+<rect x="27" y="215" width="1146.000" height="65" rx="3" fill="#f1f5f8"/>
+<text x="44" y="254" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">ARM64 · A</text>
+<rect x="252" y="230" width="182.207" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="242" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">3,142</text>
+<rect x="252" y="253" width="35.959" height="12" rx="3" fill="#007959"/>
+<text x="681" y="265" text-anchor="end" font-size="17" fill="#007959" font-weight="700">0,620</text>
+<rect x="727" y="230" width="13.009" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="242" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">10,54</text>
+<rect x="727" y="253" width="305.510" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="265" text-anchor="end" font-size="17" fill="#007959" font-weight="700">247,50</text>
+<text x="44" y="319" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">ARM64 · B</text>
+<rect x="252" y="295" width="192.972" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="307" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">3,327</text>
+<rect x="252" y="318" width="35.959" height="12" rx="3" fill="#007959"/>
+<text x="681" y="330" text-anchor="end" font-size="17" fill="#007959" font-weight="700">0,620</text>
+<rect x="727" y="295" width="14.002" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="307" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">11,34</text>
+<rect x="727" y="318" width="6.940" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="330" text-anchor="end" font-size="17" fill="#007959" font-weight="700">5,62</text>
+<rect x="27" y="345" width="1146.000" height="65" rx="3" fill="#f1f5f8"/>
+<text x="44" y="384" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Смешанная · A</text>
+<rect x="252" y="360" width="173.531" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="372" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">2,992</text>
+<rect x="252" y="383" width="76.217" height="12" rx="3" fill="#007959"/>
+<text x="681" y="395" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,314</text>
+<rect x="727" y="360" width="13.725" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="372" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">11,12</text>
+<rect x="727" y="383" width="310.597" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="395" text-anchor="end" font-size="17" fill="#007959" font-weight="700">251,62</text>
+<text x="44" y="449" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Смешанная · B</text>
+<rect x="252" y="425" width="177.243" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="437" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">3,056</text>
+<rect x="252" y="448" width="63.170" height="12" rx="3" fill="#007959"/>
+<text x="681" y="460" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,089</text>
+<rect x="727" y="425" width="15.736" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="437" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">12,75</text>
+<rect x="727" y="448" width="18.125" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="460" text-anchor="end" font-size="17" fill="#007959" font-weight="700">14,68</text>
+<rect x="27" y="475" width="1146.000" height="65" rx="3" fill="#f1f5f8"/>
+<text x="44" y="514" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Массивы</text>
+<rect x="252" y="490" width="121.982" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="502" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">2,103</text>
+<rect x="252" y="513" width="80.920" height="12" rx="3" fill="#007959"/>
+<text x="681" y="525" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,395</text>
+<rect x="727" y="490" width="14.192" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="502" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">11,50</text>
+<rect x="727" y="513" width="315.000" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="525" text-anchor="end" font-size="17" fill="#007959" font-weight="700">255,19</text>
+<text x="44" y="579" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Строки</text>
+<rect x="252" y="555" width="100.314" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="567" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">1,730</text>
+<rect x="252" y="578" width="91.045" height="12" rx="3" fill="#007959"/>
+<text x="681" y="590" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,570</text>
+<rect x="727" y="555" width="10.753" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="567" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">8,71</text>
+<rect x="727" y="578" width="310.912" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="590" text-anchor="end" font-size="17" fill="#007959" font-weight="700">251,88</text>
+<rect x="27" y="605" width="1146.000" height="65" rx="3" fill="#f1f5f8"/>
+<text x="44" y="644" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Платежи</text>
+<rect x="252" y="620" width="309.525" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="632" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">5,337</text>
+<rect x="252" y="643" width="112.951" height="12" rx="3" fill="#007959"/>
+<text x="681" y="655" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,947</text>
+<rect x="727" y="620" width="32.015" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="632" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">25,94</text>
+<rect x="727" y="643" width="71.492" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="655" text-anchor="end" font-size="17" fill="#007959" font-weight="700">57,92</text>
+<text x="44" y="709" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Выражения</text>
+<rect x="252" y="685" width="315.000" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="697" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">5,431</text>
+<rect x="252" y="708" width="98.942" height="12" rx="3" fill="#007959"/>
+<text x="681" y="720" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,706</text>
+<rect x="727" y="685" width="31.811" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="697" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">25,77</text>
+<rect x="727" y="708" width="62.170" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="720" text-anchor="end" font-size="17" fill="#007959" font-weight="700">50,37</text>
+<rect x="27" y="735" width="1146.000" height="65" rx="3" fill="#f1f5f8"/>
+<text x="44" y="774" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Маршруты</text>
+<rect x="252" y="750" width="264.843" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="762" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">4,566</text>
+<rect x="252" y="773" width="100.053" height="12" rx="3" fill="#007959"/>
+<text x="681" y="785" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,725</text>
+<rect x="727" y="750" width="27.634" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="762" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">22,39</text>
+<rect x="727" y="773" width="68.937" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="785" text-anchor="end" font-size="17" fill="#007959" font-weight="700">55,85</text>
+<text x="44" y="839" text-anchor="start" font-size="19" fill="#162a3d" font-weight="700">Бронирование</text>
+<rect x="252" y="815" width="258.023" height="12" rx="3" fill="#3759bf"/>
+<text x="681" y="827" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">4,449</text>
+<rect x="252" y="838" width="101.207" height="12" rx="3" fill="#007959"/>
+<text x="681" y="850" text-anchor="end" font-size="17" fill="#007959" font-weight="700">1,745</text>
+<rect x="727" y="815" width="26.711" height="12" rx="3" fill="#3759bf"/>
+<text x="1156" y="827" text-anchor="end" font-size="17" fill="#3759bf" font-weight="700">21,64</text>
+<rect x="727" y="838" width="60.044" height="12" rx="3" fill="#007959"/>
+<text x="1156" y="850" text-anchor="end" font-size="17" fill="#007959" font-weight="700">48,64</text>
+<text x="44" y="1118" text-anchor="start" font-size="17" fill="#53687a" font-weight="400">Длины полос пропорциональны значениям внутри столбца. Обе шкалы начинаются с нуля.</text>
+<text x="44" y="1151" text-anchor="start" font-size="17" fill="#53687a" font-weight="400">Тарифы API Standard. Включены оркестратор, воркеры и ожидание. Подготовка общей очереди исключена.</text>
+<rect x="27" y="892" width="1146.000" height="175" rx="3" fill="#142b40"/>
+<text x="50" y="936" text-anchor="start" font-size="21" fill="#c0d3e2" font-weight="700">Astra</text>
+<text x="50" y="981" text-anchor="start" font-size="34" fill="#ffffff" font-weight="700">$0,36133</text>
+<text x="50" y="1030" text-anchor="start" font-size="20" fill="#ffffff" font-weight="400">161,69 с суммарно</text>
+<text x="415" y="936" text-anchor="start" font-size="21" fill="#c0d3e2" font-weight="700">Astra + Sky</text>
+<text x="415" y="981" text-anchor="start" font-size="34" fill="#ffffff" font-weight="700">$0,13732</text>
+<text x="415" y="1030" text-anchor="start" font-size="20" fill="#ffffff" font-weight="400">1239,26 с суммарно</text>
+<text x="780" y="936" text-anchor="start" font-size="21" fill="#c0d3e2" font-weight="700">Экономия на API</text>
+<text x="780" y="981" text-anchor="start" font-size="34" fill="#6af1bd" font-weight="700">62,0%</text>
+<text x="780" y="1030" text-anchor="start" font-size="20" fill="#ffffff" font-weight="400">По времени в 7,66 раза дольше</text>
+</g></svg>

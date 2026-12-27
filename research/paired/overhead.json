@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6.3-astra",
+  "scope": "Main dialogue while preparing, conducting and analyzing the study, excluding earlier tasks, independent trial calls, the final reply and activity after cutoff. Standard API price estimate.",
+  "since_utc": "2026-12-27T21:12:03.879Z",
+  "cutoff_utc": "2026-12-27T21:40:28.973Z",
+  "source": "Codex token_count cumulative delta, cross-checked against last_token_usage",
+  "usage": {
+    "input_tokens": 9462770,
+    "cached_input_tokens": 9331113,
+    "output_tokens": 36333,
+    "reasoning_output_tokens": 5367,
+    "total_tokens": 9499103,
+    "cache_write_input_tokens": 0
+  },
+  "max_request_input": 191572,
+  "cached_fraction": 0.986086843492973,
+  "standard_usd_per_million": {
+    "input": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "main_dialogue_usd": 6.2390212,
+  "probe_usd": 0.003448,
+  "paired_trials_usd": 0.49864645,
+  "combined_usd": 6.74111565
+}

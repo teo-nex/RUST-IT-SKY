@@ -1,5 +1,7 @@
 # RUST IT SKY
 
+[Сравнение Astra и Sky на 10 задачах](research/paired/README.md) · [График](research/paired/comparison.svg) · [Пост](research/paired/POST.txt) · [75 запросов](research/paired/calls.csv)
+
 **v0.5.0 · MCP без графического интерфейса** · [Исследование и пределы](HEADLESS.md) · [Текст поста](evidence/v05/POST.txt) · [Результаты](evidence/v05/summary.json) · [242 запроса](evidence/v05/attempts.csv)
 
 Для Codex на этом Mac достаточно открыть новый диалог и вызвать `$sky-swarm`. Проверено 128 заданий Terra в одном запуске. Для простых функций ARM64 есть локальный путь без модели.

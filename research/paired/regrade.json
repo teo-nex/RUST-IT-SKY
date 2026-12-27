@@ -1,0 +1,122 @@
+[
+  {
+    "task": "native-a",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "native-a",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "native-b",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "native-b",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-a",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-a",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-b",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-b",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "arrays",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "arrays",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "text",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "text",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "accounts",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "accounts",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "formula",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "formula",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "routes",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "routes",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "rooms",
+    "arm": "swarm",
+    "exam": "passed",
+    "match": true
+  },
+  {
+    "task": "rooms",
+    "arm": "solo",
+    "exam": "passed",
+    "match": true
+  }
+]

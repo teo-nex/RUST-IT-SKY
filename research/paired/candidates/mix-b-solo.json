@@ -1,0 +1,14 @@
+{
+  "op232": "pub fn op232(x: i32) -> i32 { x.wrapping_mul(9).wrapping_add(0x2c3) }",
+  "op233": "pub fn op233(x: i32) -> i32 { x.max(0x2c6) }",
+  "op234": "pub fn op234(x: i32) -> i32 { x.min(0x2c9) }",
+  "op235": "pub fn op235(x: i32) -> i32 { x.wrapping_mul(12).wrapping_add(!0x2cb_i32) }",
+  "op236": "pub fn op236(x: i32) -> i32 { 0x2cf_i32.wrapping_sub(x) }",
+  "op237": "pub fn op237(x: i32) -> i32 { x.wrapping_abs().wrapping_add(0x2d2) }",
+  "op238": "pub fn op238(x: i32) -> i32 { x.wrapping_add(if x < 0x2d5 { 15 } else { -15 }) }",
+  "op239": "pub fn op239(x: i32) -> i32 { (x << 4).wrapping_add(0x2d80) }",
+  "floor_bucket": "pub fn floor_bucket(n: i64) -> i64 { n.div_euclid(17) }",
+  "reverse_pairs": "pub fn reverse_pairs(a: &[i32]) -> Vec<i32> { a.chunks(2).flat_map(|pair| pair.iter().rev().copied()).collect() }",
+  "unique_chars": "pub fn unique_chars(s: &str) -> String { let mut seen = std::collections::HashSet::new(); s.chars().filter(|&c| seen.insert(c)).collect() }",
+  "reverse_decimal": "pub fn reverse_decimal(mut n: i64) -> i64 { let mut result = 0; while n != 0 { result = result * 10 + n % 10; n /= 10; } result }"
+}

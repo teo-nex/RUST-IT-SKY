@@ -1,0 +1,14 @@
+{
+  "op212": "pub fn op212(x: i32) -> i32 { 0x287_i32.wrapping_sub(x) }",
+  "op213": "pub fn op213(x: i32) -> i32 { x.wrapping_abs().wrapping_add(0x28a) }",
+  "op214": "pub fn op214(x: i32) -> i32 { x.wrapping_add(if x < 0x28d { 6 } else { -6 }) }",
+  "op215": "pub fn op215(x: i32) -> i32 { (x << 3).wrapping_sub(x).wrapping_add(0x11f0) }",
+  "op216": "pub fn op216(x: i32) -> i32 { (x << 3).wrapping_add(0x293) }",
+  "op217": "pub fn op217(x: i32) -> i32 { x.max(0x296) }",
+  "op218": "pub fn op218(x: i32) -> i32 { x.min(0x299) }",
+  "op219": "pub fn op219(x: i32) -> i32 { x.wrapping_mul(11).wrapping_add(!0x29b_i32) }",
+  "op220": "pub fn op220(x: i32) -> i32 { 0x29f_i32.wrapping_sub(x) }",
+  "op221": "pub fn op221(x: i32) -> i32 { x.wrapping_abs().wrapping_add(0x2a2) }",
+  "op222": "pub fn op222(x: i32) -> i32 { x.wrapping_add(if x < 0x2a5 { 14 } else { -14 }) }",
+  "op223": "pub fn op223(x: i32) -> i32 { (x << 4).wrapping_sub(x).wrapping_add(0x27d8) }"
+}

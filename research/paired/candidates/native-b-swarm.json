@@ -1,0 +1,14 @@
+{
+  "op212": "pub fn op212(x: i32) -> i32 {\n    647_i32.wrapping_sub(x)\n}\n",
+  "op213": "pub fn op213(x: i32) -> i32 {\n    (if x.wrapping_sub(0_i32) >= 0 {\n        x\n    } else {\n        x.wrapping_neg()\n    })\n    .wrapping_add(650_i32)\n}\n",
+  "op214": "pub fn op214(x: i32) -> i32 {\n    (if x < 653_i32 {\n        6_i32\n    } else {\n        6_i32.wrapping_neg()\n    })\n    .wrapping_add(x)\n}\n",
+  "op215": "pub fn op215(x: i32) -> i32 {\n    x.wrapping_shl(3).wrapping_sub(x).wrapping_add(4592_i32)\n}\n",
+  "op216": "pub fn op216(x: i32) -> i32 {\n    x.wrapping_shl(3).wrapping_add(659_i32)\n}\n",
+  "op217": "pub fn op217(x: i32) -> i32 {\n    x.max(662_i32)\n}\n",
+  "op218": "pub fn op218(x: i32) -> i32 {\n    x.min(665_i32)\n}\n",
+  "op219": "pub fn op219(x: i32) -> i32 {\n    x.wrapping_mul(11_i32).wrapping_add(-668_i32)\n}\n",
+  "op220": "pub fn op220(x: i32) -> i32 {\n    671_i32.wrapping_sub(x)\n}\n",
+  "op221": "pub fn op221(x: i32) -> i32 {\n    (if x.wrapping_sub(0_i32) >= 0 {\n        x\n    } else {\n        x.wrapping_neg()\n    })\n    .wrapping_add(674_i32)\n}\n",
+  "op222": "pub fn op222(x: i32) -> i32 {\n    (if x < 677_i32 {\n        14_i32\n    } else {\n        14_i32.wrapping_neg()\n    })\n    .wrapping_add(x)\n}\n",
+  "op223": "pub fn op223(x: i32) -> i32 {\n    x.wrapping_shl(4).wrapping_sub(x).wrapping_add(10200_i32)\n}\n"
+}

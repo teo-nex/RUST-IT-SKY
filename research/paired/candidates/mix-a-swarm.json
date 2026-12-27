@@ -1,0 +1,14 @@
+{
+  "op224": "pub fn op224(x: i32) -> i32 {\n    x.wrapping_shl(4).wrapping_add(683_i32)\n}\n",
+  "op225": "pub fn op225(x: i32) -> i32 {\n    x.max(686_i32)\n}\n",
+  "op226": "pub fn op226(x: i32) -> i32 {\n    x.min(689_i32)\n}\n",
+  "op227": "pub fn op227(x: i32) -> i32 {\n    x.wrapping_shl(2).wrapping_sub(692_i32)\n}\n",
+  "op228": "pub fn op228(x: i32) -> i32 {\n    695_i32.wrapping_sub(x)\n}\n",
+  "op229": "pub fn op229(x: i32) -> i32 {\n    (if x.wrapping_sub(0_i32) >= 0 {\n        x\n    } else {\n        x.wrapping_neg()\n    })\n    .wrapping_add(698_i32)\n}\n",
+  "op230": "pub fn op230(x: i32) -> i32 {\n    (if x < 701_i32 {\n        7_i32\n    } else {\n        7_i32.wrapping_neg()\n    })\n    .wrapping_add(x)\n}\n",
+  "op231": "pub fn op231(x: i32) -> i32 {\n    5632_i32.wrapping_add(x.wrapping_shl(3))\n}\n",
+  "first_pair": "pub fn first_pair(a: &[i32]) -> usize {\n    a.windows(2)\n        .position(|pair| pair[0] == pair[1])\n        .map_or(a.len(), |index| index + 1)\n}\n",
+  "pair_deltas": "pub fn pair_deltas(a: &[i32]) -> Vec<i64> {\n    a.windows(2)\n        .map(|pair| i64::from(pair[1]) - i64::from(pair[0]))\n        .collect()\n}\n",
+  "backwards": "pub fn backwards(s: &str) -> String {\n    s.chars().rev().collect()\n}\n",
+  "ceil_pages": "pub fn ceil_pages(n: i64) -> i64 {\n    n.div_euclid(31) + i64::from(n.rem_euclid(31) != 0)\n}\n"
+}

@@ -1,0 +1,8 @@
+{
+  "peak_span": "pub fn peak_span(a: &[i32]) -> i64 {\n    match (a.iter().max(), a.iter().min()) {\n        (Some(&hi), Some(&lo)) => i64::from(hi) - i64::from(lo),\n        _ => 0,\n    }\n}",
+  "last_zero": "pub fn last_zero(a: &[i32]) -> i64 {\n    a.iter().rposition(|&x| x == 0).map_or(-1, |i| i as i64)\n}",
+  "median_low": "pub fn median_low(a: &[i32]) -> i64 {\n    if a.is_empty() { return 0; }\n    let mut v = a.to_vec();\n    v.sort_unstable();\n    i64::from(v[(v.len() - 1) / 2])\n}",
+  "running_max": "pub fn running_max(a: &[i32]) -> Vec<i32> {\n    let mut high = i32::MIN;\n    a.iter().map(|&x| {\n        high = high.max(x);\n        high\n    }).collect()\n}",
+  "rotate_right": "pub fn rotate_right(a: &[i32]) -> Vec<i32> {\n    let mut v = a.to_vec();\n    if !v.is_empty() { v.rotate_right(1); }\n    v\n}",
+  "inversions": "pub fn inversions(a: &[i32]) -> usize {\n    let mut count = 0;\n    for (i, &x) in a.iter().enumerate() {\n        for &y in &a[i + 1..] {\n            if x > y { count += 1; }\n        }\n    }\n    count\n}"
+}

@@ -207,6 +207,7 @@ pub fn inspect(root: &str, entry: &str) -> Result<Value> {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Recipe {
+    context: Option<usize>,
     jobs: Vec<Part>,
 }
 #[derive(Deserialize)]
@@ -251,7 +252,11 @@ impl Inventory {
             self.report["truncated"] == false && self.report["statistics"]["parse_failures"] == 0,
             "incomplete parse"
         );
-        ensure!(!out.try_exists()?, "use a new output directory");
+        ensure!(
+            out.symlink_metadata()
+                .is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound),
+            "use a new output directory"
+        );
         let stage = tempfile::tempdir_in(out.parent().context("output parent")?)?;
         let root = stage.path().canonicalize()?;
         for dir in ["tests", "holdout", "inputs"] {
@@ -309,7 +314,7 @@ impl Inventory {
                 api: j.api.clone(),
                 read,
                 deps: deps.into_iter().collect(),
-                context: 24000,
+                context: recipe.context.unwrap_or(24000),
                 attempt: 0,
             });
         }
@@ -353,4 +358,155 @@ pub fn prepare(args: &[String]) -> Result<()> {
         "output must be outside source"
     );
     analyze(base, entry)?.materialize(&r, parent, &out)
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Adapter {
+    files: Set<String>,
+    modules: Set<String>,
+}
+/// Assemble a new directory only. Never invoke cargo, build scripts or the new application.
+fn assemble_into(run: &Path, adapter: &Path, out: &Path) -> Result<()> {
+    ensure!(
+        out.symlink_metadata()
+            .is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound),
+        "output already exists"
+    );
+    let base = adapter.parent().context("missing adapter parent")?;
+    let spec: Adapter = serde_json::from_str(&file(
+        base,
+        adapter
+            .file_name()
+            .and_then(|f| f.to_str())
+            .context("filename")?,
+        1 << 20,
+    )?)?;
+    ensure!(
+        spec.files.contains("Cargo.toml")
+            && spec.files.contains("src/main.rs")
+            && spec.files.len() <= 1024,
+        "adapter must include Cargo.toml and src/main.rs"
+    );
+    let report: Value = serde_json::from_str(&file(run, "report.json", 32 << 20)?)?;
+    let s = &report["summary"];
+    ensure!(
+        s["integrated"] == true
+            && s["passed"] == s["total"]
+            && s["total"] == spec.modules.len()
+            && !spec.modules.is_empty()
+            && s["model"] == crate::sky::MODEL,
+        "incomplete or incompatible Sky results"
+    );
+    let dir = run.join("candidate");
+    ensure!(
+        dir.canonicalize()? == dir && dir.is_dir(),
+        "invalid candidate"
+    );
+    let stage = tempfile::tempdir_in(out.parent().context("output parent")?)?;
+    let mut total = 0usize;
+    let mut write = |name: &str, text: &str| -> Result<()> {
+        total += text.len();
+        ensure!(total <= 128 << 20, "adapter too large");
+        let p = stage.path().join(name);
+        ensure!(!p.try_exists()?, "file conflict: {name}");
+        fs::create_dir_all(p.parent().context("file parent")?)?;
+        fs::write(p, text)?;
+        Ok(())
+    };
+    for name in &spec.files {
+        write(name, &file(base, name, 8 << 20)?)?;
+    }
+    for id in &spec.modules {
+        ensure!(crate::plan::module(id), "invalid module name");
+        let name = format!("{id}.rs");
+        let body = file(&dir, &name, 2 << 20)?;
+        ensure!(
+            report["candidate_sha256"][&name] == sha(body.as_bytes()),
+            "candidate hash mismatch: {id}"
+        );
+        write(&format!("src/{name}"), &body)?;
+    }
+    fs::rename(stage.path(), out)?;
+    Ok(())
+}
+pub fn assemble(args: &[String]) -> Result<()> {
+    let [run, adapter, output] = args else {
+        anyhow::bail!("assemble RUN_DIR ADAPTER.json NEW_DIR")
+    };
+    assemble_into(
+        &Path::new(run).canonicalize()?,
+        &Path::new(adapter).canonicalize()?,
+        &env::current_dir()?.join(output),
+    )?;
+    println!("{}", json!({"path":output,"model_calls":0,"built":false}));
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn imports_require_unique_inventory_match() {
+        let files = ["lib.js", "folder/a.js", "lib.mjs", "widgets/index.js"]
+            .map(String::from)
+            .into();
+        assert_eq!(
+            resolve("folder/a.js", "../widgets", &files).as_deref(),
+            Some("widgets/index.js")
+        );
+        assert_eq!(
+            resolve("folder/a.js", "../lib.js", &files).as_deref(),
+            Some("lib.js")
+        );
+        for spec in ["../../lib.js", "../lib", "package", "/lib.js"] {
+            assert_eq!(resolve("folder/a.js", spec, &files), None);
+        }
+    }
+    #[test]
+    fn changed_input_and_cycles_are_explicit() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let root = dir.path().canonicalize()?;
+        let names = ["a.js", "b.js"];
+        for p in names {
+            fs::write(root.join(p), "foo")?;
+        }
+        let data = json!({"normalized_result":{
+            "semantic_graph":{"nodes":names.map(|p|json!({"kind":"module","identity":{"module_path":p,"artifact_sha256":sha(b"foo")}}))},
+            "graph":{"edges":names.map(|p| json!({"relation":"imports","properties":{"specifier":if p=="a.js" {"./b"}else{"./a"}},
+              "evidence":{"location":{"value":{"source":p}}}}))}
+        }});
+        let graph = inventory(&root, "a.js", &data)?;
+        assert_eq!(graph.report["cycles_or_blocked"], json!(names));
+        assert!(graph.select("b.js#missing").is_err());
+        fs::write(root.join("a.js"), "different")?;
+        assert!(inventory(&root, "a.js", &data).is_err());
+        Ok(())
+    }
+    #[test]
+    fn staging_is_atomic_and_checks_hashes() -> Result<()> {
+        let tmp = tempfile::tempdir()?;
+        let root = tmp.path().canonicalize()?;
+        let out = root.join("out");
+        let adapter = root.join("adapter.json");
+        fs::create_dir(root.join("candidate"))?;
+        fs::create_dir(root.join("src"))?;
+        fs::write(root.join("Cargo.toml"), "[package]")?;
+        fs::write(root.join("src/main.rs"), "fn main(){}")?;
+        fs::write(
+            &adapter,
+            r#"{"files":["Cargo.toml","src/main.rs"],"modules":["abc"]}"#,
+        )?;
+        let report = json!({"summary":{"passed":1,"total":1,"model":crate::sky::MODEL,"integrated":true},"candidate_sha256":{"abc.rs":sha(b"ok")}});
+        fs::write(root.join("report.json"), report.to_string())?;
+        fs::write(root.join("candidate/abc.rs"), "tampered")?;
+        assert!(assemble_into(&root, &adapter, &out).is_err());
+        assert!(!out.exists());
+        fs::write(root.join("candidate/abc.rs"), "ok")?;
+        assemble_into(&root, &adapter, &out)?;
+        assert_eq!(fs::read_to_string(out.join("src/abc.rs"))?, "ok");
+        assert!(assemble_into(&root, &adapter, &out).is_err());
+        assert!(file(&root, "../other.rs", 200).is_err());
+        Ok(())
+    }
 }

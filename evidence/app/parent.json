@@ -1,0 +1,38 @@
+{
+  "model": "gpt-6.3-astra",
+  "scope": "TodoMVC application study, engine development, GUI, solo implementation and analysis. Excludes earlier turns, workers, final response and activity after cutoff.",
+  "since_utc": "2026-12-27T19:15:35.039Z",
+  "cutoff_utc": "2026-12-27T19:43:20.007Z",
+  "source": "Codex token_count cumulative delta, component totals cross-checked against last_token_usage",
+  "usage": {
+    "input_tokens": 9693062,
+    "cached_input_tokens": 9579977,
+    "output_tokens": 41133,
+    "reasoning_output_tokens": 5226,
+    "total_tokens": 9734195,
+    "cache_write_input_tokens": 0
+  },
+  "max_request_input": 174419,
+  "cached_fraction": 0.9883334079571553,
+  "standard_usd_per_million": {
+    "input": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "parent_api_usd_est": 6.3819908,
+  "terra_api_usd_est": 0.08119375,
+  "combined_api_usd_est": 6.46318455,
+  "solo_subset": {
+    "from_usage_sample_utc": "2026-12-27T19:20:57.525Z",
+    "to_usage_sample_utc": "2026-12-27T19:21:11.607Z",
+    "usage": {
+      "input_tokens": 215859,
+      "cached_input_tokens": 214424,
+      "output_tokens": 566,
+      "reasoning_output_tokens": 9,
+      "total_tokens": 216425
+    },
+    "usd": 0.1198896,
+    "scope": "Subset of parent tokens spanning the timed solo coding step. Usage sampling and wall clock boundaries differ."
+  }
+}

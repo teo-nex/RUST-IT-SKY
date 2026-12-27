@@ -190,7 +190,7 @@ fn holdout_is_local_and_can_veto() {
 
 #[test]
 fn polish_only_touches_outputs_and_is_stable() {
-    let a = "pub fn even(x: usize)->bool{x % 2 == 0}";
+    let a = "pub fn multiple(x: usize,y:usize)->bool{x % (y|1) == 0}";
     let mut owned = Files::from([("a".into(), a.into())]);
     let mut files = Files::from([
         ("lib.rs".into(), "pub mod a;pub mod b;".into()),
@@ -201,7 +201,7 @@ fn polish_only_touches_outputs_and_is_stable() {
     assert_eq!(warnings.len(), 2);
     assert_eq!(fixes.len(), 1);
     assert_eq!(owned.len(), 1);
-    assert!(owned["a"].contains(".is_multiple_of(2)"));
+    assert!(owned["a"].contains(".is_multiple_of(y | 1)"));
     assert_eq!(check::format_modules(&mut owned).unwrap(), ["a"]);
     assert!(check::format_modules(&mut owned).unwrap().is_empty());
     files.insert("a.rs".into(), owned["a"].clone());

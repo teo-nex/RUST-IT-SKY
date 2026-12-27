@@ -9,13 +9,7 @@ use std::{
     process::Command,
 };
 
-fn native(path: &Path, selector: &str) -> Result<Value> {
-    ensure!(
-        path.is_file() && path.metadata()?.len() <= 256 << 20,
-        "expected <=256 MiB native file"
-    );
-    let bytes = fs::read(path)?;
-    let image = Image::parse(&bytes).map_err(|e| anyhow::anyhow!("{e}"))?;
+fn selected(image: &Image<'_>, selector: &str) -> Result<u64> {
     let addr = selector
         .strip_prefix("0x")
         .map(|s| u64::from_str_radix(s, 16))
@@ -38,6 +32,66 @@ fn native(path: &Path, selector: &str) -> Result<Value> {
             matches.len()
         )
     };
+    Ok(*start)
+}
+
+// A bounded projection over explicitly selected symbols. A missing edge is not
+// evidence of independence (optimizations, callbacks and dispatch can hide it).
+fn calls(path: &Path, selectors: &[String]) -> Result<Value> {
+    use std::collections::{BTreeMap, BTreeSet};
+    ensure!(
+        (1..=64).contains(&selectors.len())
+            && path.is_file()
+            && path.metadata()?.len() <= 256 << 20,
+        "expected file <=256 MiB and 1..64 function names or addresses"
+    );
+    let bytes = fs::read(path)?;
+    let image = Image::parse(&bytes).map_err(|e| anyhow::anyhow!("{e}"))?;
+    let mut names = BTreeMap::new();
+    for sel in selectors {
+        let at = selected(&image, sel)?;
+        ensure!(names.insert(at, sel).is_none(), "duplicate selection");
+        let length = image.ends[&at]
+            .checked_sub(at)
+            .context("invalid function extent")?;
+        ensure!((1..=16384).contains(&length), "select a smaller function");
+    }
+    let mut functions = BTreeMap::new();
+    for (&at, &name) in &names {
+        let mut deps = BTreeSet::new();
+        let (mut indirect, mut other, mut instructions) = (0, 0, 0);
+        image.walk(at, false, |row| {
+            instructions += 1;
+            if let Some(edge) = row.edge {
+                match edge.kind {
+                    "call" => match edge.target.and_then(|to| names.get(&to)) {
+                        Some(to) => {
+                            deps.insert(*to);
+                        }
+                        None => other += 1,
+                    },
+                    "indirect-call" => indirect += 1,
+                    _ => (),
+                }
+            }
+        });
+        ensure!(instructions > 0, "no decoded instructions");
+        functions.insert(name,json!({"start":format!("{at:#x}"),"instructions":instructions,"direct_calls":deps,"unselected_calls":other,"indirect_calls":indirect}));
+    }
+    Ok(
+        json!({"source":"SkyRe 54496abc","sha256":sha(&bytes),"architecture":image.arch,"functions":functions,
+        "coverage":"partial","limits":"Selected direct call targets only. Tail calls, inlining and runtime dispatch are not reconstructed."}),
+    )
+}
+
+fn native(path: &Path, selector: &str) -> Result<Value> {
+    ensure!(
+        path.is_file() && path.metadata()?.len() <= 256 << 20,
+        "expected <=256 MiB native file"
+    );
+    let bytes = fs::read(path)?;
+    let image = Image::parse(&bytes).map_err(|e| anyhow::anyhow!("{e}"))?;
+    let start = &selected(&image, selector)?;
     let end = image.ends[start];
     ensure!(
         end > *start && end - start <= 16384,
@@ -145,6 +199,7 @@ fn javascript(root: &Path, source: &str, symbol: &str) -> Result<Value> {
 }
 pub fn extract(args: &[String]) -> Result<()> {
     let output = match args {
+        [kind, path, selectors @ ..] if kind == "calls" => calls(Path::new(path), selectors)?,
         [kind, root, entry] if kind == "app" => crate::application::inspect(root, entry)?,
         [kind, path, symbol] if kind == "native" => native(Path::new(path), symbol)?,
         [kind, root, source, symbol] if kind == "js" => {

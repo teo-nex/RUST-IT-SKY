@@ -1,0 +1,8 @@
+{
+  "files": [
+    "Cargo.toml", "Cargo.lock", "src/main.rs", "src/lib.rs", "tests/replay.rs",
+    "bench/oracle.mjs", "original/model.js", "original/controller.js", "original/template.js",
+    "original/store.js", "original/license.md"
+  ],
+  "modules": ["bulk", "write", "route", "footer"]
+}

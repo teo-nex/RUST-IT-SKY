@@ -259,7 +259,7 @@ fn inspect(
                         span["byte_end"].as_u64(),
                         span["suggested_replacement"].as_str(),
                     ) && owned.contains_key(id)
-                        && text.contains(".is_multiple_of(")
+                        && crate::repair::nonzero_divisor(text)
                     {
                         edits.push((
                             id.to_string(),

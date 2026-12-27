@@ -262,3 +262,30 @@ fn lint_rewrites_are_rechecked() {
     assert!(files["jobs.rs"].contains(".is_none_or("));
     assert!(crate::check::finalize(&mut files).unwrap().1.is_empty());
 }
+
+// x % 0 panics, but is_multiple_of(0) returns a boolean. Keep Clippy's
+// recommendation as a warning when we cannot rule out a zero divisor.
+pub fn nonzero_divisor(replacement: &str) -> bool {
+    fn positive(e: &Expr) -> bool {
+        matches!(e,Expr::Lit(v) if matches!(&v.lit,syn::Lit::Int(n) if n.base10_parse::<u128>().is_ok_and(|v|v>0)))
+    }
+    let Ok(Expr::MethodCall(call)) = syn::parse_str::<Expr>(replacement) else {
+        return false;
+    };
+    if call.method != "is_multiple_of" || call.args.len() != 1 {
+        return false;
+    }
+    let rhs = &call.args[0];
+    positive(rhs)
+        || matches!(rhs,Expr::Binary(b) if matches!(b.op,syn::BinOp::BitOr(_)) && (positive(&b.left) || positive(&b.right)))
+}
+
+#[test]
+fn no_zero_divisor_rewrite() {
+    for arg in ["x", "0", "0usize", "x | 0", "x + 1", "x & 1"] {
+        assert!(!nonzero_divisor(&format!("v.is_multiple_of({arg})")));
+    }
+    for arg in ["2", "1u32", "x | 1"] {
+        assert!(nonzero_divisor(&format!("v.is_multiple_of({arg})")));
+    }
+}

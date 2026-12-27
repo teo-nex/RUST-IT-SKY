@@ -81,3 +81,56 @@ fn rea_js_slice() {
     );
     assert!(data["evidence_id"].as_str().unwrap().starts_with("ev_"));
 }
+
+#[test]
+fn selected_native_dependencies() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    fs::write(dir.join("cart.c"),"int price(int n){return n*3;} int sum(int n){return price(n)+1;} int main(void){return sum(2);}").unwrap();
+    assert!(
+        Command::new("/usr/bin/cc")
+            .current_dir(dir)
+            .args(["-O0", "cart.c", "-o", "cart"])
+            .status()
+            .unwrap()
+            .success()
+    );
+    let data = value(cli(dir, &["reverse", "calls", "cart", "sum", "price"]));
+    assert_eq!(data["functions"]["sum"]["direct_calls"], json!(["price"]));
+    assert_eq!(data["coverage"], "partial");
+    assert!(
+        !cli(dir, &["reverse", "calls", "cart", "sum", "sum"])
+            .status
+            .success()
+    );
+}
+#[test]
+fn app_slices_are_local_and_match_upstream() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let tmp = tempfile::tempdir().unwrap();
+    let out = tmp.path().join("prepared");
+    let result = value(cli(
+        dir,
+        &[
+            "prepare",
+            "apps/todomvc/original",
+            "app.js",
+            "apps/todomvc/contracts/recipe.json",
+            out.to_str().unwrap(),
+        ],
+    ));
+    assert_eq!(result["model_calls"], 0);
+    let g: Value = serde_json::from_slice(&fs::read(out.join("analysis.json")).unwrap()).unwrap();
+    assert_eq!(g["reachable"].as_array().unwrap().len(), 7);
+    assert_eq!(g["imports"]["view.js"], json!(["helpers.js"]));
+    assert!(
+        fs::read_to_string(out.join("inputs/write_0.txt"))
+            .unwrap()
+            .starts_with("addItem(title)")
+    );
+    assert_eq!(
+        value(cli(&out, &["plan", "--pack", "4"]))["max_new_delegations"],
+        1
+    );
+    assert_eq!(value(cli(&out, &["plan"]))["widest_layer"], 4);
+}

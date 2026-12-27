@@ -94,7 +94,7 @@ pub fn aggregate(new: &[&Value]) -> Value {
     json!({
         "price_basis":"GPT-6.1 Terra Standard USD/1M 1.00/0.05/5.00; missing cache read assumed zero; excludes unreported writes and parent",
         "api_usd_est":(gaps==0).then_some(cost),"priced_subtotal_usd":cost,"coverage_gaps":gaps,
-        "provider_cached_input_fraction_min":(input>0).then(||cached as f64/input as f64),
+        "provider_cached_input_fraction_min":if input>0 { Some(cached as f64/input as f64) } else { None },
         "cache_counter_missing_calls":missing,"attempts":count,"peak_in_flight_sky_requests":peak
     })
 }

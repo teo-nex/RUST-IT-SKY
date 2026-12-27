@@ -1,0 +1,49 @@
+{
+  "cache_hits": 4,
+  "clippy": [],
+  "clippy_fixes": 0,
+  "deps": "full",
+  "elapsed_ms": 691,
+  "error": null,
+  "final_fixes": [
+    "route.rs clippy::unnecessary_map_or",
+    "bulk.rs clippy::unnecessary_map_or"
+  ],
+  "formatted_harness_files": 5,
+  "formatted_modules": 0,
+  "integrated": true,
+  "local_modules_with_holdout": 4,
+  "meter": {
+    "api_usd_est": 0.0,
+    "attempts": 0,
+    "cache_counter_missing_calls": 0,
+    "coverage_gaps": 0,
+    "peak_in_flight_sky_requests": 0,
+    "price_basis": "GPT-6.1 Terra Standard USD/1M 1.00/0.05/5.00; missing cache read assumed zero; excludes unreported writes and parent",
+    "priced_subtotal_usd": 0.0,
+    "provider_cached_input_fraction_min": null
+  },
+  "model": "codex/gpt-6.1-terra",
+  "new_delegations": 0,
+  "observed_new_attempts": 0,
+  "pack": 1,
+  "passed": 4,
+  "peak_dispatched": 4,
+  "recovered": 0,
+  "reported_attempts_by_counter": {
+    "cached_input_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "reported_new_tokens": {
+    "cached_input_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "reserved": 0,
+  "sky": "0.1.0-beta.5.0.10",
+  "total": 4,
+  "usage_incomplete": 0
+}

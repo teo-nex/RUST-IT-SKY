@@ -1,0 +1,6 @@
+{
+  "mutant": "inverted completion flag",
+  "rejected": true,
+  "zero_based_step": 4,
+  "model_calls": 0
+}

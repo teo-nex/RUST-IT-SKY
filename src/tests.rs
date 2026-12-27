@@ -33,24 +33,29 @@ fn answer(ids: &[String]) -> Files {
 }
 #[test]
 fn full_pool_and_refill() {
-    let jobs = (0..128).map(|k| job(&format!("part{k}"), &[])).collect();
+    let jobs = (0..2 * MAX_JOBS)
+        .map(|k| job(&format!("part{k}"), &[]))
+        .collect();
     let fixture = fixture(Value::Array(jobs));
     let plan = load(&fixture).unwrap();
-    let barrier = Barrier::new(64);
+    let barrier = std::sync::Barrier::new(MAX_JOBS);
     let count = AtomicUsize::new(0);
-    let r = pool::execute::<()>(&plan, 64, 1, |_, ids, _, _| {
-        if count.fetch_add(1, Ordering::SeqCst) < 64 {
+    let r = pool::execute::<()>(&plan, MAX_JOBS, 1, |_, ids, _, _| {
+        if count.fetch_add(1, Ordering::SeqCst) < MAX_JOBS {
             barrier.wait();
         }
         Ok(answer(ids))
     });
-    assert_eq!((r.peak, r.modules.len(), r.records.len()), (64, 128, 128));
+    assert_eq!(
+        (r.peak, r.modules.len(), r.records.len()),
+        (MAX_JOBS, 2 * MAX_JOBS, 2 * MAX_JOBS)
+    );
     let lanes: std::collections::BTreeSet<_> = r
         .records
         .values()
         .map(|v| v["lane"].as_u64().unwrap())
         .collect();
-    assert_eq!(lanes.len(), 64);
+    assert_eq!(lanes.len(), MAX_JOBS);
     let ids: Vec<_> = r.modules.keys().cloned().collect();
     check::verify(&plan.suite(&r.modules, &ids), &ids).unwrap();
 }
@@ -131,6 +136,7 @@ fn budget_zero_cannot_start_model() {
     let t = fixture(json!([job("a", &[])]));
     let p = load(&t).unwrap();
     let engine = Engine {
+        native_auto: true,
         plan: &p,
         state: t.path().into(),
         base: t.path().into(),
@@ -286,6 +292,7 @@ fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
     let plan = load(&dir).unwrap();
     let dry = |api_only: bool, body: &str| {
         let engine = Engine {
+            native_auto: true,
             plan: &plan,
             state: dir.path().into(),
             base: dir.path().into(),

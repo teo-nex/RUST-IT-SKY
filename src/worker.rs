@@ -52,6 +52,7 @@ pub struct Engine<'a> {
     pub state: PathBuf,
     pub budget: usize,
     pub api_only: bool,
+    pub native_auto: bool,
     pub spent: AtomicUsize,
     pub base: PathBuf,
     pub version: String,
@@ -65,7 +66,7 @@ impl Engine<'_> {
         row: &mut Value,
     ) -> Result<Files> {
         let job = &self.plan.jobs[&ids[0]];
-        let mut suite = self.plan.suite(&deps, ids);
+        let suite = self.plan.suite(&deps, ids);
         let use_api = self.api_only && !deps.is_empty();
         let (mut inputs, api) = if use_api {
             let (stubs, api) = crate::interface::direct(self.plan, ids, &deps)?;
@@ -225,6 +226,34 @@ impl Engine<'_> {
         req["project"] = json!(project);
         row["request_id"] = json!(ident);
         row["folder"] = json!(dir);
+        let local = if self.native_auto {
+            crate::arithmetic::candidate(self.plan, ids)
+        } else {
+            None
+        };
+        // Prefer rechecking an existing receipt. On fresh inputs a fully verified
+        // arithmetic leaf can skip Sky altogether, even with zero budget.
+        if !receipt.exists()
+            && !dir.join("sent").exists()
+            && let Some(candidate) = &local
+        {
+            let mut proof = json!({});
+            match self.verify(suite.clone(), candidate.clone(), ids, &mut proof) {
+                Ok(ok) => {
+                    row.as_object_mut()
+                        .unwrap()
+                        .extend(proof.as_object().unwrap().clone());
+                    row["mode"] = json!("local");
+                    return Ok(ok);
+                }
+                Err(e) => {
+                    row["local_rejected"] = json!(true);
+                    if self.budget == 0 {
+                        return Err(e.context("local translation rejected"));
+                    }
+                }
+            }
+        }
         let reply = if receipt.exists() {
             row["mode"] = json!("cache");
             read_receipt(&receipt)?
@@ -243,6 +272,9 @@ impl Engine<'_> {
             save_receipt(&receipt, &r)?;
             r
         } else {
+            if self.budget > 0 {
+                sky::check_storage(&self.base)?;
+            }
             self.spent
                 .try_update(Ordering::SeqCst, Ordering::SeqCst, |n| {
                     (n < self.budget).then_some(n + 1)
@@ -257,10 +289,28 @@ impl Engine<'_> {
             save_receipt(&receipt, &r)?;
             r
         };
-        let mut modules = self.accept(&reply, &req, &inputs, ids, row)?;
+        let modules = self.accept(&reply, &req, &inputs, ids, row)?;
         for (id, code) in &modules {
             row["sky_sha256"][id] = json!(sha(code));
         }
+        let first = self.verify(suite.clone(), modules, ids, row);
+        if first.is_err()
+            && row["stage"] == "rust_tests"
+            && let Some(candidate) = local
+        {
+            row["local_repair"] = json!(true);
+            row["rejected_sha256"] = row["sha256"].clone();
+            return self.verify(suite, candidate, ids, row);
+        }
+        first
+    }
+    fn verify(
+        &self,
+        mut suite: Files,
+        mut modules: Files,
+        ids: &[String],
+        row: &mut Value,
+    ) -> Result<Files> {
         row["stage"] = json!("polish");
         for (id, code) in &modules {
             suite.insert(format!("{id}.rs"), code.clone());

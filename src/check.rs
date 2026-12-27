@@ -71,25 +71,7 @@ fn bounded(cmd: &mut Command, dir: &Path, secs: u64) -> Result<String> {
     }
 }
 // Keep expensive compiler processes bounded independently of model concurrency.
-static GATE: (std::sync::Mutex<u8>, std::sync::Condvar) =
-    (std::sync::Mutex::new(0), std::sync::Condvar::new());
-struct Permit;
-impl Permit {
-    fn acquire() -> Self {
-        let mut active = GATE
-            .1
-            .wait_while(GATE.0.lock().unwrap(), |n| *n >= 4)
-            .unwrap();
-        *active += 1;
-        Self
-    }
-}
-impl Drop for Permit {
-    fn drop(&mut self) {
-        *GATE.0.lock().unwrap() -= 1;
-        GATE.1.notify_one();
-    }
-}
+static BUILD_GATE: crate::gate::Gate = crate::gate::Gate::new(4);
 fn toolchain() -> Result<std::path::PathBuf> {
     Ok(Path::new(&env::var_os("HOME").context("HOME")?)
         .join(format!(
@@ -113,7 +95,7 @@ fn tool(dir: &Path, bin: &str) -> Result<Command> {
     Ok(cmd)
 }
 pub fn format_modules(modules: &mut Files) -> Result<Vec<String>> {
-    let _permit = Permit::acquire();
+    let _permit = BUILD_GATE.acquire();
     let tmp = tempfile::tempdir()?;
     let dir = tmp.path().canonicalize()?;
     let mut cmd = tool(&dir, "rustfmt")?;
@@ -193,7 +175,7 @@ fn inspect(
     owned: &mut Files,
     diagnostics: &mut Vec<serde_json::Value>,
 ) -> Result<(Vec<String>, Vec<String>)> {
-    let _permit = Permit::acquire();
+    let _permit = BUILD_GATE.acquire();
     let tmp = tempfile::tempdir()?;
     let dir = tmp.path().canonicalize()?;
     write(&dir, files)?;
@@ -300,7 +282,7 @@ pub fn library(files: &Files) -> Result<()> {
     compile(files, None)
 }
 fn compile(files: &Files, tests: Option<&[String]>) -> Result<()> {
-    let _permit = Permit::acquire();
+    let _permit = BUILD_GATE.acquire();
     let tmp = tempfile::tempdir()?;
     let dir = tmp.path().canonicalize()?;
     write(&dir, files)?;

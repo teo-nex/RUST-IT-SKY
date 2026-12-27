@@ -10,6 +10,27 @@ use std::{
 };
 
 pub const MODEL: &str = "codex/gpt-6.1-terra";
+// The Python launcher is considerably heavier than the long-lived MCP pipe.
+static LAUNCH: crate::gate::Gate = crate::gate::Gate::new(12);
+
+pub fn check_storage(base: &std::path::Path) -> Result<()> {
+    use std::{ffi::CString, mem::MaybeUninit, os::unix::ffi::OsStrExt};
+    let path = CString::new(base.as_os_str().as_bytes())?;
+    let mut stat = MaybeUninit::<libc::statvfs>::uninit();
+    // SAFETY: path is NUL terminated. statvfs initializes stat on success.
+    if unsafe { libc::statvfs(path.as_ptr(), stat.as_mut_ptr()) } != 0 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    // SAFETY: successful statvfs above.
+    let stat = unsafe { stat.assume_init() };
+    let available = u128::from(stat.f_bavail) * u128::from(stat.f_frsize);
+    ensure!(
+        available >= 5u128 << 30,
+        "Sky requires 5 GiB free on installation volume ({} MiB available), nothing submitted for this batch",
+        available >> 20
+    );
+    Ok(())
+}
 pub struct Session {
     child: Child,
     out: BufReader<ChildStdout>,
@@ -44,6 +65,7 @@ pub fn installation() -> Result<(PathBuf, String)> {
 }
 impl Session {
     pub fn open() -> Result<Self> {
+        let _launch = LAUNCH.acquire();
         let (base, version) = installation()?;
         let mut child =
             Command::new(PathBuf::from(env::var_os("HOME").unwrap()).join(".local/bin/sky"))

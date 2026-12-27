@@ -337,8 +337,14 @@ impl Inventory {
 }
 
 pub fn prepare(args: &[String]) -> Result<()> {
-    let [base, entry, recipe, output] = args else {
-        anyhow::bail!("prepare JS_ROOT ENTRY RECIPE.json NEW_DIR")
+    let (base, entry, recipe, output) = match args {
+        [cmd, base, entry, recipe, output] if cmd == "prepare" => {
+            (base, Some(entry), recipe, output)
+        }
+        [cmd, base, recipe, output] if cmd == "prepare-native" => (base, None, recipe, output),
+        _ => anyhow::bail!(
+            "prepare JS_ROOT ENTRY RECIPE.json NEW_DIR | prepare-native BINARY RECIPE.json NEW_DIR"
+        ),
     };
     let spec = Path::new(recipe).canonicalize()?;
     let parent = spec.parent().context("recipe directory")?;
@@ -357,7 +363,41 @@ pub fn prepare(args: &[String]) -> Result<()> {
             .starts_with(Path::new(base).canonicalize()?),
         "output must be outside source"
     );
-    analyze(base, entry)?.materialize(&r, parent, &out)
+    let inv = if let Some(entry) = entry {
+        analyze(base, entry)?
+    } else {
+        let selectors: Vec<_> = r
+            .jobs
+            .iter()
+            .flat_map(|j| j.sources.iter().cloned())
+            .collect();
+        ensure!(
+            selectors.iter().all(|s| !s.contains('#')),
+            "native selectors cannot contain #"
+        );
+        let (mut report, mut code) = crate::reverse::selection(Path::new(base), &selectors, true)?;
+        let mut imports = Map::new();
+        for (symbol, lines) in &mut code {
+            imports.insert(
+                symbol.clone(),
+                serde_json::from_value(report["functions"][symbol]["direct_calls"].clone())?,
+            );
+            *lines = format!(
+                "{} {symbol}:\n{lines}",
+                report["architecture"].as_str().context("architecture")?
+            );
+        }
+        report["truncated"] = json!(false);
+        report["statistics"] = json!({"parse_failures":0,"selected_symbols":selectors.len()});
+        Inventory {
+            report,
+            code,
+            imports,
+            functions: Map::new(),
+            reachable: selectors.into_iter().collect(),
+        }
+    };
+    inv.materialize(&r, parent, &out)
 }
 
 #[derive(Deserialize)]

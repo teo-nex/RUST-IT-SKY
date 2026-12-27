@@ -40,7 +40,9 @@ fn init_without_implicit_spend() {
     assert_eq!(value(cli(dir, &["plan"]))["max_new_delegations"], 1);
     for args in [
         vec!["run"],
-        vec!["run", "--jobs", "65", "--budget", "0"],
+        vec!["probe", "--jobs", "129"],
+        vec!["probe", "--jobs", "0"],
+        vec!["run", "--jobs", "129", "--budget", "0"],
         vec!["plan", "--pack", "9"],
         vec!["run", "--budget", "0", "--budget", "0"],
     ] {
@@ -98,6 +100,31 @@ fn selected_native_dependencies() {
     let data = value(cli(dir, &["reverse", "calls", "cart", "sum", "price"]));
     assert_eq!(data["functions"]["sum"]["direct_calls"], json!(["price"]));
     assert_eq!(data["coverage"], "partial");
+    let recipe = json!({"jobs":[
+        {"id":"child","api":"pub fn price(n:i32)->i32","sources":["price"]},
+        {"id":"parent","api":"pub fn sum(n:i32)->i32","sources":["sum"]}
+    ]});
+    fs::create_dir(dir.join("tests")).unwrap();
+    fs::write(dir.join("spec.json"), recipe.to_string()).unwrap();
+    let args = ["prepare-native", "cart", "spec.json", "port"];
+    assert!(!cli(dir, &args).status.success());
+    assert!(!dir.join("port").exists());
+    for name in ["child", "parent"] {
+        fs::write(dir.join(format!("tests/{name}.rs")), "#[test] fn check(){}").unwrap();
+    }
+    let report = value(cli(dir, &args));
+    assert_eq!(report["model_calls"], 0);
+    assert_eq!(report["width"], 1);
+    let manifest: Value =
+        serde_json::from_slice(&fs::read(dir.join("port/swarm.json")).unwrap()).unwrap();
+    assert_eq!(manifest["jobs"][1]["deps"], json!(["child"]));
+    assert!(
+        fs::read_to_string(dir.join("port/inputs/child_0.txt"))
+            .unwrap()
+            .contains("ret")
+    );
+    assert!(!cli(dir, &args).status.success());
+
     assert!(
         !cli(dir, &["reverse", "calls", "cart", "sum", "sum"])
             .status

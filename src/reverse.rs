@@ -9,6 +9,37 @@ use std::{
     process::Command,
 };
 
+// Keep disassembler output intact. Explain conditional operands and bitfield
+// aliases in the native translation input only, never infer runtime data.
+pub(crate) fn annotate(asm: &mut String) {
+    let mut hints = std::collections::BTreeSet::new();
+    for line in asm.lines() {
+        let mut words = line.split_whitespace().skip(1);
+        match words.next() {
+            Some("csel") => {
+                hints.insert("CSEL dst,A,B,cond = if cond { A } else { B }. For signed gt choose A when lhs > rhs.");
+            }
+            Some("csneg") => {
+                hints.insert("CSNEG dst,A,B,cond = if cond { A } else { -B }. Negate only on false. lt is signed less-than, pl means nonnegative result.");
+            }
+            Some("ubfm") => {
+                hints.insert("UBFM on W registers with imms+1=immr is a 32-bit left shift by (32-immr), NOT a rotate.");
+            }
+            Some("movn") => {
+                hints.insert("MOVN gives the bitwise complement of the shifted immediate.");
+            }
+            Some("subs") => {
+                hints.insert("SUBS wzr,lhs,rhs compares lhs with rhs. MOVZ preserves flags.");
+            }
+            _ => {}
+        }
+    }
+    for hint in hints {
+        asm.push_str(hint);
+        asm.push('\n');
+    }
+}
+
 fn selected(image: &Image<'_>, selector: &str) -> Result<u64> {
     let addr = selector
         .strip_prefix("0x")
@@ -37,13 +68,18 @@ fn selected(image: &Image<'_>, selector: &str) -> Result<u64> {
 
 // A bounded projection over explicitly selected symbols. A missing edge is not
 // evidence of independence (optimizations, callbacks and dispatch can hide it).
-fn calls(path: &Path, selectors: &[String]) -> Result<Value> {
+pub(crate) fn selection(
+    path: &Path,
+    selectors: &[String],
+    assembly: bool,
+) -> Result<(Value, std::collections::BTreeMap<String, String>)> {
     use std::collections::{BTreeMap, BTreeSet};
     ensure!(
-        (1..=64).contains(&selectors.len())
+        (1..=crate::MAX_JOBS).contains(&selectors.len())
             && path.is_file()
             && path.metadata()?.len() <= 256 << 20,
-        "expected file <=256 MiB and 1..64 function names or addresses"
+        "expected file <=256 MiB and 1..{} function names or addresses",
+        crate::MAX_JOBS
     );
     let bytes = fs::read(path)?;
     let image = Image::parse(&bytes).map_err(|e| anyhow::anyhow!("{e}"))?;
@@ -57,10 +93,16 @@ fn calls(path: &Path, selectors: &[String]) -> Result<Value> {
         ensure!((1..=16384).contains(&length), "select a smaller function");
     }
     let mut functions = BTreeMap::new();
+    let mut slices = BTreeMap::new();
     for (&at, &name) in &names {
         let mut deps = BTreeSet::new();
         let (mut indirect, mut other, mut instructions) = (0, 0, 0);
-        image.walk(at, false, |row| {
+        let mut lines = String::new();
+        image.walk(at, assembly, |row| {
+            if assembly {
+                use std::fmt::Write;
+                let _ = writeln!(lines, "{:x} {}", row.at, row.asm);
+            }
             instructions += 1;
             if let Some(edge) = row.edge {
                 match edge.kind {
@@ -76,12 +118,19 @@ fn calls(path: &Path, selectors: &[String]) -> Result<Value> {
             }
         });
         ensure!(instructions > 0, "no decoded instructions");
+        if assembly {
+            if image.arch == "arm64" {
+                annotate(&mut lines);
+            }
+            slices.insert(name.clone(), lines);
+        }
         functions.insert(name,json!({"start":format!("{at:#x}"),"instructions":instructions,"direct_calls":deps,"unselected_calls":other,"indirect_calls":indirect}));
     }
-    Ok(
+    Ok((
         json!({"source":"SkyRe 54496abc","sha256":sha(&bytes),"architecture":image.arch,"functions":functions,
         "coverage":"partial","limits":"Selected direct call targets only. Tail calls, inlining and runtime dispatch are not reconstructed."}),
-    )
+        slices,
+    ))
 }
 
 fn native(path: &Path, selector: &str) -> Result<Value> {
@@ -199,7 +248,9 @@ fn javascript(root: &Path, source: &str, symbol: &str) -> Result<Value> {
 }
 pub fn extract(args: &[String]) -> Result<()> {
     let output = match args {
-        [kind, path, selectors @ ..] if kind == "calls" => calls(Path::new(path), selectors)?,
+        [kind, path, selectors @ ..] if kind == "calls" => {
+            selection(Path::new(path), selectors, false)?.0
+        }
         [kind, root, entry] if kind == "app" => crate::application::inspect(root, entry)?,
         [kind, path, symbol] if kind == "native" => native(Path::new(path), symbol)?,
         [kind, root, source, symbol] if kind == "js" => {

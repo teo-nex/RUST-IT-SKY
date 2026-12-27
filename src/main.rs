@@ -1,6 +1,9 @@
 mod application;
+mod arithmetic;
 mod check;
+mod gate;
 mod interface;
+mod mcp;
 mod meter;
 mod plan;
 mod pool;
@@ -13,10 +16,13 @@ use serde_json::json;
 use std::{
     env, fs,
     path::PathBuf,
-    sync::{Arc, Barrier, atomic::Ordering},
+    sync::{atomic::Ordering, mpsc},
     time::{Instant, SystemTime, UNIX_EPOCH},
 };
 use worker::{Engine, sha};
+
+const MAX_JOBS: usize = 128;
+const DEFAULT_JOBS: usize = 64;
 
 fn number(args: &[String], opt: &str, default: usize) -> Result<usize> {
     Ok(match args.iter().position(|a| a == opt) {
@@ -25,20 +31,33 @@ fn number(args: &[String], opt: &str, default: usize) -> Result<usize> {
     })
 }
 fn probe(count: usize) -> Result<()> {
-    let b = Arc::new(Barrier::new(count));
     let t = Instant::now();
     std::thread::scope(|s| -> Result<()> {
-        let jobs: Vec<_> = (0..count)
-            .map(|_| {
-                s.spawn(|| -> Result<()> {
-                    let session = sky::Session::open();
-                    b.wait();
-                    session?.ping()
-                })
-            })
-            .collect();
-        for j in jobs {
-            j.join().unwrap()?
+        // Per-session channels also release waiting threads if spawning fails.
+        let (ready, opened) = mpsc::channel();
+        let mut jobs = vec![];
+        for _ in 0..count {
+            let ready = ready.clone();
+            let (go, wait) = mpsc::channel();
+            let handle = std::thread::Builder::new().spawn_scoped(s, move || -> Result<()> {
+                let session = sky::Session::open();
+                ready.send(()).ok();
+                wait.recv()?;
+                session?.ping()
+            })?;
+            jobs.push((go, handle));
+        }
+        drop(ready);
+        for _ in 0..count {
+            opened.recv()?;
+        }
+        for (go, _) in &jobs {
+            go.send(())?;
+        }
+        for (_, handle) in jobs {
+            handle
+                .join()
+                .map_err(|_| anyhow::anyhow!("session panic"))??;
         }
         Ok(())
     })?;
@@ -48,7 +67,7 @@ fn probe(count: usize) -> Result<()> {
     );
     Ok(())
 }
-const HELP: &str = "sky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api] [--jobs 64] [--pack 1..8]\nRun from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
+const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api] [--native auto|sky] [--jobs 64] [--pack 1..8]\n1..128 slots (default 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
 fn state_dir() -> Result<PathBuf> {
     let root = env::current_dir()?.canonicalize()?;
     Ok(PathBuf::from(env::var_os("HOME").context("HOME")?)
@@ -68,19 +87,41 @@ fn main() -> Result<()> {
             println!("{HELP}");
             return Ok(());
         }
+        "mcp" if args.len() == 1 => return mcp::serve(),
         "reverse" => return reverse::extract(&args[1..]),
         "assemble" => return application::assemble(&args[1..]),
-        "prepare" => return application::prepare(&args[1..]),
+        "prepare" | "prepare-native" => return application::prepare(&args),
         "init" => return plan::init(&args[1..]),
         "status" if args.len() == 1 => {
             let dir = state_dir()?;
-            let latest = fs::read_dir(dir)?
+            let active = if dir.join("lock").exists() {
+                let lock = fs::File::open(dir.join("lock"))?;
+                match lock.try_lock() {
+                    Ok(()) => false,
+                    Err(fs::TryLockError::WouldBlock) => true,
+                    Err(fs::TryLockError::Error(e)) => return Err(e.into()),
+                }
+            } else {
+                false
+            };
+            let latest = fs::read_dir(&dir)?
                 .filter_map(|e| e.ok())
                 .map(|e| e.path())
                 .filter(|p| p.join("report.json").is_file())
-                .max()
-                .context("no completed runs")?;
-            println!("{}", fs::read_to_string(latest.join("report.json"))?);
+                .max();
+            let mut report: serde_json::Value = match latest {
+                Some(p) => serde_json::from_slice(&fs::read(p.join("report.json"))?)?,
+                None if active => json!({"summary":null}),
+                None => bail!("no completed runs"),
+            };
+            report["active"] = json!(active);
+            if active {
+                report["progress"] = fs::read(dir.join("progress.json"))
+                    .ok()
+                    .and_then(|b| serde_json::from_slice(&b).ok())
+                    .unwrap_or_default();
+            }
+            println!("{report}");
             return Ok(());
         }
         "plan" | "run" | "probe" => {}
@@ -91,13 +132,14 @@ fn main() -> Result<()> {
             pair.len() == 2
                 && ((pair[0] == "--jobs" && cmd != "plan")
                     || (pair[0] == "--pack" && cmd != "probe")
-                    || (matches!(pair[0].as_str(), "--budget" | "--deps") && cmd == "run"))
+                    || (matches!(pair[0].as_str(), "--budget" | "--deps" | "--native")
+                        && cmd == "run"))
                 && args.iter().filter(|v| *v == &pair[0]).count() == 1,
             "{HELP}"
         );
     }
-    let count = number(&args, "--jobs", 64)?;
-    ensure!((1..=64).contains(&count), "jobs 1..64");
+    let count = number(&args, "--jobs", DEFAULT_JOBS)?;
+    ensure!((1..=MAX_JOBS).contains(&count), "jobs 1..{MAX_JOBS}");
     if cmd == "probe" {
         return probe(count);
     }
@@ -120,6 +162,11 @@ fn main() -> Result<()> {
         .map(|p| p[1].as_str())
         .unwrap_or("full");
     ensure!(matches!(dep_policy, "full" | "api"), "--deps full|api");
+    let native = args
+        .windows(2)
+        .find(|p| p[0] == "--native")
+        .map_or("auto", |p| p[1].as_str());
+    ensure!(matches!(native, "auto" | "sky"), "--native auto|sky");
     let (base, version) = sky::installation()?;
     check::preflight()?;
     let state = state_dir()?;
@@ -135,19 +182,41 @@ fn main() -> Result<()> {
         SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
     ));
     fs::create_dir(&run)?;
+    let progress = state.join("progress.json");
+    let completed = std::sync::Mutex::new((0usize, 0usize));
+    let publish = |passed: usize, failed: usize| -> Result<()> {
+        let update = json!({"run":run,"total":plan.jobs.len(),"passed":passed,"failed":failed});
+        let mut file = tempfile::NamedTempFile::new_in(progress.parent().unwrap())?;
+        serde_json::to_writer(&mut file, &update)?;
+        file.persist(&progress)?;
+        Ok(())
+    };
+    publish(0, 0)?;
     println!("run {}", run.display());
+    std::io::Write::flush(&mut std::io::stdout())?;
     let engine = Engine {
         plan: &plan,
         state,
         base,
         version,
         budget,
+        native_auto: native == "auto",
         api_only: dep_policy == "api",
         spent: 0.into(),
     };
     let t = Instant::now();
     let result = pool::execute(&plan, count, pack, |lane, id, deps, row| {
-        engine.job(lane, id, deps, row)
+        let result = engine.job(lane, id, deps, row);
+        if let Ok(mut tally) = completed.lock() {
+            if result.is_ok() {
+                tally.0 += id.len()
+            } else {
+                tally.1 += id.len()
+            }
+            // A transient progress I/O error must not invalidate a Sky receipt.
+            let _ = publish(tally.0, tally.1);
+        }
+        result
     });
     let complete = result.modules.len() == plan.jobs.len();
     let mut lint = None;
@@ -209,6 +278,9 @@ fn main() -> Result<()> {
         "deps":dep_policy,"elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
         "cache_hits":result.records.values().filter(|r|r["mode"]=="cache" && r["state"]=="passed").count(),
+        "native":native,
+        "local_translations":result.records.values().filter(|r|r["mode"]=="local" && r["state"]=="passed").count(),
+        "local_repairs":result.records.values().filter(|r|r["local_repair"]==true && r["state"]=="passed").count(),
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),
         "meter":meter::aggregate(&new),
         "local_modules_with_holdout":plan.holdout.len(),
@@ -222,12 +294,15 @@ fn main() -> Result<()> {
         "error":integrated.as_ref().err().map(|e|format!("{e:#}"))
     });
     fs::write(
-        run.join("report.json"),
+        run.join("pending.json"),
         serde_json::to_vec_pretty(
             &json!({"summary":summary,"batches":result.records,"candidate_sha256":candidate_hashes}),
         )?,
     )?;
-    println!("{summary}");
+    fs::rename(run.join("pending.json"), run.join("report.json"))?;
+    if env::var_os("SKY_SWARM_BACKGROUND").is_none() {
+        println!("{summary}");
+    }
     integrated
 }
 

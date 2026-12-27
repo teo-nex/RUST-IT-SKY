@@ -166,6 +166,33 @@ pub fn lint(files: &Files) -> Result<Vec<String>> {
     Ok(polish(files, &mut Files::new())?.0)
 }
 pub fn polish(files: &Files, owned: &mut Files) -> Result<(Vec<String>, Vec<String>)> {
+    inspect(files, owned, &mut Vec::new())
+}
+// Final style edits happen after all dependency cache lookups. Keep them only
+// when a fresh compiler pass succeeds and removes the targeted warnings.
+pub fn finalize(files: &mut Files) -> Result<(Vec<String>, Vec<String>)> {
+    let mut diagnostics = Vec::new();
+    let (before, _) = inspect(files, &mut Files::new(), &mut diagnostics)?;
+    let (mut changed, fixes) = crate::repair::finish(files, &diagnostics);
+    if !changed.is_empty() && format_modules(&mut changed).is_ok() {
+        let mut candidate = files.clone();
+        for (id, text) in changed {
+            candidate.insert(format!("{id}.rs"), text);
+        }
+        if let Ok(after) = lint(&candidate)
+            && after.len() < before.len()
+        {
+            *files = candidate;
+            return Ok((after, fixes));
+        }
+    }
+    Ok((before, vec![]))
+}
+fn inspect(
+    files: &Files,
+    owned: &mut Files,
+    diagnostics: &mut Vec<serde_json::Value>,
+) -> Result<(Vec<String>, Vec<String>)> {
     let _permit = Permit::acquire();
     let tmp = tempfile::tempdir()?;
     let dir = tmp.path().canonicalize()?;
@@ -204,6 +231,14 @@ pub fn polish(files: &Files, owned: &mut Files) -> Result<(Vec<String>, Vec<Stri
         if diag["level"] == "warning"
             && let Some(code) = diag["code"]["code"].as_str()
         {
+            if owned.is_empty()
+                && matches!(
+                    code,
+                    "clippy::type_complexity" | "clippy::unnecessary_map_or"
+                )
+            {
+                diagnostics.push(diag.clone())
+            }
             // Only independent, machine-applicable replacements in the owned module.
             // Avoid importing general compiler suggestions or changing other files.
             if code == "clippy::manual_is_multiple_of" {

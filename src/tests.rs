@@ -279,3 +279,44 @@ fn interface_skips_transitive_bodies_but_real_code_is_tested() {
     );
     assert!(run(&deps).is_err());
 }
+
+#[test]
+fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
+    let dir = fixture(json!([job("base", &[]), job("part", &["base"])]));
+    let plan = load(&dir).unwrap();
+    let dry = |api_only: bool, body: &str| {
+        let engine = Engine {
+            plan: &plan,
+            state: dir.path().into(),
+            base: dir.path().into(),
+            version: "test".into(),
+            budget: 0,
+            api_only,
+            spent: 0.into(),
+        };
+        let mut row = json!({});
+        let deps = Files::from([("base".into(), format!("// {}\n{body}", "x".repeat(30000)))]);
+        let error = engine
+            .job(
+                &mut worker::Lane::default(),
+                &["part".into()],
+                deps,
+                &mut row,
+            )
+            .unwrap_err();
+        (error.to_string(), row)
+    };
+    let original = "pub fn convert(i:u32)->u32{i+1}";
+    assert!(dry(false, original).0.contains("exceeds"));
+    let (msg, row) = dry(true, original);
+    assert!(msg.contains("budget"));
+    assert!(row["input_bytes"].as_u64().unwrap() < 1024);
+    assert_eq!(
+        row["request_id"],
+        dry(true, "pub fn convert(n:u32)->u32{n*2}").1["request_id"]
+    );
+    assert_ne!(
+        row["request_id"],
+        dry(true, "pub fn convert(n:u64)->u64{n*2}").1["request_id"]
+    );
+}

@@ -149,11 +149,16 @@ fn main() -> Result<()> {
     let complete = result.modules.len() == plan.jobs.len();
     let mut lint = None;
     let mut formatted_harness = None;
+    let mut final_fixes = vec![];
+    let mut candidate_hashes = json!({});
     let integrated = (|| -> Result<()> {
         ensure!(complete, "incomplete modules");
         let ids = plan.jobs.keys().cloned().collect::<Vec<_>>();
         let mut suite = plan.suite(&result.modules, &ids);
         formatted_harness = Some(check::format_harness(&mut suite)?);
+        let (remaining, edits) = check::finalize(&mut suite)?;
+        lint = Some(remaining);
+        final_fixes = edits;
         if plan.holdout.is_empty() {
             check::verify(&suite, &ids)?;
         } else {
@@ -163,7 +168,9 @@ fn main() -> Result<()> {
             check::verify(&local, &tests)?;
         }
         check::library(&suite)?;
-        lint = Some(check::lint(&suite)?);
+        for (name, text) in &suite {
+            candidate_hashes[name] = json!(sha(text));
+        }
         let stage = run.join("stage");
         fs::create_dir(&stage)?;
         check::write(&stage, &suite)?;
@@ -202,7 +209,7 @@ fn main() -> Result<()> {
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),
         "meter":meter::aggregate(&new),
         "local_modules_with_holdout":plan.holdout.len(),
-        "formatted_harness_files":formatted_harness,
+        "formatted_harness_files":formatted_harness,"final_fixes":final_fixes,
         "formatted_modules":result.records.values().filter_map(|r|r["formatted"].as_array()).map(Vec::len).sum::<usize>(),
         "clippy_fixes":result.records.values().filter_map(|r|r["clippy_fixes"].as_array()).map(Vec::len).sum::<usize>(),
         "clippy":lint,"pack":pack,"reported_new_tokens":usage,"reported_attempts_by_counter":coverage,
@@ -213,7 +220,9 @@ fn main() -> Result<()> {
     });
     fs::write(
         run.join("report.json"),
-        serde_json::to_vec_pretty(&json!({"summary":summary,"batches":result.records}))?,
+        serde_json::to_vec_pretty(
+            &json!({"summary":summary,"batches":result.records,"candidate_sha256":candidate_hashes}),
+        )?,
     )?;
     println!("{summary}");
     integrated

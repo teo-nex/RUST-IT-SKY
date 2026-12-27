@@ -5,7 +5,7 @@ use anyhow::{Context, Result, bail, ensure};
 use quote::ToTokens;
 use syn::{FnArg, GenericArgument, Item, PathArguments, ReturnType, Type, Visibility};
 
-fn supported(t: &Type) -> bool {
+pub(crate) fn supported(t: &Type) -> bool {
     match t {
         Type::Reference(r) => supported(&r.elem),
         Type::Slice(r) => supported(&r.elem),

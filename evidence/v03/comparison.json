@@ -1,0 +1,78 @@
+{
+  "full_initial": {
+    "new": 24,
+    "attempts": 53,
+    "input": 158328,
+    "cached": 118074,
+    "missing_cache": 5,
+    "output": 13443,
+    "elapsed_ms": 118534,
+    "api_usd_est": 0.1133727,
+    "cache_fraction_min": 0.7457556465059876,
+    "uncached_api_usd": 0.225543,
+    "usd_per_complete_library": 0.05668635,
+    "scope_bytes": 64782
+  },
+  "api_initial": {
+    "new": 24,
+    "attempts": 53,
+    "input": 144943,
+    "cached": 130621,
+    "missing_cache": 0,
+    "output": 15465,
+    "elapsed_ms": 187802,
+    "api_usd_est": 0.09817805,
+    "cache_fraction_min": 0.9011887431611048,
+    "uncached_api_usd": 0.222268,
+    "usd_per_complete_library": 0.049089025,
+    "scope_bytes": 31054
+  },
+  "full_update": {
+    "new": 6,
+    "attempts": 14,
+    "input": 42512,
+    "cached": 35654,
+    "missing_cache": 0,
+    "output": 3532,
+    "elapsed_ms": 124705,
+    "api_usd_est": 0.0263007,
+    "cache_fraction_min": 0.8386808430560783,
+    "uncached_api_usd": 0.060172,
+    "usd_per_complete_library": 0.01315035,
+    "scope_bytes": 17270
+  },
+  "api_update": {
+    "new": 2,
+    "attempts": 4,
+    "input": 10436,
+    "cached": 9892,
+    "missing_cache": 0,
+    "output": 1246,
+    "elapsed_ms": 43328,
+    "api_usd_est": 0.0072686,
+    "cache_fraction_min": 0.947872748179379,
+    "uncached_api_usd": 0.016666,
+    "usd_per_complete_library": 0.0036343,
+    "scope_bytes": 2144
+  },
+  "initial_savings_pct": {
+    "attempts": 0.0,
+    "new": 0.0,
+    "input": 8.45,
+    "output": -15.04,
+    "elapsed_ms": -58.44,
+    "api_usd_est": 13.4,
+    "uncached_api_usd": 1.45,
+    "scope_bytes": 52.06
+  },
+  "update_savings_pct": {
+    "attempts": 71.43,
+    "new": 66.67,
+    "input": 75.45,
+    "output": 64.72,
+    "elapsed_ms": 65.26,
+    "api_usd_est": 72.36,
+    "uncached_api_usd": 72.3,
+    "scope_bytes": 87.59
+  }
+}

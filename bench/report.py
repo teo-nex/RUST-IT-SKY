@@ -151,6 +151,12 @@ def measure(label, path, db):
                 "modules": len(b["ids"]),
                 "attempts": len(items),
                 "local_tests": b.get("local_contracts"),
+                "input_bytes": b.get("input_bytes"),
+                "stage": b.get("stage"),
+                "repairs": " | ".join(b.get("clippy_fixes", [])),
+                "direct_api": ",".join(b.get("direct_interfaces", [])),
+                "rust_sha256": b.get("sha256", {}).get(k),
+                "candidate_sha256": report.get("candidate_sha256", {}).get(k + ".rs"),
                 "request_id": b.get("request_id"),
                 "evidence": b.get("evidence"),
             }
@@ -188,6 +194,7 @@ def measure(label, path, db):
         "total": s["total"],
         "elapsed_ms": s["elapsed_ms"],
         "pack": s["pack"],
+        "deps": s.get("deps", "full"),
         "new": s["new_delegations"],
         "local_hits": s["cache_hits"],
         "attempts": len(calls),
@@ -206,6 +213,7 @@ def measure(label, path, db):
         "clippy": s.get("clippy"),
         "formatted": s.get("formatted_modules"),
         "clippy_fixes": s.get("clippy_fixes"),
+        "final_fixes": s.get("final_fixes"),
         "formatted_harness": s.get("formatted_harness_files"),
         "local_contracts": sum(j["local_tests"] or 0 for j in jobs),
     }
@@ -217,6 +225,9 @@ def main():
     parser.add_argument("logs", nargs="+", metavar="NAME=log")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--gateway", type=Path)
+    parser.add_argument(
+        "--portable", action="store_true", help="Exclude local paths and worker IDs"
+    )
     args = parser.parse_args()
     db = (
         sqlite3.connect(args.gateway.resolve().as_uri() + "?mode=ro", uri=True)
@@ -245,6 +256,12 @@ def main():
         )
     if len({(c["evidence"], c["attempt"]) for c in calls}) != len(calls):
         raise ValueError("duplicate attempts")
+    if args.portable:
+        for record in stats:
+            record.pop("run")
+        for record in [*jobs, *calls]:
+            record.pop("request_id")
+            record.pop("evidence")
     args.out.mkdir(exist_ok=True, parents=True)
     (args.out / "runs.json").write_text(json.dumps(stats, indent=2) + "\n")
     for name, rows in [("jobs", jobs), ("attempts", calls)]:

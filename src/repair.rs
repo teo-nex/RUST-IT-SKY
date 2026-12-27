@@ -125,3 +125,140 @@ fn diagnose_then_recompile() {
     files.insert("a.rs".into(), owned["a"].clone());
     assert!(crate::check::lint(&files).unwrap().is_empty());
 }
+
+// Only local Vec annotations with concrete tuple elements. Keep the explicit type,
+// including borrowed string lifetimes, rather than relying on numeric inference.
+fn name_items(src: &str, start: usize, end: usize) -> Option<(usize, String)> {
+    let line = src.get(..start)?.rfind('\n').map_or(0, |p| p + 1);
+    let name = src
+        .get(line..start)?
+        .trim()
+        .strip_prefix("let mut ")?
+        .strip_suffix(':')?;
+    if name.is_empty() || !name.bytes().all(|c| c.is_ascii_lowercase()) {
+        return None;
+    }
+    let alias = format!("{}{}Item", name[..1].to_uppercase(), &name[1..]);
+    if src.contains(&alias) {
+        return None;
+    }
+    let ty = src
+        .get(start..end)?
+        .strip_prefix("Vec<")?
+        .strip_suffix('>')?;
+    let parsed = syn::parse_str::<syn::Type>(ty).ok()?;
+    if !matches!(parsed, syn::Type::Tuple(_))
+        || !crate::interface::supported(&parsed)
+        || ty.contains(['\n', '\'', '/'])
+        || ty.replace("&str", "").contains('&')
+    {
+        return None;
+    }
+    let (param, lifetime) = if ty.contains("&str") {
+        ("<'a>", "<'_>")
+    } else {
+        ("", "")
+    };
+    let body = ty.replace("&str", "&'a str");
+    Some((
+        line,
+        format!("type {alias}{param} = {body};\nlet mut {name}: Vec<{alias}{lifetime}>"),
+    ))
+}
+
+// Apply multipart suggestions as one replacement only. Ignore unfamiliar variants.
+fn simplify_option(diag: &Value, src: &str) -> Option<(usize, usize, String)> {
+    for child in diag["children"].as_array()? {
+        let [a, b] = child["spans"].as_array()?.as_slice() else {
+            continue;
+        };
+        if [a, b].iter().any(|x| {
+            x["suggestion_applicability"] != "MachineApplicable"
+                || x["file_name"] != diag["spans"][0]["file_name"]
+                || !x["expansion"].is_null()
+        }) {
+            continue;
+        }
+        let start = a["byte_start"].as_u64()? as usize;
+        let end = b["byte_end"].as_u64()? as usize;
+        let Some(method) = a["suggested_replacement"].as_str() else {
+            continue;
+        };
+        if b["suggested_replacement"] != ""
+            || !matches!(
+                (src.get(start..end)?, method),
+                ("map_or(true, ", "is_none_or") | ("map_or(false, ", "is_some_and")
+            )
+        {
+            continue;
+        }
+        return Some((start, end, format!("{method}(")));
+    }
+    None
+}
+
+pub fn finish(files: &Files, diagnostics: &[Value]) -> (Files, Vec<String>) {
+    let mut edits = vec![];
+    for diag in diagnostics {
+        let span = &diag["spans"][0];
+        let Some(id) = span["file_name"]
+            .as_str()
+            .and_then(|s| s.strip_suffix(".rs"))
+        else {
+            continue;
+        };
+        if id == "lib" || id.starts_with("accept_") || !span["expansion"].is_null() {
+            continue;
+        }
+        let Some(src) = files.get(&format!("{id}.rs")) else {
+            continue;
+        };
+        let Some(code) = diag["code"]["code"].as_str() else {
+            continue;
+        };
+        let patch = match code {
+            "clippy::type_complexity" => {
+                let (Some(start), Some(end)) =
+                    (span["byte_start"].as_u64(), span["byte_end"].as_u64())
+                else {
+                    continue;
+                };
+                name_items(src, start as usize, end as usize)
+                    .map(|(pos, text)| (pos, end as usize, text))
+            }
+            "clippy::unnecessary_map_or" => simplify_option(diag, src),
+            _ => None,
+        };
+        if let Some((a, b, text)) = patch {
+            edits.push((id, a, b, text, code));
+        }
+    }
+    let mut files_changed = Files::new();
+    let mut fixes = vec![];
+    let mut last = None;
+    edits.sort_unstable();
+    for (id, a, b, text, code) in edits.into_iter().rev() {
+        if last.is_some_and(|(file, limit)| file == id && b > limit) {
+            continue;
+        }
+        let src = files_changed
+            .entry(id.to_owned())
+            .or_insert_with(|| files[&format!("{id}.rs")].clone());
+        src.replace_range(a..b, &text);
+        fixes.push(format!("{id}.rs {code}"));
+        last = Some((id, a));
+    }
+    (files_changed, fixes)
+}
+
+#[test]
+fn lint_rewrites_are_rechecked() {
+    let mut files=Files::from([("lib.rs".into(),"pub mod jobs;".into()),("jobs.rs".into(),
+        "pub fn empty(s: Option<i32>)->bool {\n    let mut history: Vec<(&str, Option<(i64, i64, i64)>)> = Vec::new();\n    if s.is_some(){history.push((\"item\", None));}\n    s.map_or(true, |v| v>1)\n}".into())]);
+    let (warnings, fixes) = crate::check::finalize(&mut files).unwrap();
+    assert_eq!(fixes.len(), 2, "{warnings:?}");
+    assert!(warnings.is_empty(), "{warnings:?}");
+    assert!(files["jobs.rs"].contains("type HistoryItem<'a>"));
+    assert!(files["jobs.rs"].contains(".is_none_or("));
+    assert!(crate::check::finalize(&mut files).unwrap().1.is_empty());
+}

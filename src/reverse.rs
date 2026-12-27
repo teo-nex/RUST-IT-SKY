@@ -53,7 +53,7 @@ fn native(path: &Path, selector: &str) -> Result<Value> {
         json!({"source":"SkyRe 54496abc","sha256":sha(bytes.as_slice()),"architecture":image.arch,"symbol":image.names.get(start),"start":format!("{start:#x}"),"end_exclusive":format!("{end:#x}"),"assembly":lines,"limits":"Static function extent only. Calls, signedness and runtime behavior require independent tests."}),
     )
 }
-fn position(s: &str, point: &Value) -> Result<usize> {
+pub(crate) fn position(s: &str, point: &Value) -> Result<usize> {
     let line = point["line"].as_u64().context("line")? as usize;
     let col = point["column"].as_u64().context("column")? as usize;
     ensure!(line > 0, "invalid source location");
@@ -145,6 +145,7 @@ fn javascript(root: &Path, source: &str, symbol: &str) -> Result<Value> {
 }
 pub fn extract(args: &[String]) -> Result<()> {
     let output = match args {
+        [kind, root, entry] if kind == "app" => crate::application::inspect(root, entry)?,
         [kind, path, symbol] if kind == "native" => native(Path::new(path), symbol)?,
         [kind, root, source, symbol] if kind == "js" => {
             javascript(Path::new(root), source, symbol)?

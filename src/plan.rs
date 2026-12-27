@@ -35,7 +35,7 @@ pub struct Loaded {
     pub ancestors: BTreeMap<String, BTreeSet<String>>,
     pub width: usize,
 }
-fn module(id: &str) -> bool {
+pub(crate) fn module(id: &str) -> bool {
     !id.is_empty() && id.len()<=48 && id.as_bytes()[0].is_ascii_lowercase()
     && id.bytes().all(|c|c.is_ascii_lowercase()||c.is_ascii_digit()||c==b'_')
     && !id.starts_with("accept_")

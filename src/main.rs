@@ -1,3 +1,4 @@
+mod application;
 mod check;
 mod interface;
 mod meter;
@@ -47,7 +48,7 @@ fn probe(count: usize) -> Result<()> {
     );
     Ok(())
 }
-const HELP: &str = "sky-swarm reverse native FILE SYMBOL | reverse js APP_DIR PATH FUNCTION\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api] [--jobs 64] [--pack 1..8]\nRun from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
+const HELP: &str = "sky-swarm reverse native FILE SYMBOL | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api] [--jobs 64] [--pack 1..8]\nRun from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
 fn state_dir() -> Result<PathBuf> {
     let root = env::current_dir()?.canonicalize()?;
     Ok(PathBuf::from(env::var_os("HOME").context("HOME")?)
@@ -68,6 +69,7 @@ fn main() -> Result<()> {
             return Ok(());
         }
         "reverse" => return reverse::extract(&args[1..]),
+        "prepare" => return application::prepare(&args[1..]),
         "init" => return plan::init(&args[1..]),
         "status" if args.len() == 1 => {
             let dir = state_dir()?;

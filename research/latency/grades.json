@@ -1,0 +1,182 @@
+[
+  {
+    "task": "native-a",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "native-a",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "native-a",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "native-b",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "native-b",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "native-b",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-a",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-a",
+    "variant": "fast",
+    "grade": "not_delivered",
+    "match": true
+  },
+  {
+    "task": "mix-a",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-b",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-b",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "mix-b",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "arrays",
+    "variant": "previous",
+    "grade": "not_delivered",
+    "match": true
+  },
+  {
+    "task": "arrays",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "arrays",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "text",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "text",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "text",
+    "variant": "previous",
+    "grade": "not_delivered",
+    "match": true
+  },
+  {
+    "task": "accounts",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "accounts",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "accounts",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "formula",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "formula",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "formula",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "routes",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "routes",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "routes",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "rooms",
+    "variant": "solo",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "rooms",
+    "variant": "fast",
+    "grade": "passed",
+    "match": true
+  },
+  {
+    "task": "rooms",
+    "variant": "previous",
+    "grade": "passed",
+    "match": true
+  }
+]

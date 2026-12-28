@@ -1,0 +1,8 @@
+{
+  "last_two": "pub fn last_two(input: &str) -> String {\n    input\n        .chars()\n        .skip(input.chars().count().saturating_sub(2))\n        .collect()\n}\n",
+  "reverse_words": "pub fn reverse_words(input: &str) -> String {\n    input\n        .split(|c: char| c.is_whitespace() || ('\\u{1c}'..='\\u{1f}').contains(&c))\n        .filter(|word| !word.is_empty())\n        .rev()\n        .collect::<Vec<_>>()\n        .join(\" \")\n}\n",
+  "codepoint_sum": "pub fn codepoint_sum(input: &str) -> i64 {\n    input.chars().map(|ch| i64::from(u32::from(ch))).sum()\n}\n",
+  "initials": "pub fn initials(input: &str) -> String {\n    input\n        .split(|c: char| c.is_whitespace() || ('\\u{1c}'..='\\u{1f}').contains(&c))\n        .filter(|word| !word.is_empty())\n        .filter_map(|word| word.chars().next())\n        .collect()\n}\n",
+  "remove_vowels": "pub fn remove_vowels(input: &str) -> String {\n    input\n        .chars()\n        .filter(|c| !\"aeiouAEIOU\".contains(*c))\n        .collect()\n}\n",
+  "mod_hour": "pub fn mod_hour(input: i64) -> i64 {\n    (input).rem_euclid(24)\n}\n"
+}

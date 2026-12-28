@@ -1,0 +1,8 @@
+{
+  "peak_span": "pub fn peak_span(input: &[i32]) -> i64 {\n    if input.is_empty() {\n        0\n    } else {\n        (i64::from(*input.iter().max().expect(\"nonempty\")))\n            - (i64::from(*input.iter().min().expect(\"nonempty\")))\n    }\n}\n",
+  "last_zero": "pub fn last_zero(a: &[i32]) -> i64 {\n    a.iter()\n        .rposition(|&value| value == 0)\n        .map_or(-1, |index| index as i64)\n}\n",
+  "median_low": "pub fn median_low(a: &[i32]) -> i64 {\n    if a.is_empty() {\n        return 0;\n    }\n\n    let mut values = a.to_vec();\n    let index = (values.len() - 1) / 2;\n    let (_, median, _) = values.select_nth_unstable(index);\n    i64::from(*median)\n}\n",
+  "running_max": "pub fn running_max(input: &[i32]) -> Vec<i32> {\n    input\n        .iter()\n        .scan(i32::MIN, |prev, &item| {\n            *prev = (*prev).max(item);\n            Some(*prev)\n        })\n        .collect()\n}\n",
+  "rotate_right": "pub fn rotate_right(input: &[i32]) -> Vec<i32> {\n    input\n        .iter()\n        .copied()\n        .skip(input.len().saturating_sub(1))\n        .chain(input.iter().copied().take(input.len().saturating_sub(1)))\n        .collect()\n}\n",
+  "inversions": "pub fn inversions(a: &[i32]) -> usize {\n    let mut count = 0;\n    for (i, &x) in a.iter().enumerate() {\n        for &y in &a[i + 1..] {\n            if x > y {\n                count += 1;\n            }\n        }\n    }\n    count\n}\n"
+}

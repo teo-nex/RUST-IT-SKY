@@ -1,0 +1,14 @@
+{
+  "op224": "pub fn op224(x: i32) -> i32 { (x << 4).wrapping_add(0x2ab) }",
+  "op225": "pub fn op225(x: i32) -> i32 { x.max(0x2ae) }",
+  "op226": "pub fn op226(x: i32) -> i32 { x.min(0x2b1) }",
+  "op227": "pub fn op227(x: i32) -> i32 { (x << 2).wrapping_sub(0x2b4) }",
+  "op228": "pub fn op228(x: i32) -> i32 { 0x2b7_i32.wrapping_sub(x) }",
+  "op229": "pub fn op229(x: i32) -> i32 { x.wrapping_abs().wrapping_add(0x2ba) }",
+  "op230": "pub fn op230(x: i32) -> i32 { x.wrapping_add(if x < 0x2bd { 7 } else { -7 }) }",
+  "op231": "pub fn op231(x: i32) -> i32 { (x << 3).wrapping_add(0x1600) }",
+  "first_pair": "pub fn first_pair(a: &[i32]) -> usize { a.windows(2).position(|w| w[0] == w[1]).map_or(a.len(), |i| i + 1) }",
+  "pair_deltas": "pub fn pair_deltas(a: &[i32]) -> Vec<i64> { a.windows(2).map(|w| i64::from(w[1]) - i64::from(w[0])).collect() }",
+  "backwards": "pub fn backwards(s: &str) -> String { s.chars().rev().collect() }",
+  "ceil_pages": "pub fn ceil_pages(n: i64) -> i64 { n / 31 + i64::from(n % 31 > 0) }"
+}

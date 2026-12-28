@@ -4,6 +4,7 @@ import argparse
 import math
 import os
 import shutil
+import tempfile
 import time
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from latency import DATA, PANEL
 from latency_score import total, workload
 from paired import digest, prepare, read, save, tree_hash, verify
 from paired_check import toolchain
+from paired_replay import exam_id
 from paired_score import dollars, fee, pct, write_csv
 from report import trace
 
@@ -146,9 +148,15 @@ def collect(folder, spec, mode, budget):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("work", type=Path)
-    parser.add_argument("--live", action="store_true", required=True)
+    parser.add_argument("work", type=Path, nargs="?")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--live", action="store_true")
+    mode.add_argument("--verify", action="store_true")
     args = parser.parse_args()
+    if args.verify:
+        return offline()
+    if args.work is None:
+        parser.error("--live requires a workspace")
     base = args.work.resolve()
     tc = toolchain()
     binary = Path.home() / ".local/bin/sky-swarm"
@@ -191,7 +199,7 @@ def main():
         export(base, data, sha)
 
 
-def export(base, data, sha):
+def export(base, data, sha, out=BASE / "control"):
     def stats(rows):
         return {
             **total(rows),
@@ -227,7 +235,6 @@ def export(base, data, sha):
         "heavy": pair(data[6:]),
         "common": pair([r for r in data if r["task"] in common]),
     }
-    out = BASE / "control"
     out.mkdir(exist_ok=True)
     rows = []
     for (spec, mode, budget), r in zip(schedule(), data, strict=True):
@@ -249,6 +256,51 @@ def export(base, data, sha):
     write_csv(out / "runs.csv", rows)
     save(out / "summary.json", result)
     save(out / "receipts.json", data)
+
+
+def offline():
+    root = BASE / "control"
+    data = read(root / "receipts.json")
+    sha = read(BASE / "local.json")["binary_sha256"]
+    expected = read(DATA / "paired/candidates/exams.json")
+    tc = toolchain()
+    passed = 0
+    with tempfile.TemporaryDirectory() as work:
+        base = Path(work) / "cases"
+        prepare(base, None)
+        for (spec, mode, budget), r in zip(schedule(), data, strict=True):
+            name = spec["name"]
+            src = root / (name + "-" + mode + ".json")
+            assert (
+                r["task"] == name
+                and r["mode"] == mode
+                and r["ok"] == (r["stage"] == "passed")
+            )
+            assert r["new_delegations"] == len({c["job"] for c in r["calls"]}) <= budget
+            assert r["peak"] <= 3 and r["mcp_ms"] <= r["wall_ms"]
+            for c in r["calls"]:
+                assert c["role"] == "terra" and c["model"] == "codex/gpt-6.1-terra"
+                assert c["end_ms"] >= c["start_ms"]
+            if not src.exists():
+                assert not r["ok"] and r["stage"] == "incomplete" and "sha256" not in r
+                continue
+            assert digest(src.read_bytes()) == r["sha256"]
+            port = base / name / "port"
+            assert exam_id(port) == expected[name]
+            folder = base / mode / name
+            folder.mkdir(parents=True)
+            shutil.copyfile(src, folder / "modules.json")
+            try:
+                assert verify(port, read(src), tc, folder) == spec["modules"] * 2
+                assert r["ok"]
+                passed += 1
+            except (ValueError, RuntimeError) as err:
+                assert not r["ok"] and str(err) == r["stage"]
+        out = base / "recomputed"
+        export(base, data, sha, out)
+        for f in ("summary.json", "runs.csv", "receipts.json"):
+            assert (out / f).read_bytes() == (root / f).read_bytes(), f
+    print(f"Verified {len(data)} trials, {passed} passed, summaries match.")
 
 
 if __name__ == "__main__":

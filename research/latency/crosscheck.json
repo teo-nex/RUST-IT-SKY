@@ -1,0 +1,1489 @@
+{
+  "method": "Nearest unambiguous OmniRoute log by model and end time (within 1 second); each log used once. For metered requests require HTTP 200, equal input and output and compare cached counters. For a failed unmetered attempt look for HTTP 429. This is diagnostic only. Never infer costs from unmatched rows or HTTP codes.",
+  "trial": [
+    {
+      "start_ms": 1798421023411,
+      "role": "astra",
+      "end_ms": 1798421033608,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 2
+    },
+    {
+      "start_ms": 1798421034399,
+      "role": "astra",
+      "end_ms": 1798421036636,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 1
+    },
+    {
+      "start_ms": 1798421038117,
+      "role": "astra",
+      "end_ms": 1798421040721,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421041528,
+      "role": "astra",
+      "end_ms": 1798421044677,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 4
+    },
+    {
+      "start_ms": 1798421045462,
+      "role": "astra",
+      "end_ms": 1798421048283,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421049632,
+      "role": "astra",
+      "end_ms": 1798421060005,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421060346,
+      "role": "astra",
+      "end_ms": 1798421063408,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421064016,
+      "role": "terra",
+      "end_ms": 1798421093824,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421091696,
+      "role": "terra",
+      "end_ms": 1798421097079,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421065213,
+      "role": "terra",
+      "end_ms": 1798421090810,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421090824,
+      "role": "terra",
+      "end_ms": 1798421093138,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421064009,
+      "role": "terra",
+      "end_ms": 1798421090493,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421098083,
+      "role": "astra",
+      "end_ms": 1798421100547,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421101057,
+      "role": "terra",
+      "end_ms": 1798421106604,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421193279,
+      "role": "astra",
+      "end_ms": 1798421204746,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421205768,
+      "role": "astra",
+      "end_ms": 1798421216387,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421217055,
+      "role": "astra",
+      "end_ms": 1798421219315,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421220476,
+      "role": "terra",
+      "end_ms": 1798421228116,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421228128,
+      "role": "terra",
+      "end_ms": 1798421230052,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421231482,
+      "role": "astra",
+      "end_ms": 1798421234379,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421234841,
+      "role": "terra",
+      "end_ms": 1798421242925,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421242942,
+      "role": "terra",
+      "end_ms": 1798421244881,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421243374,
+      "role": "terra",
+      "end_ms": 1798421249652,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421234851,
+      "role": "terra",
+      "end_ms": 1798421244794,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421234863,
+      "role": "terra",
+      "end_ms": 1798421242857,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421250519,
+      "role": "astra",
+      "end_ms": 1798421253229,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421253714,
+      "role": "terra",
+      "end_ms": 1798421259669,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421260045,
+      "role": "terra",
+      "end_ms": 1798421265530,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421259898,
+      "role": "terra",
+      "end_ms": 1798421265362,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -3
+    },
+    {
+      "start_ms": 1798421259070,
+      "role": "terra",
+      "end_ms": 1798421264548,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -3
+    },
+    {
+      "start_ms": 1798421253714,
+      "role": "terra",
+      "end_ms": 1798421259234,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421253714,
+      "role": "terra",
+      "end_ms": 1798421258465,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421388408,
+      "role": "astra",
+      "end_ms": 1798421398437,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421399439,
+      "role": "astra",
+      "end_ms": 1798421402152,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421402813,
+      "role": "terra",
+      "end_ms": 1798421408493,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421402825,
+      "role": "terra",
+      "end_ms": 1798421409589,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421409594,
+      "role": "terra",
+      "end_ms": 1798421411659,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421402819,
+      "role": "terra",
+      "end_ms": 1798421409438,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421472566,
+      "role": "astra",
+      "end_ms": 1798421476093,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421477021,
+      "role": "astra",
+      "end_ms": 1798421485454,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421485727,
+      "role": "astra",
+      "end_ms": 1798421488155,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421488774,
+      "role": "terra",
+      "end_ms": 1798421495435,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421497005,
+      "role": "terra",
+      "end_ms": 1798421502913,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421496987,
+      "role": "terra",
+      "end_ms": 1798421502324,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421495975,
+      "role": "terra",
+      "end_ms": 1798421502747,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421488783,
+      "role": "terra",
+      "end_ms": 1798421496495,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421488767,
+      "role": "terra",
+      "end_ms": 1798421496512,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421625894,
+      "role": "astra",
+      "end_ms": 1798421650038,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 37
+    },
+    {
+      "start_ms": 1798421651286,
+      "role": "astra",
+      "end_ms": 1798421653844,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 2
+    },
+    {
+      "start_ms": 1798421654328,
+      "role": "terra",
+      "end_ms": 1798421657598,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421657602,
+      "role": "terra",
+      "end_ms": 1798421666826,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421686497,
+      "role": "terra",
+      "end_ms": 1798421693435,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421693441,
+      "role": "terra",
+      "end_ms": 1798421703881,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421667958,
+      "role": "terra",
+      "end_ms": 1798421672159,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798421672162,
+      "role": "terra",
+      "end_ms": 1798421685107,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421766455,
+      "role": "astra",
+      "end_ms": 1798421768698,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421769921,
+      "role": "terra",
+      "end_ms": 1798421773440,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421773442,
+      "role": "terra",
+      "end_ms": 1798421783176,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -3
+    },
+    {
+      "start_ms": 1798421769930,
+      "role": "terra",
+      "end_ms": 1798421775773,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421775776,
+      "role": "terra",
+      "end_ms": 1798421785439,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421769907,
+      "role": "terra",
+      "end_ms": 1798421773555,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421773559,
+      "role": "terra",
+      "end_ms": 1798421786637,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421848787,
+      "role": "astra",
+      "end_ms": 1798421851689,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798421852941,
+      "role": "terra",
+      "end_ms": 1798421859647,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421859651,
+      "role": "terra",
+      "end_ms": 1798421867487,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798421867490,
+      "role": "terra",
+      "end_ms": 1798421890422,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421852950,
+      "role": "terra",
+      "end_ms": 1798421856871,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421856873,
+      "role": "terra",
+      "end_ms": 1798421866790,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421852941,
+      "role": "terra",
+      "end_ms": 1798421856489,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421856493,
+      "role": "terra",
+      "end_ms": 1798421870243,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -32
+    },
+    {
+      "start_ms": 1798421952315,
+      "role": "astra",
+      "end_ms": 1798421954947,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 3
+    },
+    {
+      "start_ms": 1798421986261,
+      "role": "terra",
+      "end_ms": 1798421990432,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421990438,
+      "role": "terra",
+      "end_ms": 1798421999759,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421956007,
+      "role": "terra",
+      "end_ms": 1798421959943,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421959946,
+      "role": "terra",
+      "end_ms": 1798421969720,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421970799,
+      "role": "terra",
+      "end_ms": 1798421974539,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798421974544,
+      "role": "terra",
+      "end_ms": 1798421985157,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422000812,
+      "role": "astra",
+      "end_ms": 1798422024972,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798422060823,
+      "role": "astra",
+      "end_ms": 1798422063816,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798422083671,
+      "role": "terra",
+      "end_ms": 1798422087467,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422087471,
+      "role": "terra",
+      "end_ms": 1798422098392,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798422099578,
+      "role": "terra",
+      "end_ms": 1798422104541,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422104548,
+      "role": "terra",
+      "end_ms": 1798422111653,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422064874,
+      "role": "terra",
+      "end_ms": 1798422069204,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422069207,
+      "role": "terra",
+      "end_ms": 1798422080495,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422080505,
+      "role": "terra",
+      "end_ms": 1798422082499,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798422173665,
+      "role": "astra",
+      "end_ms": 1798422175893,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 5
+    },
+    {
+      "start_ms": 1798422177250,
+      "role": "terra",
+      "end_ms": 1798422180573,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422180578,
+      "role": "terra",
+      "end_ms": 1798422193884,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422177278,
+      "role": "terra",
+      "end_ms": 1798422185215,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422185217,
+      "role": "terra",
+      "end_ms": 1798422192250,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422177268,
+      "role": "terra",
+      "end_ms": 1798422182384,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422182387,
+      "role": "terra",
+      "end_ms": 1798422194262,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422194267,
+      "role": "terra",
+      "end_ms": 1798422196414,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422198693,
+      "role": "astra",
+      "end_ms": 1798422219327,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798422220160,
+      "role": "astra",
+      "end_ms": 1798422239344,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798422258706,
+      "role": "astra",
+      "end_ms": 1798422261313,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798422262211,
+      "role": "terra",
+      "end_ms": 1798422265795,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422265798,
+      "role": "terra",
+      "end_ms": 1798422278143,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422278150,
+      "role": "terra",
+      "end_ms": 1798422280429,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422262235,
+      "role": "terra",
+      "end_ms": 1798422266750,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422266754,
+      "role": "terra",
+      "end_ms": 1798422273992,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422262229,
+      "role": "terra",
+      "end_ms": 1798422269777,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422269781,
+      "role": "terra",
+      "end_ms": 1798422276937,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422276945,
+      "role": "terra",
+      "end_ms": 1798422279149,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422342847,
+      "role": "astra",
+      "end_ms": 1798422346026,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798422346496,
+      "role": "terra",
+      "end_ms": 1798422350622,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422350625,
+      "role": "terra",
+      "end_ms": 1798422363468,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798422363485,
+      "role": "terra",
+      "end_ms": 1798422365448,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422378776,
+      "role": "terra",
+      "end_ms": 1798422383526,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422383532,
+      "role": "terra",
+      "end_ms": 1798422390025,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422366463,
+      "role": "terra",
+      "end_ms": 1798422370690,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422370695,
+      "role": "terra",
+      "end_ms": 1798422378206,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    }
+  ],
+  "pilot": [
+    {
+      "start_ms": 1798420636065,
+      "role": "terra",
+      "end_ms": 1798420639369,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798420639375,
+      "role": "terra",
+      "end_ms": 1798420652617,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420636131,
+      "role": "terra",
+      "end_ms": 1798420639840,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420639843,
+      "role": "terra",
+      "end_ms": 1798420652322,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798420652332,
+      "role": "terra",
+      "end_ms": 1798420652354,
+      "result": "unmatched",
+      "status": null,
+      "delta_ms": null
+    },
+    {
+      "start_ms": 1798420636108,
+      "role": "terra",
+      "end_ms": 1798420639554,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420639559,
+      "role": "terra",
+      "end_ms": 1798420662216,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798420636125,
+      "role": "terra",
+      "end_ms": 1798420641601,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798420636108,
+      "role": "terra",
+      "end_ms": 1798420641898,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798420636162,
+      "role": "terra",
+      "end_ms": 1798420641380,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798420636097,
+      "role": "terra",
+      "end_ms": 1798420640623,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420640626,
+      "role": "terra",
+      "end_ms": 1798420649586,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420636153,
+      "role": "terra",
+      "end_ms": 1798420641819,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420636158,
+      "role": "terra",
+      "end_ms": 1798420641654,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420636168,
+      "role": "terra",
+      "end_ms": 1798420641707,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -3
+    },
+    {
+      "start_ms": 1798420636131,
+      "role": "terra",
+      "end_ms": 1798420641871,
+      "result": "capacity",
+      "status": 429,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798420636128,
+      "role": "terra",
+      "end_ms": 1798420639406,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798420639410,
+      "role": "terra",
+      "end_ms": 1798420651166,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    }
+  ],
+  "control": [
+    {
+      "start_ms": 1798422477426,
+      "role": "terra",
+      "end_ms": 1798422480742,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422480745,
+      "role": "terra",
+      "end_ms": 1798422489766,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422477416,
+      "role": "terra",
+      "end_ms": 1798422480049,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422480052,
+      "role": "terra",
+      "end_ms": 1798422490037,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422477430,
+      "role": "terra",
+      "end_ms": 1798422482963,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -3
+    },
+    {
+      "start_ms": 1798422482969,
+      "role": "terra",
+      "end_ms": 1798422495093,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422558300,
+      "role": "terra",
+      "end_ms": 1798422562501,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422562503,
+      "role": "terra",
+      "end_ms": 1798422571514,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422590163,
+      "role": "terra",
+      "end_ms": 1798422593978,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422593983,
+      "role": "terra",
+      "end_ms": 1798422605226,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422572759,
+      "role": "terra",
+      "end_ms": 1798422577252,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798422577256,
+      "role": "terra",
+      "end_ms": 1798422589452,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422728245,
+      "role": "terra",
+      "end_ms": 1798422732151,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422732157,
+      "role": "terra",
+      "end_ms": 1798422741666,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422668005,
+      "role": "terra",
+      "end_ms": 1798422671829,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422671832,
+      "role": "terra",
+      "end_ms": 1798422687983,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798422689504,
+      "role": "terra",
+      "end_ms": 1798422716018,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422716023,
+      "role": "terra",
+      "end_ms": 1798422727106,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422804443,
+      "role": "terra",
+      "end_ms": 1798422811233,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422811236,
+      "role": "terra",
+      "end_ms": 1798422817021,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -3
+    },
+    {
+      "start_ms": 1798422817023,
+      "role": "terra",
+      "end_ms": 1798422841166,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422804467,
+      "role": "terra",
+      "end_ms": 1798422808620,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422808623,
+      "role": "terra",
+      "end_ms": 1798422818829,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422804475,
+      "role": "terra",
+      "end_ms": 1798422808274,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422808277,
+      "role": "terra",
+      "end_ms": 1798422822678,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422904568,
+      "role": "terra",
+      "end_ms": 1798422907552,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422907554,
+      "role": "terra",
+      "end_ms": 1798422922849,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422904578,
+      "role": "terra",
+      "end_ms": 1798422912067,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422912069,
+      "role": "terra",
+      "end_ms": 1798422918895,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422918907,
+      "role": "terra",
+      "end_ms": 1798422920858,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422904554,
+      "role": "terra",
+      "end_ms": 1798422908562,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422908564,
+      "role": "terra",
+      "end_ms": 1798422920620,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422920631,
+      "role": "terra",
+      "end_ms": 1798422922865,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798423009952,
+      "role": "terra",
+      "end_ms": 1798423013828,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423013832,
+      "role": "terra",
+      "end_ms": 1798423024855,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423025546,
+      "role": "terra",
+      "end_ms": 1798423032278,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423032284,
+      "role": "terra",
+      "end_ms": 1798423039668,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798422986298,
+      "role": "terra",
+      "end_ms": 1798422990050,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798422990054,
+      "role": "terra",
+      "end_ms": 1798423002249,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423002265,
+      "role": "terra",
+      "end_ms": 1798423008595,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423102337,
+      "role": "terra",
+      "end_ms": 1798423106155,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423106158,
+      "role": "terra",
+      "end_ms": 1798423119715,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423132761,
+      "role": "terra",
+      "end_ms": 1798423137177,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798423137183,
+      "role": "terra",
+      "end_ms": 1798423144675,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798423120795,
+      "role": "terra",
+      "end_ms": 1798423125305,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": 0
+    },
+    {
+      "start_ms": 1798423125309,
+      "role": "terra",
+      "end_ms": 1798423132208,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798423206951,
+      "role": "terra",
+      "end_ms": 1798423210617,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423210620,
+      "role": "terra",
+      "end_ms": 1798423223730,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423223737,
+      "role": "terra",
+      "end_ms": 1798423225527,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -2
+    },
+    {
+      "start_ms": 1798423206986,
+      "role": "terra",
+      "end_ms": 1798423212013,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423212016,
+      "role": "terra",
+      "end_ms": 1798423219674,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423219685,
+      "role": "terra",
+      "end_ms": 1798423222500,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423206978,
+      "role": "terra",
+      "end_ms": 1798423210384,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    },
+    {
+      "start_ms": 1798423210388,
+      "role": "terra",
+      "end_ms": 1798423220104,
+      "result": "matched",
+      "status": 200,
+      "delta_ms": -1
+    }
+  ]
+}

@@ -24,6 +24,7 @@ use worker::{Engine, sha};
 
 const MAX_JOBS: usize = 128;
 const DEFAULT_JOBS: usize = 64;
+const PARALLEL_JOBS: usize = 3;
 
 fn number(args: &[String], opt: &str, default: usize) -> Result<usize> {
     Ok(match args.iter().position(|a| a == opt) {
@@ -68,7 +69,7 @@ fn probe(count: usize) -> Result<()> {
     );
     Ok(())
 }
-const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api|parallel] [--native auto|sky] [--python sky|auto] [--jobs 64] [--pack 1..8]\n1..128 slots (default 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
+const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api|parallel] [--native auto|sky] [--python sky|auto] [--jobs 64] [--pack 1..8]\n1..128 slots (default 3 with --deps parallel, otherwise 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
 fn state_dir() -> Result<PathBuf> {
     let root = env::current_dir()?.canonicalize()?;
     Ok(PathBuf::from(env::var_os("HOME").context("HOME")?)
@@ -141,7 +142,20 @@ fn main() -> Result<()> {
             "{HELP}"
         );
     }
-    let count = number(&args, "--jobs", DEFAULT_JOBS)?;
+    let dep_policy = args
+        .windows(2)
+        .find(|p| p[0] == "--deps")
+        .map_or("full", |p| p[1].as_str());
+    let parallel = dep_policy == "parallel";
+    let count = number(
+        &args,
+        "--jobs",
+        if parallel {
+            PARALLEL_JOBS
+        } else {
+            DEFAULT_JOBS
+        },
+    )?;
     ensure!((1..=MAX_JOBS).contains(&count), "jobs 1..{MAX_JOBS}");
     if cmd == "probe" {
         return probe(count);
@@ -150,20 +164,16 @@ fn main() -> Result<()> {
     let plan = plan::Loaded::load(&root)?;
     let pack = number(&args, "--pack", 1)?;
     ensure!((1..=8).contains(&pack), "--pack 1..8");
+    let batches = plan.batches(pack);
     if cmd == "plan" {
         println!(
             "{}",
-            json!({"model":sky::MODEL,"modules":plan.jobs.len(),"holdout_modules":plan.holdout.len(),"widest_layer":plan.width,"max_new_delegations":plan.batches(pack).len(),"selected_bytes":plan.inputs.values().flat_map(|f|f.values()).map(String::len).sum::<usize>()})
+            json!({"model":sky::MODEL,"modules":plan.jobs.len(),"holdout_modules":plan.holdout.len(),"widest_layer":plan.width,"max_new_delegations":batches.len(),"parallel_ready":interface::declarations(&plan, &batches).is_ok(),"parallel_default_jobs":PARALLEL_JOBS,"selected_bytes":plan.inputs.values().flat_map(|f|f.values()).map(String::len).sum::<usize>()})
         );
         return Ok(());
     }
     let budget = number(&args, "--budget", usize::MAX)?;
     ensure!(budget <= 4096, "explicit --budget 0..4096 required");
-    let dep_policy = args
-        .windows(2)
-        .find(|p| p[0] == "--deps")
-        .map(|p| p[1].as_str())
-        .unwrap_or("full");
     ensure!(
         matches!(dep_policy, "full" | "api" | "parallel"),
         "--deps full|api|parallel"
@@ -182,8 +192,6 @@ fn main() -> Result<()> {
         python == "sky" || pack == 1,
         "--python auto requires --pack 1"
     );
-    let parallel = dep_policy == "parallel";
-    let batches = plan.batches(pack);
     let declarations = if parallel {
         interface::declarations(&plan, &batches)?
     } else {
@@ -199,6 +207,12 @@ fn main() -> Result<()> {
         .truncate(false)
         .open(state.join("lock"))?;
     guard.try_lock().context("project already active")?;
+    let t = Instant::now();
+    let leaves = if python == "auto" {
+        local::python(&plan).context("Python static translator unavailable; use --python sky")?
+    } else {
+        check::Files::new()
+    };
     let run = state.join(format!(
         "run-{}",
         SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
@@ -216,12 +230,6 @@ fn main() -> Result<()> {
     publish(0, 0)?;
     println!("run {}", run.display());
     std::io::Write::flush(&mut std::io::stdout())?;
-    let t = Instant::now();
-    let leaves = if python == "auto" {
-        local::python(&plan).context("Python static translator unavailable; use --python sky")?
-    } else {
-        check::Files::new()
-    };
     let group = if pack == 1 {
         local::group(&plan, &state, &leaves, native == "auto").unwrap_or_default()
     } else {
@@ -317,7 +325,7 @@ fn main() -> Result<()> {
     }
     let summary = json!({
         "run":run,"model":sky::MODEL,"sky":engine.version,
-        "deps":dep_policy,"parallel_drafts":result.records.values().filter(|r|r["generation_ms"].is_number()).count(),"elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
+        "deps":dep_policy,"jobs":count,"parallel_drafts":result.records.values().filter(|r|r["generation_ms"].is_number()).count(),"elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
         "provider_pause":engine.paused.get(),
         "skipped_after_pause":result.records.values().filter(|r| r["stage"]=="provider_paused").count(),
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
@@ -325,6 +333,7 @@ fn main() -> Result<()> {
         "native":native,"python":python,
         "local_python":result.modules.keys().filter(|id|leaves.contains_key(*id) && result.records[*id]["mode"]=="local").count(),
         "local_group_check":group.is_some(),
+        "local_after_failure":result.records.values().filter(|r|r["local_after_failure"]==true && r["state"]=="passed").count(),
         "local_translations":result.records.values().filter(|r|r["mode"]=="local" && r["state"]=="passed").count(),
         "local_repairs":result.records.values().filter(|r|r["local_repair"]==true && r["state"]=="passed").count(),
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),

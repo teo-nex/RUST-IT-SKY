@@ -43,7 +43,7 @@ class Client:
         try:
             self.request(
                 "initialize",
-                clientInfo={"name": "sky_swarm_bench", "version": "0.5.0"},
+                clientInfo={"name": "sky_swarm_bench", "version": "0.6.0"},
                 capabilities={"experimentalApi": True},
             )
             print('{"method":"initialized"}', file=self.proc.stdin, flush=True)

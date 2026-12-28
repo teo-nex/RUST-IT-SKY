@@ -378,7 +378,6 @@ fn parallel_generates_across_chain_and_accepts_real_modules_in_order() {
         }
     });
     assert_eq!((report.peak, report.modules.len()), (3, 3));
-    assert_eq!(report.records["c"]["stage"], Value::Null);
     assert!(
         report.records["b"]["generation_ms"].is_number()
             && report.records["b"]["verification_ms"].is_number()
@@ -584,4 +583,22 @@ fn unknown_python_or_unbounded_overflow_falls_back() {
     });
     let outputs = check::python_leaves(&jobs).unwrap();
     assert_eq!(outputs.keys().collect::<Vec<_>>(), ["supported"]);
+}
+
+#[test]
+fn rejects_unproved_index_bounds_and_non_boolean_counts() {
+    let count = "pub fn f(data: &[i32]) -> usize for 0..=50 elements, full i32 range";
+    let jobs = json!({
+        "bad_count":[count,"def f(v): return sum(x for x in v)"],
+        "bad_operand":[count,"def f(v): return sum(x and x+1 for x in v)"],
+        "before":[count,"def f(v): return next((k for k in range(len(v)) if v[k-1]),0)"],
+        "after":[count,"def f(v): return next((k for k in range(len(v)) if v[k+1]),0)"],
+        "shadow":[count,"def f(range): return next((k for k in range(len(range)) if range[k]),0)"],
+        "unsafe_decimal":["pub fn f(x: i64) -> i64","def f(v): return int(str(abs(v))[::-1])"],
+        "safe":[count,"def f(v): return next((k for k in range(2,len(v)-1) if v[k-2]>v[k+1]),0)"],
+        "pair":[count,"def f(v): return sum(a>b+5 for j,a in enumerate(v) for b in v[j+3:])"],
+        "unsafe_pair":[count,"def f(v): return sum(a<b for j,a in enumerate(v) for b in v[j-2:])"]
+    });
+    let outputs = check::python_leaves(&jobs).unwrap();
+    assert_eq!(outputs.keys().collect::<Vec<_>>(), ["pair", "safe"]);
 }

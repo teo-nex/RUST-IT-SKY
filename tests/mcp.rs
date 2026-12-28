@@ -44,7 +44,12 @@ fn discovery_and_plan() {
     assert_eq!(tools.len(), 7);
     let run = tools.iter().find(|t| t["name"] == "swarm_run").unwrap();
     assert_eq!(run["inputSchema"]["properties"]["jobs"]["maximum"], 128);
+    let prop = &run["inputSchema"]["properties"];
+    assert_eq!(prop["python"]["default"], "sky");
+    assert_eq!(prop["deps"]["enum"], json!(["api", "full", "parallel"]));
     assert_eq!(content(&r[2])["modules"], 3);
+    assert_eq!(content(&r[2])["parallel_default_jobs"], 3);
+    assert_eq!(content(&r[2])["parallel_ready"], false);
     assert_eq!(r[3]["id"], "p");
 }
 #[test]

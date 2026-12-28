@@ -327,7 +327,22 @@ impl Engine<'_> {
             save_receipt(&receipt, &r)?;
             r
         };
-        let modules = self.accept(&reply, &req, &inputs, ids, row)?;
+        let accepted = self.accept(&reply, &req, &inputs, ids, row);
+        // A previous capacity failure is not candidate code. Keep the receipt
+        // intact and recheck a newly supported offline translation from scratch.
+        if accepted.is_err()
+            && matches!(row["mode"].as_str(), Some("cache" | "recovery"))
+            && row["sky_state"] == "FAILED"
+            && row["provider_failure"].is_string()
+            && !defer
+            && let Some(candidate) = local.as_ref()
+        {
+            row["previous_mode"] = row["mode"].clone();
+            row["mode"] = json!("local");
+            row["local_after_failure"] = json!(true);
+            return self.verify(suite, candidate.clone(), ids, row);
+        }
+        let modules = accepted?;
         for (id, code) in &modules {
             row["sky_sha256"][id] = json!(sha(code));
         }
@@ -418,9 +433,11 @@ impl Engine<'_> {
                 .as_str()
                 .or_else(|| result["error"].as_str())
                 .unwrap_or_default();
-            if row["mode"] == "new" && matches!(code, "MODEL_RATE_LIMITED" | "MODEL_PROVIDER_ERROR")
-            {
-                self.paused.get_or_init(|| code.to_owned());
+            if matches!(code, "MODEL_RATE_LIMITED" | "MODEL_PROVIDER_ERROR") {
+                row["provider_failure"] = json!(code);
+                if row["mode"] == "new" {
+                    self.paused.get_or_init(|| code.to_owned());
+                }
             }
             bail!("Sky {} {}", fin["state"], result["error"])
         }

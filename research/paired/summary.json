@@ -404,5 +404,79 @@
       "per_accepted_usd_saving_pct": 62.167,
       "per_accepted_ms_saving_pct": -750.13
     }
+  },
+  "latency_sensitivity": {
+    "threshold_ms": 240000,
+    "retained_tasks": [
+      "native-b",
+      "mix-b",
+      "accounts",
+      "formula",
+      "routes",
+      "rooms"
+    ],
+    "measured_retained_pairs": {
+      "solo": {
+        "attempts": 6,
+        "accepted": 6,
+        "model_calls": 6,
+        "astra_calls": 6,
+        "terra_calls": 0,
+        "input": 7608,
+        "cached": 0,
+        "missing_cache": 0,
+        "cache_fraction_min": 0.0,
+        "output": 5020,
+        "astra_usd": 0.261664,
+        "terra_usd": 0.0,
+        "usd": 0.261664,
+        "zero_cache_usd": 0.261664,
+        "best_missing_cache_usd": 0.261664,
+        "wall_ms": 119824,
+        "per_accepted_usd": 0.04361067,
+        "per_accepted_ms": 19970.67,
+        "local": 0,
+        "new_delegations": 0
+      },
+      "swarm": {
+        "attempts": 6,
+        "accepted": 6,
+        "model_calls": 37,
+        "astra_calls": 6,
+        "terra_calls": 31,
+        "input": 91552,
+        "cached": 66642,
+        "missing_cache": 1,
+        "cache_fraction_min": 0.727914,
+        "output": 7313,
+        "astra_usd": 0.02688,
+        "terra_usd": 0.0614471,
+        "usd": 0.0883271,
+        "zero_cache_usd": 0.151637,
+        "best_missing_cache_usd": 0.08608605,
+        "wall_ms": 233077,
+        "per_accepted_usd": 0.01472118,
+        "per_accepted_ms": 38846.17,
+        "local": 20,
+        "new_delegations": 16
+      },
+      "per_accepted_usd_saving_pct": 66.244,
+      "per_accepted_ms_saving_pct": -94.516,
+      "usd_saving_pct": 66.244,
+      "wall_ms_saving_pct": -94.516,
+      "zero_cache_usd_saving_pct": 42.049
+    },
+    "adjusted_full_panel": {
+      "solo": {
+        "slow_calls": 0,
+        "removed_ms": 0,
+        "estimated_wall_ms": 161690
+      },
+      "swarm": {
+        "slow_calls": 4,
+        "removed_ms": 954773,
+        "estimated_wall_ms": 284485
+      }
+    }
   }
 }

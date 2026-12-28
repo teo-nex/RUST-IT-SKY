@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import itertools
 import math
 import statistics
 from pathlib import Path
@@ -91,6 +92,43 @@ def compare(pairs):
     return result
 
 
+def exclusive_wait(calls, threshold_ms):
+    """Time covered only by slow calls, retaining overlap with shorter calls."""
+    cuts = sorted({c[k] for c in calls for k in ("start_ms", "end_ms")})
+    wait = 0
+    for start, end in itertools.pairwise(cuts):
+        live = [c for c in calls if c["start_ms"] <= start < c["end_ms"]]
+        if live and all(c["ms"] >= threshold_ms for c in live):
+            wait += end - start
+    return wait
+
+
+def latency_sensitivity(pairs, threshold_ms=240000):
+    """Post-hoc sensitivity. Never alter raw receipts or impute API discounts."""
+    arms = ("solo", "swarm")
+    retained = [
+        p
+        for p in pairs
+        if all(c["ms"] < threshold_ms for arm in arms for c in p[arm]["calls"])
+    ]
+    estimate = {}
+    for arm in arms:
+        removed = sum(exclusive_wait(p[arm]["calls"], threshold_ms) for p in pairs)
+        estimate[arm] = {
+            "slow_calls": sum(
+                c["ms"] >= threshold_ms for p in pairs for c in p[arm]["calls"]
+            ),
+            "removed_ms": removed,
+            "estimated_wall_ms": sum(p[arm]["wall_ms"] for p in pairs) - removed,
+        }
+    return {
+        "threshold_ms": threshold_ms,
+        "retained_tasks": [p["spec"]["name"] for p in retained],
+        "measured_retained_pairs": compare(retained),
+        "adjusted_full_panel": estimate,
+    }
+
+
 def summarize(pairs):
     both = [p for p in pairs if p["solo"]["ok"] and p["swarm"]["ok"]]
     groups = {
@@ -129,6 +167,7 @@ def summarize(pairs):
             for k in ("per_accepted_usd_saving_pct", "per_accepted_ms_saving_pct")
         }
     answer["leave_one_out"] = omitted
+    answer["latency_sensitivity"] = latency_sensitivity(pairs)
     return answer
 
 

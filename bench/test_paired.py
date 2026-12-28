@@ -5,7 +5,14 @@ from pathlib import Path
 
 from paired import read
 from paired_agent import request
-from paired_score import compare, dollars, fee, total
+from paired_score import (
+    compare,
+    dollars,
+    exclusive_wait,
+    fee,
+    latency_sensitivity,
+    total,
+)
 
 
 def call(role="astra", cached=500):
@@ -23,6 +30,27 @@ def trial(ok, ms, *calls):
 
 
 class Accounting(unittest.TestCase):
+    def test_parallel_slow_calls(self):
+        def span(a, b):
+            return {**call(), "start_ms": a, "end_ms": b, "ms": b - a}
+
+        calls = [span(0, 100), span(50, 150), span(20, 40), span(25, 45)]
+        self.assertEqual(exclusive_wait(calls, 100), 125)
+        quick = trial(True, 20, span(0, 20))
+        pairs = [
+            {"spec": {"name": "keep"}, "solo": quick, "swarm": quick},
+            {
+                "spec": {"name": "drop"},
+                "solo": trial(True, 160, *calls),
+                "swarm": quick,
+            },
+        ]
+        data = latency_sensitivity(pairs, 100)
+        self.assertEqual(data["retained_tasks"], ["keep"])
+        self.assertEqual(data["measured_retained_pairs"]["swarm"]["wall_ms"], 20)
+        self.assertEqual(data["adjusted_full_panel"]["solo"]["estimated_wall_ms"], 55)
+        self.assertEqual(data["adjusted_full_panel"]["swarm"]["estimated_wall_ms"], 40)
+
     def test_api_price(self):
         # Cached input is a subset, reasoning is already part of output.
         self.assertEqual(dollars(fee(call())), 0.0082)

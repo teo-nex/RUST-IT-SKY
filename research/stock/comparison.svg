@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1000" width="1280" height="1000" role="img" aria-labelledby="title desc">
+<title id="title">Перенос ядра TodoMVC на Rust</title><desc id="desc">Девять прогонов, длительности запросов, время до выдачи кода и проверки, стоимость Terra и результаты Clippy.</desc>
+<rect x="0.00" y="0" width="1280.00" height="1000" rx="0" fill="#f8faf9"/>
+<text x="48.00" y="48" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#007557">RUST IT SKY    /    28 ДЕКАБРЯ 2026</text>
+<text x="48.00" y="99" font-family="Arial, sans-serif" font-size="38" font-weight="700" text-anchor="start" fill="#142b3b">Сколько занял перенос ядра TodoMVC на Rust</text>
+<text x="48.00" y="137" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#466073">Один набор JS-фрагментов, четыре модуля, три повтора. Все запросы Terra показаны в масштабе.</text>
+<text x="48.00" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#466073">Режим</text>
+<text x="257.00" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#466073">Запросы Terra, с</text>
+<text x="820.00" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#466073">Выдача, с</text>
+<text x="956.00" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#466073">Итого, с</text>
+<text x="1116.00" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#466073">USD ≈</text>
+<text x="1226.00" y="195" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#466073">Clippy</text>
+<text x="253.00" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#466073">0</text>
+<text x="338.60" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#466073">16</text>
+<text x="424.20" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#466073">32</text>
+<text x="509.80" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#466073">48</text>
+<text x="595.40" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#466073">64</text>
+<text x="681.00" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#466073">80</text>
+<rect x="36.00" y="236" width="1207.00" height="192" rx="12" fill="#ffffff"/>
+<rect x="257.00" y="236" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="342.60" y="236" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="428.20" y="236" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="513.80" y="236" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="599.40" y="236" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="685.00" y="236" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<text x="52.00" y="274" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#6554ae">Один Sky</text>
+<text x="226.00" y="274" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">A1</text>
+<rect x="257.00" y="260" width="43.22" height="16" rx="2" fill="#6554ae"/>
+<rect x="301.40" y="260" width="83.08" height="16" rx="2" fill="#6554ae"/>
+<rect x="385.73" y="260" width="9.27" height="16" rx="2" fill="#6554ae"/>
+<text x="820.00" y="275" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">26,7</text>
+<text x="956.00" y="275" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">42,0*</text>
+<text x="1116.00" y="275" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,01196</text>
+<text x="1226.00" y="274" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#974719">2</text>
+<text x="52.00" y="338" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#6554ae">Один Sky</text>
+<text x="226.00" y="338" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">A2</text>
+<rect x="257.00" y="324" width="80.46" height="16" rx="2" fill="#6554ae"/>
+<rect x="338.77" y="324" width="47.85" height="16" rx="2" fill="#6554ae"/>
+<rect x="387.72" y="324" width="96.28" height="16" rx="2" fill="#6554ae"/>
+<rect x="485.25" y="324" width="67.61" height="16" rx="2" fill="#6554ae"/>
+<text x="820.00" y="339" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">56,4</text>
+<text x="956.00" y="339" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">56,8</text>
+<text x="1116.00" y="339" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,01108</text>
+<text x="1226.00" y="338" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#974719">1</text>
+<text x="52.00" y="402" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#6554ae">Один Sky</text>
+<text x="226.00" y="402" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">A3</text>
+<rect x="257.00" y="388" width="239.63" height="16" rx="2" fill="#6554ae"/>
+<rect x="497.88" y="388" width="45.00" height="16" rx="2" fill="#6554ae"/>
+<rect x="544.14" y="388" width="96.94" height="16" rx="2" fill="#6554ae"/>
+<rect x="642.50" y="388" width="14.82" height="16" rx="2" fill="#6554ae"/>
+<text x="820.00" y="403" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">76,3</text>
+<text x="956.00" y="403" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">78,2</text>
+<text x="1116.00" y="403" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,00838</text>
+<text x="1226.00" y="402" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#974719">1</text>
+<rect x="36.00" y="442" width="1207.00" height="192" rx="12" fill="#ffffff"/>
+<rect x="257.00" y="442" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="342.60" y="442" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="428.20" y="442" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="513.80" y="442" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="599.40" y="442" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="685.00" y="442" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<text x="52.00" y="480" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#126990">Sky × 4</text>
+<text x="226.00" y="480" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">B1</text>
+<rect x="257.12" y="455" width="43.57" height="8" rx="2" fill="#126990"/>
+<rect x="301.74" y="455" width="26.93" height="8" rx="2" fill="#126990"/>
+<rect x="257.00" y="465" width="31.35" height="8" rx="2" fill="#126990"/>
+<rect x="289.43" y="465" width="56.22" height="8" rx="2" fill="#126990"/>
+<rect x="257.19" y="475" width="38.34" height="8" rx="2" fill="#126990"/>
+<rect x="296.60" y="475" width="27.39" height="8" rx="2" fill="#126990"/>
+<rect x="257.28" y="485" width="42.23" height="8" rx="2" fill="#126990"/>
+<rect x="300.60" y="485" width="46.86" height="8" rx="2" fill="#126990"/>
+<rect x="348.51" y="485" width="10.55" height="8" rx="2" fill="#126990"/>
+<text x="820.00" y="481" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">20,0</text>
+<text x="956.00" y="481" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">20,6</text>
+<text x="1116.00" y="481" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,01727</text>
+<text x="1226.00" y="480" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#974719">1</text>
+<text x="52.00" y="544" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#126990">Sky × 4</text>
+<text x="226.00" y="544" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">B2</text>
+<rect x="257.07" y="519" width="21.23" height="8" rx="2" fill="#126990"/>
+<rect x="279.34" y="519" width="29.78" height="8" rx="2" fill="#126990"/>
+<rect x="257.00" y="529" width="19.99" height="8" rx="2" fill="#126990"/>
+<rect x="278.01" y="529" width="25.05" height="8" rx="2" fill="#126990"/>
+<rect x="257.07" y="539" width="25.79" height="8" rx="2" fill="#126990"/>
+<rect x="283.89" y="539" width="29.26" height="8" rx="2" fill="#126990"/>
+<rect x="257.01" y="549" width="24.72" height="8" rx="2" fill="#126990"/>
+<rect x="282.76" y="549" width="44.76" height="8" rx="2" fill="#126990"/>
+<text x="820.00" y="545" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">14,3</text>
+<text x="956.00" y="545" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">15,0</text>
+<text x="1116.00" y="545" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,00959</text>
+<text x="1226.00" y="544" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#974719">2</text>
+<text x="52.00" y="608" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#126990">Sky × 4</text>
+<text x="226.00" y="608" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">B3</text>
+<rect x="257.04" y="583" width="42.98" height="8" rx="2" fill="#126990"/>
+<rect x="301.07" y="583" width="74.10" height="8" rx="2" fill="#126990"/>
+<rect x="376.22" y="583" width="16.41" height="8" rx="2" fill="#126990"/>
+<rect x="257.00" y="593" width="36.00" height="8" rx="2" fill="#126990"/>
+<rect x="294.03" y="593" width="47.50" height="8" rx="2" fill="#126990"/>
+<rect x="257.11" y="603" width="38.41" height="8" rx="2" fill="#126990"/>
+<rect x="296.56" y="603" width="44.93" height="8" rx="2" fill="#126990"/>
+<rect x="257.16" y="613" width="31.54" height="8" rx="2" fill="#126990"/>
+<rect x="289.79" y="613" width="48.28" height="8" rx="2" fill="#126990"/>
+<rect x="339.11" y="613" width="20.76" height="8" rx="2" fill="#126990"/>
+<text x="820.00" y="609" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">26,4</text>
+<text x="956.00" y="609" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">26,9</text>
+<text x="1116.00" y="609" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,00985</text>
+<text x="1226.00" y="608" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#974719">2</text>
+<rect x="36.00" y="648" width="1207.00" height="192" rx="12" fill="#ffffff"/>
+<rect x="257.00" y="648" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="342.60" y="648" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="428.20" y="648" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="513.80" y="648" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="599.40" y="648" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<rect x="685.00" y="648" width="1.00" height="192" rx="0" fill="#dce5e9"/>
+<text x="52.00" y="686" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007557">RUST IT SKY × 4</text>
+<text x="226.00" y="686" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">C1</text>
+<rect x="257.14" y="661" width="23.29" height="8" rx="2" fill="#007557"/>
+<rect x="281.45" y="661" width="28.54" height="8" rx="2" fill="#007557"/>
+<rect x="257.17" y="671" width="26.35" height="8" rx="2" fill="#007557"/>
+<rect x="284.56" y="671" width="30.50" height="8" rx="2" fill="#007557"/>
+<rect x="257.00" y="681" width="33.85" height="8" rx="2" fill="#007557"/>
+<rect x="291.89" y="681" width="41.43" height="8" rx="2" fill="#007557"/>
+<rect x="257.27" y="691" width="33.42" height="8" rx="2" fill="#007557"/>
+<rect x="291.81" y="691" width="41.22" height="8" rx="2" fill="#007557"/>
+<text x="820.00" y="687" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">16,6</text>
+<text x="956.00" y="687" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">68,3*</text>
+<text x="1116.00" y="687" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,01232</text>
+<text x="1226.00" y="686" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#007557">0</text>
+<text x="52.00" y="750" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007557">RUST IT SKY × 4</text>
+<text x="226.00" y="750" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">C2</text>
+<rect x="257.00" y="725" width="68.49" height="8" rx="2" fill="#007557"/>
+<rect x="326.53" y="725" width="34.63" height="8" rx="2" fill="#007557"/>
+<rect x="257.04" y="735" width="40.23" height="8" rx="2" fill="#007557"/>
+<rect x="298.30" y="735" width="62.15" height="8" rx="2" fill="#007557"/>
+<rect x="257.10" y="745" width="68.34" height="8" rx="2" fill="#007557"/>
+<rect x="326.48" y="745" width="33.73" height="8" rx="2" fill="#007557"/>
+<rect x="257.00" y="755" width="68.38" height="8" rx="2" fill="#007557"/>
+<rect x="326.43" y="755" width="56.57" height="8" rx="2" fill="#007557"/>
+<text x="820.00" y="751" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">27,1</text>
+<text x="956.00" y="751" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">27,4</text>
+<text x="1116.00" y="751" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,00910</text>
+<text x="1226.00" y="750" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#007557">0</text>
+<text x="52.00" y="814" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#007557">RUST IT SKY × 4</text>
+<text x="226.00" y="814" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#466073">C3</text>
+<rect x="257.00" y="789" width="97.43" height="8" rx="2" fill="#007557"/>
+<rect x="355.48" y="789" width="109.76" height="8" rx="2" fill="#007557"/>
+<rect x="257.07" y="799" width="95.52" height="8" rx="2" fill="#007557"/>
+<rect x="353.63" y="799" width="138.87" height="8" rx="2" fill="#007557"/>
+<rect x="257.14" y="809" width="92.66" height="8" rx="2" fill="#007557"/>
+<rect x="350.84" y="809" width="117.52" height="8" rx="2" fill="#007557"/>
+<rect x="257.11" y="819" width="88.05" height="8" rx="2" fill="#007557"/>
+<rect x="346.22" y="819" width="145.36" height="8" rx="2" fill="#007557"/>
+<text x="820.00" y="815" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">46,0</text>
+<text x="956.00" y="815" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">46,2</text>
+<text x="1116.00" y="815" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#142b3b">0,00862</text>
+<text x="1226.00" y="814" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#007557">0</text>
+<text x="48.00" y="882" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#466073">Дорожки идут от первого запроса. У параллельных прогонов сверху вниз — bulk, footer, route и write.</text>
+<text x="48.00" y="914" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#466073">Выдача включает старт процессов. Итого включает внешние тесты и отмеченные звёздочкой паузы сборщика.</text>
+<text x="48.00" y="946" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#466073">Цены по тарифу Terra Standard. Пропущенный счётчик кеша принят за ноль.</text>
+<text x="48.00" y="977" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#466073">Последняя колонка показывает число замечаний Clippy. Все проверки поведения и цены есть в runs.csv.</text>
+</svg>

@@ -1,0 +1,139 @@
+{
+  "spec": {
+    "jobs": [
+      {
+        "id": "write",
+        "read": [
+          "inputs/write_0.txt",
+          "inputs/write_1.txt",
+          "inputs/write_2.txt",
+          "inputs/write_3.txt",
+          "inputs/write_4.txt",
+          "inputs/write_5.txt"
+        ],
+        "api": "pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.",
+        "deps": [],
+        "attempt": 0,
+        "context": 65536
+      },
+      {
+        "id": "bulk",
+        "read": [
+          "inputs/bulk_0.txt",
+          "inputs/bulk_1.txt",
+          "inputs/bulk_2.txt",
+          "inputs/bulk_3.txt"
+        ],
+        "api": "pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed",
+        "deps": [],
+        "attempt": 0,
+        "context": 65536
+      },
+      {
+        "id": "route",
+        "read": [
+          "inputs/route_0.txt",
+          "inputs/route_1.txt",
+          "inputs/route_2.txt",
+          "inputs/route_3.txt",
+          "inputs/route_4.txt"
+        ],
+        "api": "pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all",
+        "deps": [],
+        "attempt": 0,
+        "context": 65536
+      },
+      {
+        "id": "footer",
+        "read": [
+          "inputs/footer_0.txt",
+          "inputs/footer_1.txt",
+          "inputs/footer_2.txt",
+          "inputs/footer_3.txt"
+        ],
+        "api": "pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible",
+        "deps": [],
+        "attempt": 0,
+        "context": 65536
+      }
+    ]
+  },
+  "slices": {
+    "inputs/write_0.txt": [
+      1927,
+      207
+    ],
+    "inputs/write_1.txt": [
+      2435,
+      290
+    ],
+    "inputs/write_2.txt": [
+      3070,
+      119
+    ],
+    "inputs/write_3.txt": [
+      430,
+      208
+    ],
+    "inputs/write_4.txt": [
+      2361,
+      920
+    ],
+    "inputs/write_5.txt": [
+      3500,
+      446
+    ],
+    "inputs/bulk_0.txt": [
+      4260,
+      226
+    ],
+    "inputs/bulk_1.txt": [
+      3896,
+      228
+    ],
+    "inputs/bulk_2.txt": [
+      3276,
+      201
+    ],
+    "inputs/bulk_3.txt": [
+      3500,
+      446
+    ],
+    "inputs/route_0.txt": [
+      1097,
+      131
+    ],
+    "inputs/route_1.txt": [
+      1454,
+      116
+    ],
+    "inputs/route_2.txt": [
+      1627,
+      118
+    ],
+    "inputs/route_3.txt": [
+      1309,
+      91
+    ],
+    "inputs/route_4.txt": [
+      1279,
+      393
+    ],
+    "inputs/footer_0.txt": [
+      4610,
+      507
+    ],
+    "inputs/footer_1.txt": [
+      1886,
+      154
+    ],
+    "inputs/footer_2.txt": [
+      2252,
+      104
+    ],
+    "inputs/footer_3.txt": [
+      2773,
+      475
+    ]
+  }
+}

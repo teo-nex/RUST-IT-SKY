@@ -1,0 +1,2036 @@
+[
+  {
+    "name": "a1",
+    "arm": "single",
+    "engine": {},
+    "new_delegations": 1,
+    "proofs": [
+      {
+        "job": "bulk+footer+route+write",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. bulk_source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. footer_source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. route_source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. write_source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "bulk_source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "bulk_source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "bulk_source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "bulk_source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "footer_source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "footer_source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "footer_source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "footer_source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "route_source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "route_source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "route_source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "route_source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "route_source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "write_source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "write_source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "write_source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "write_source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "write_source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "write_source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "e0c99601480f7cc439412896658b8537dbfcba05c9e303a906ff046bce06522e"
+        },
+        "request_sha256": "3cb6d62af1f5e58ce1798100d95ea10e1b8acbf4d1114b3b5031852abd5fc536",
+        "final_sha256": "428a934b8b370ed2302b3e6feff692e34c8d2f29cf431296cc25f5101b6b3655",
+        "log_sha256": "02be939099faebb912a851153a55cde300835d1a2076304922ff33318b45469a",
+        "proof_sha256": "47ba44f24358a722dbd0a36e7d44cadd12656fd484188cc12e12aaf5f758907c",
+        "raw": {
+          "bulk": "ca99d15f277fe590dc16849eff62922f36b589b6e8e65ef3be64e75a1cb3d7e8",
+          "footer": "0dfe5f6e5bf3bb1f44c7d2267cc33bb6159b276e9b510ba5b434b78458c9fb8f",
+          "route": "b0addea92638451a00aaa75b87963e57fb9f515c25faf1462e2126551ee12d5d",
+          "write": "8c542b661adf076a1e9c2476566ac28831670ad8216e6dc236b31cfad3de271f"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472537873,
+        "effort": "high",
+        "request_bytes": 13083,
+        "end_ms": 1798472546138,
+        "ms": 8265,
+        "status": "received",
+        "input": 2614,
+        "cached": null,
+        "output": 357,
+        "reasoning": 17
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472546172,
+        "effort": "high",
+        "request_bytes": 25421,
+        "end_ms": 1798472561887,
+        "ms": 15714,
+        "status": "received",
+        "input": 5092,
+        "cached": 2611,
+        "output": 754,
+        "reasoning": 30
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 3,
+        "start_ms": 1798472561935,
+        "effort": "high",
+        "request_bytes": 28702,
+        "end_ms": 1798472563854,
+        "ms": 1919,
+        "status": "received",
+        "input": 5924,
+        "cached": 5089,
+        "output": 18,
+        "reasoning": null
+      }
+    ],
+    "dispatch_ms": 26737,
+    "wall_ms": 41982,
+    "interruption_ms": 15031,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": false
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [],
+    "sha256": {
+      "bulk": "ca99d15f277fe590dc16849eff62922f36b589b6e8e65ef3be64e75a1cb3d7e8",
+      "footer": "0dfe5f6e5bf3bb1f44c7d2267cc33bb6159b276e9b510ba5b434b78458c9fb8f",
+      "route": "b0addea92638451a00aaa75b87963e57fb9f515c25faf1462e2126551ee12d5d",
+      "write": "8c542b661adf076a1e9c2476566ac28831670ad8216e6dc236b31cfad3de271f"
+    }
+  },
+  {
+    "name": "b1",
+    "arm": "plain",
+    "engine": {},
+    "new_delegations": 4,
+    "proofs": [
+      {
+        "job": "bulk",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. ",
+        "inputs": {
+          "source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "lib.rs": "f9e3794197b324f2e4b2e6f94a9ca74ca7de695c703503e0683b925b2b4386ff"
+        },
+        "request_sha256": "6d1146f050e8e26b6d1b7c3ec3c20e2565243e654203b1ab110ae8b3287ba9f6",
+        "final_sha256": "f67e79350da2a4722b8313b32b834fd05073818d7a214f44bb98e37cf8552748",
+        "log_sha256": "1dffac15586c28a4f3a92556fedbfa2a3c79f78f8de3669a620dc03656b6f306",
+        "proof_sha256": "16a500e908ab342fa6b19984eb8d38a832b5abd41c7c656fac3a5b3d4902bc23",
+        "raw": {
+          "bulk": "6563701f109a7b884fc8ebee1b9cf200239a19cfe4808bdce549d60b3dc12b50"
+        }
+      },
+      {
+        "job": "footer",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. ",
+        "inputs": {
+          "source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "lib.rs": "6bb33108401e7ececea396ffc18190ebf3bcbae0ec724763de94c5baeb8c2182"
+        },
+        "request_sha256": "66a2dc29ac56a3b4fef8ec74cf84f49fc1cb86cfe6d72364221061a10d6a1066",
+        "final_sha256": "d71344ffd73fb9ebdd20be76d3ad6a06f2a94848e11ad8ed53e6ec2a6badebe1",
+        "log_sha256": "fa576f257fb35af6bff21eee1d460df6d6508284b61ebcdf58dfd3f6e32b8210",
+        "proof_sha256": "be01f553d6fd4379c59ccb6db99813656f5ffabc0641e51af7014d946ca45da5",
+        "raw": {
+          "footer": "9226886add31d0b269d934825f8fbd2dd17fff23e66beca7dfa141a1c97bf004"
+        }
+      },
+      {
+        "job": "route",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. ",
+        "inputs": {
+          "source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "lib.rs": "ea518b4f2102e9dc216fce6433653e30b0bd1c44c0751c575bcc935289346298"
+        },
+        "request_sha256": "1fc51f22b4873c082dccb6c7c61f3344076cd8da2099f3e345719f9cf5567399",
+        "final_sha256": "b2721456a61182820bcd23bff3258638cfcf2152cadd55ed3ce315c7ff652f53",
+        "log_sha256": "9db31f7effb63dbf22325277c82baa2e0417346bac1a6e3011f9f41c9b15054f",
+        "proof_sha256": "08f569d1abefc91af30d3427b97d70bb4cc5573a84b8d63c799199bb598989ba",
+        "raw": {
+          "route": "e2fd5811a95485f96508b0211194de37477033e7100593f71b6cf6187361d08f"
+        }
+      },
+      {
+        "job": "write",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "7bffe42e7a5efd8479eef1140f98a0ff6549205b6c7424d0cc111c3bfbe8ccdf"
+        },
+        "request_sha256": "efbbfaf847d716588ef79363edb4f64b2226b25ececeebc947e8dc2e54ecf666",
+        "final_sha256": "d5deb3a42a9698c86b94cad891d569f47ca285c68823e420072c7866527f8315",
+        "log_sha256": "8baf830cba0896bfbeae0de9739ffb996d81be9291b132cedf26e7ecd31af005",
+        "proof_sha256": "36a27b6b8c633ff9d48d8076b44764212c4d5784831109f81e4b05e189b6012b",
+        "raw": {
+          "write": "a02f8a62d377a49dffa75748ef37d7a97a50f06be3d60419d9b889bef638b20a"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472625156,
+        "effort": "high",
+        "request_bytes": 12109,
+        "end_ms": 1798472633487,
+        "ms": 8331,
+        "status": "received",
+        "input": 2369,
+        "cached": 1920,
+        "output": 135,
+        "reasoning": 24
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472633495,
+        "effort": "high",
+        "request_bytes": 15456,
+        "end_ms": 1798472638715,
+        "ms": 5219,
+        "status": "received",
+        "input": 3066,
+        "cached": 2366,
+        "output": 185,
+        "reasoning": 43
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472625133,
+        "effort": "high",
+        "request_bytes": 12114,
+        "end_ms": 1798472631180,
+        "ms": 6047,
+        "status": "received",
+        "input": 2360,
+        "cached": null,
+        "output": 109,
+        "reasoning": null
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472631195,
+        "effort": "high",
+        "request_bytes": 15488,
+        "end_ms": 1798472641891,
+        "ms": 10696,
+        "status": "received",
+        "input": 3024,
+        "cached": 2357,
+        "output": 183,
+        "reasoning": 11
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472625168,
+        "effort": "high",
+        "request_bytes": 12107,
+        "end_ms": 1798472632522,
+        "ms": 7354,
+        "status": "received",
+        "input": 2366,
+        "cached": null,
+        "output": 152,
+        "reasoning": 26
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472632535,
+        "effort": "high",
+        "request_bytes": 15373,
+        "end_ms": 1798472637842,
+        "ms": 5307,
+        "status": "received",
+        "input": 2992,
+        "cached": 2363,
+        "output": 156,
+        "reasoning": 14
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472625185,
+        "effort": "high",
+        "request_bytes": 12174,
+        "end_ms": 1798472633266,
+        "ms": 8081,
+        "status": "received",
+        "input": 2384,
+        "cached": 1920,
+        "output": 155,
+        "reasoning": 14
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472633282,
+        "effort": "high",
+        "request_bytes": 17352,
+        "end_ms": 1798472642228,
+        "ms": 8945,
+        "status": "received",
+        "input": 3478,
+        "cached": 2381,
+        "output": 378,
+        "reasoning": 60
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 3,
+        "start_ms": 1798472642238,
+        "effort": "high",
+        "request_bytes": 18668,
+        "end_ms": 1798472644396,
+        "ms": 2157,
+        "status": "received",
+        "input": 3823,
+        "cached": 3475,
+        "output": 18,
+        "reasoning": null
+      }
+    ],
+    "dispatch_ms": 19976,
+    "wall_ms": 20628,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": false
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [],
+    "sha256": {
+      "bulk": "6563701f109a7b884fc8ebee1b9cf200239a19cfe4808bdce549d60b3dc12b50",
+      "footer": "9226886add31d0b269d934825f8fbd2dd17fff23e66beca7dfa141a1c97bf004",
+      "route": "e2fd5811a95485f96508b0211194de37477033e7100593f71b6cf6187361d08f",
+      "write": "a02f8a62d377a49dffa75748ef37d7a97a50f06be3d60419d9b889bef638b20a"
+    }
+  },
+  {
+    "name": "c1",
+    "arm": "swarm",
+    "engine": {
+      "integrated": true,
+      "new_delegations": 4,
+      "local_repairs": 0,
+      "formatted_modules": 1,
+      "clippy_fixes": 0,
+      "final_fixes": [
+        "route.rs clippy::unnecessary_map_or",
+        "bulk.rs clippy::unnecessary_map_or"
+      ],
+      "peak_dispatched": 4,
+      "elapsed_ms": 16334,
+      "passed": 4
+    },
+    "new_delegations": 4,
+    "proofs": [
+      {
+        "job": "bulk",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. ",
+        "inputs": {
+          "source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "lib.rs": "f9e3794197b324f2e4b2e6f94a9ca74ca7de695c703503e0683b925b2b4386ff"
+        },
+        "request_sha256": "2b1aea56cd1e13918b382d776f287090e228ae6fbdf5a28beeb7671b5c8ede41",
+        "final_sha256": "d2ddbf80b0fe0233f207b22d34ec3471ea0c77a90dd2684ec5decfcca3ad41d5",
+        "log_sha256": "60ef47aaac179af8e0556cdd049d8fa3645cf08b11e05c8faa62f531972aa376",
+        "proof_sha256": "a815ac4be8dd40e3f34d56d5227d4285cc4a39a57ac387182cb61f8b5bd8d367",
+        "raw": {
+          "bulk": "6040a3d377037d0808f5e69398e89b8f9b85c23594d247e16be1605aa6fb513b"
+        }
+      },
+      {
+        "job": "footer",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. ",
+        "inputs": {
+          "source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "lib.rs": "6bb33108401e7ececea396ffc18190ebf3bcbae0ec724763de94c5baeb8c2182"
+        },
+        "request_sha256": "7b45a9c11ea77489423d96179f937c93770d1bc6962f5777c32ec50f6c466682",
+        "final_sha256": "43331e91ceb1a2678362dc726c08d451835aa70664ca959c99c52ae925e3e820",
+        "log_sha256": "fc86868bd6edac79fc72ede4bee51e280e926b61ad747a09b5698a2d4bbefb35",
+        "proof_sha256": "f13c8c4d7a3e7a3a9adcf334293ed18fdd914f502a852eaabac4f53bca1f2443",
+        "raw": {
+          "footer": "921625d05ab79eb3a0e624189fbfb5fb0d3055d5986ac30c29c0085cb5b838e3"
+        }
+      },
+      {
+        "job": "route",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. ",
+        "inputs": {
+          "source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "lib.rs": "ea518b4f2102e9dc216fce6433653e30b0bd1c44c0751c575bcc935289346298"
+        },
+        "request_sha256": "d9865d2220a797e801cea6687fdc347bf9f1eb857541e8a7b84b559d48d51758",
+        "final_sha256": "7932ae972947d074f7c44c67788fe878a64edce03829a495ccbe891128c145e9",
+        "log_sha256": "3cec8f5d57f09a483a1c7e7ca9a9cf40e95c9073ca29523aca65e73735bafa38",
+        "proof_sha256": "13badf784c6d6d26e5d83f0f1098bfeddbf6fc4bfc5f0447b3d6a3c217ab0990",
+        "raw": {
+          "route": "b14c61ae252c3018612b2d7b33ab5dc698f226bbf636491ff84c9c5a77e6762a"
+        }
+      },
+      {
+        "job": "write",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "7bffe42e7a5efd8479eef1140f98a0ff6549205b6c7424d0cc111c3bfbe8ccdf"
+        },
+        "request_sha256": "85680f52b8b9b3ad6afa7536b5e2b0aba074daa7bde90ea6b071204149060048",
+        "final_sha256": "56734f792cb018605d65d6cd9506d27a266cecd1cbdd24ddf2697709a20ec8c8",
+        "log_sha256": "09446a5b6e73dae49b97f719389f53a6bdf01793ea3a84a67ba4f65d96e363ad",
+        "proof_sha256": "e20dd16b0b9c16cad279c5d81dad7d73fb8e53ff34682fc3e2799a9533ee5edb",
+        "raw": {
+          "write": "d91c64b4a579e1ce9a9b451d5dc8e7a77d7d63966c58f3ac68cb858a0877711b"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472691544,
+        "effort": "high",
+        "request_bytes": 12202,
+        "end_ms": 1798472696084,
+        "ms": 4548,
+        "status": "received",
+        "input": 2385,
+        "cached": 1920,
+        "output": 127,
+        "reasoning": 16
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472696088,
+        "effort": "high",
+        "request_bytes": 15544,
+        "end_ms": 1798472701610,
+        "ms": 5521,
+        "status": "received",
+        "input": 3082,
+        "cached": 2382,
+        "output": 137,
+        "reasoning": null
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472691549,
+        "effort": "high",
+        "request_bytes": 12207,
+        "end_ms": 1798472696662,
+        "ms": 5113,
+        "status": "received",
+        "input": 2376,
+        "cached": 1920,
+        "output": 125,
+        "reasoning": 14
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472696668,
+        "effort": "high",
+        "request_bytes": 15632,
+        "end_ms": 1798472702556,
+        "ms": 5887,
+        "status": "received",
+        "input": 3040,
+        "cached": 2373,
+        "output": 164,
+        "reasoning": null
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472691517,
+        "effort": "high",
+        "request_bytes": 12200,
+        "end_ms": 1798472698031,
+        "ms": 6513,
+        "status": "received",
+        "input": 2382,
+        "cached": 2176,
+        "output": 153,
+        "reasoning": 27
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472698039,
+        "effort": "high",
+        "request_bytes": 15465,
+        "end_ms": 1798472705969,
+        "ms": 7929,
+        "status": "received",
+        "input": 3008,
+        "cached": 2379,
+        "output": 172,
+        "reasoning": 18
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472691567,
+        "effort": "high",
+        "request_bytes": 12267,
+        "end_ms": 1798472698001,
+        "ms": 6434,
+        "status": "received",
+        "input": 2400,
+        "cached": 1920,
+        "output": 161,
+        "reasoning": 20
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472698023,
+        "effort": "high",
+        "request_bytes": 17451,
+        "end_ms": 1798472705915,
+        "ms": 7891,
+        "status": "received",
+        "input": 3494,
+        "cached": 2397,
+        "output": 311,
+        "reasoning": 19
+      }
+    ],
+    "dispatch_ms": 16612,
+    "wall_ms": 68286,
+    "interruption_ms": 50612,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": true
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": true,
+      "diagnostics": []
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": false,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [
+      "bulk",
+      "footer",
+      "route"
+    ],
+    "sha256": {
+      "bulk": "8df60c3ead779c3ec4519418f43deb7579bf4beedbdebfaa4501b5d52bf20353",
+      "footer": "cbe1eea985d9068fb61cccc2b5772eedce0d5b6491729b2b876fe570cbe99f90",
+      "route": "115e6cbfe134d999cce57a760b2103c6ff9d872342c1eb65e6c2896ca168030f",
+      "write": "d91c64b4a579e1ce9a9b451d5dc8e7a77d7d63966c58f3ac68cb858a0877711b"
+    }
+  },
+  {
+    "name": "b2",
+    "arm": "plain",
+    "engine": {},
+    "new_delegations": 4,
+    "proofs": [
+      {
+        "job": "bulk",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. ",
+        "inputs": {
+          "source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "lib.rs": "f9e3794197b324f2e4b2e6f94a9ca74ca7de695c703503e0683b925b2b4386ff"
+        },
+        "request_sha256": "0537566b7938bc3734333de2fe91917db20a4b0983b4ff9ddd72bba10b8b997c",
+        "final_sha256": "e3a0a954da9dc0f29c274f59f2cc624a62d7fbba56592b7cd2cd0665700791f2",
+        "log_sha256": "a70d4923056e00964a9ea3410deecc4cebffdcc469ecb24251d881cdd3bf8a65",
+        "proof_sha256": "e761e65ff383a28ab778dd4196de7155c9f91ab4dc9c85d5f28247372ada1c9a",
+        "raw": {
+          "bulk": "c490437bb4f1c48feb9684a16741246ae6811b63816e75dcc1bcb9aeb7e0e0d4"
+        }
+      },
+      {
+        "job": "footer",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. ",
+        "inputs": {
+          "source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "lib.rs": "6bb33108401e7ececea396ffc18190ebf3bcbae0ec724763de94c5baeb8c2182"
+        },
+        "request_sha256": "554135e994d48886c9a73cf593737c7e4d1b2a59f2025a5e161ff51f7b78c8a6",
+        "final_sha256": "744daf0719c1eec597de376221ab8353f235058c3cf9ec277a07c1583eef8d5e",
+        "log_sha256": "03f0dfc432f1c1ecda7adb860beae0d6d9a6507591a8586d500991ab9097bddb",
+        "proof_sha256": "c619a7a97036935d0a28cfda0fd9a95cd034ca652394d4cd724aed3b5a6e4b3c",
+        "raw": {
+          "footer": "76f7c501e50d074ebbe46dda13b00209c5fe87e80f731a56f6752315b874bc75"
+        }
+      },
+      {
+        "job": "route",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. ",
+        "inputs": {
+          "source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "lib.rs": "ea518b4f2102e9dc216fce6433653e30b0bd1c44c0751c575bcc935289346298"
+        },
+        "request_sha256": "cee3a8839c43218d205c9fa3d6bddac7ca879cec3ce1aff22642b39d3d342a8f",
+        "final_sha256": "85581f22fe1bbc3920c0dbc7c02e8d1d887eb5a1847b58e0d5b204d21f2512b2",
+        "log_sha256": "f3661615a0f2103680a94fa6bd849de5a87d835b8a51c6ffb18e135cf37c12e9",
+        "proof_sha256": "0b1d9e3be6d95b37f20e5657fbf9967ec2f91608140873309abc22969b1d8921",
+        "raw": {
+          "route": "4db3b11504eed6a4f2ee5de4f837af716a1ea34d5be52e7be525d709e56aff29"
+        }
+      },
+      {
+        "job": "write",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "7bffe42e7a5efd8479eef1140f98a0ff6549205b6c7424d0cc111c3bfbe8ccdf"
+        },
+        "request_sha256": "55e053d064856218aff58ea0db8b82f6d954dfc01441cb507699068b6ca7b3d7",
+        "final_sha256": "3492e4b259ba343aeccd25b2f752160811bf8a4689b87ddddbad0116c0378eb1",
+        "log_sha256": "6b95d206e82916d3925a65304e5165d32e48a54e78871f419cd82e0a06a9770f",
+        "proof_sha256": "f08232ba7e6450bca288174139b26506736ee0a5e53aa7049e87501a68cf6ccf",
+        "raw": {
+          "write": "64214bd34156aa760b4297d8926c0dac36eed5768c94e219a135153b2eb80984"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472804520,
+        "effort": "high",
+        "request_bytes": 12109,
+        "end_ms": 1798472808675,
+        "ms": 4155,
+        "status": "received",
+        "input": 2369,
+        "cached": 2366,
+        "output": 128,
+        "reasoning": 17
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472808681,
+        "effort": "high",
+        "request_bytes": 15451,
+        "end_ms": 1798472814435,
+        "ms": 5753,
+        "status": "received",
+        "input": 3066,
+        "cached": 3063,
+        "output": 202,
+        "reasoning": 38
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472804506,
+        "effort": "high",
+        "request_bytes": 12114,
+        "end_ms": 1798472808429,
+        "ms": 3923,
+        "status": "received",
+        "input": 2360,
+        "cached": 2357,
+        "output": 109,
+        "reasoning": null
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472808434,
+        "effort": "high",
+        "request_bytes": 15488,
+        "end_ms": 1798472813303,
+        "ms": 4868,
+        "status": "received",
+        "input": 3024,
+        "cached": 2357,
+        "output": 155,
+        "reasoning": null
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472804519,
+        "effort": "high",
+        "request_bytes": 12107,
+        "end_ms": 1798472809526,
+        "ms": 5006,
+        "status": "received",
+        "input": 2366,
+        "cached": 2363,
+        "output": 124,
+        "reasoning": null
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472809532,
+        "effort": "high",
+        "request_bytes": 15322,
+        "end_ms": 1798472815188,
+        "ms": 5655,
+        "status": "received",
+        "input": 2992,
+        "cached": 2363,
+        "output": 190,
+        "reasoning": 14
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472804507,
+        "effort": "high",
+        "request_bytes": 12174,
+        "end_ms": 1798472809314,
+        "ms": 4807,
+        "status": "received",
+        "input": 2384,
+        "cached": 2381,
+        "output": 157,
+        "reasoning": 16
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472809321,
+        "effort": "high",
+        "request_bytes": 17349,
+        "end_ms": 1798472817874,
+        "ms": 8553,
+        "status": "received",
+        "input": 3478,
+        "cached": 3475,
+        "output": 382,
+        "reasoning": 55
+      }
+    ],
+    "dispatch_ms": 14279,
+    "wall_ms": 14970,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": false
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [],
+    "sha256": {
+      "bulk": "c490437bb4f1c48feb9684a16741246ae6811b63816e75dcc1bcb9aeb7e0e0d4",
+      "footer": "76f7c501e50d074ebbe46dda13b00209c5fe87e80f731a56f6752315b874bc75",
+      "route": "4db3b11504eed6a4f2ee5de4f837af716a1ea34d5be52e7be525d709e56aff29",
+      "write": "64214bd34156aa760b4297d8926c0dac36eed5768c94e219a135153b2eb80984"
+    }
+  },
+  {
+    "name": "c2",
+    "arm": "swarm",
+    "engine": {
+      "integrated": true,
+      "new_delegations": 4,
+      "local_repairs": 0,
+      "formatted_modules": 0,
+      "clippy_fixes": 0,
+      "final_fixes": [
+        "route.rs clippy::unnecessary_map_or",
+        "bulk.rs clippy::unnecessary_map_or"
+      ],
+      "peak_dispatched": 4,
+      "elapsed_ms": 26251,
+      "passed": 4
+    },
+    "new_delegations": 4,
+    "proofs": [
+      {
+        "job": "bulk",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. ",
+        "inputs": {
+          "source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "lib.rs": "f9e3794197b324f2e4b2e6f94a9ca74ca7de695c703503e0683b925b2b4386ff"
+        },
+        "request_sha256": "2b1aea56cd1e13918b382d776f287090e228ae6fbdf5a28beeb7671b5c8ede41",
+        "final_sha256": "4a920ebd96d9fb0dae20233067ab8752624afe08f0287557e84bf657bf50b893",
+        "log_sha256": "7441a4ba1b23ef5656ce024a0044af6e2bd2f6821d0344dcae5886bede93de11",
+        "proof_sha256": "a815ac4be8dd40e3f34d56d5227d4285cc4a39a57ac387182cb61f8b5bd8d367",
+        "raw": {
+          "bulk": "6040a3d377037d0808f5e69398e89b8f9b85c23594d247e16be1605aa6fb513b"
+        }
+      },
+      {
+        "job": "footer",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. ",
+        "inputs": {
+          "source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "lib.rs": "6bb33108401e7ececea396ffc18190ebf3bcbae0ec724763de94c5baeb8c2182"
+        },
+        "request_sha256": "7b45a9c11ea77489423d96179f937c93770d1bc6962f5777c32ec50f6c466682",
+        "final_sha256": "3410f0383be7523c6b03d701c5ca87a74d3b597259cbae600111a82f1f963276",
+        "log_sha256": "c041748662089536b5e541cddd850f76e506b659d94949436839385963e5f502",
+        "proof_sha256": "813a9a14cd5c3e2d9361a14a577002b4bc3368a477769c2aa69a67a832fbde3f",
+        "raw": {
+          "footer": "67635fe7a787658f564265cabb7041f0af5f427b684877af40254117cf5401ca"
+        }
+      },
+      {
+        "job": "route",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. ",
+        "inputs": {
+          "source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "lib.rs": "ea518b4f2102e9dc216fce6433653e30b0bd1c44c0751c575bcc935289346298"
+        },
+        "request_sha256": "d9865d2220a797e801cea6687fdc347bf9f1eb857541e8a7b84b559d48d51758",
+        "final_sha256": "621276b6de1231a54fc619b63dcfe3792f5fb617061386d99a88ec3e79244dea",
+        "log_sha256": "80db4ca48168da279a9665cec0d8c4c5bdf3a71899c4cc3227872cff18fe3f17",
+        "proof_sha256": "21dfef8be01e06864f5cec001d6dde13a488d9670ff3c4c298161161fdda4d56",
+        "raw": {
+          "route": "ae723c6e7b4213d56f876e1c58520eace2af13aa8c0537943aad7bca8b9f982d"
+        }
+      },
+      {
+        "job": "write",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "7bffe42e7a5efd8479eef1140f98a0ff6549205b6c7424d0cc111c3bfbe8ccdf"
+        },
+        "request_sha256": "85680f52b8b9b3ad6afa7536b5e2b0aba074daa7bde90ea6b071204149060048",
+        "final_sha256": "733d977a2c161d19836be21e946343c0b2e80fcc750dfc76a41ad9c673ab4b31",
+        "log_sha256": "bf39641f654d2303906bdd804b181b6e654ef3d518731f4e29a957c556ce0b81",
+        "proof_sha256": "e20dd16b0b9c16cad279c5d81dad7d73fb8e53ff34682fc3e2799a9533ee5edb",
+        "raw": {
+          "write": "d91c64b4a579e1ce9a9b451d5dc8e7a77d7d63966c58f3ac68cb858a0877711b"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472865695,
+        "effort": "high",
+        "request_bytes": 12202,
+        "end_ms": 1798472878684,
+        "ms": 12989,
+        "status": "received",
+        "input": 2385,
+        "cached": 2382,
+        "output": 138,
+        "reasoning": 27
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472878692,
+        "effort": "high",
+        "request_bytes": 15549,
+        "end_ms": 1798472885352,
+        "ms": 6660,
+        "status": "received",
+        "input": 3082,
+        "cached": 3079,
+        "output": 137,
+        "reasoning": null
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472865703,
+        "effort": "high",
+        "request_bytes": 12207,
+        "end_ms": 1798472873410,
+        "ms": 7706,
+        "status": "received",
+        "input": 2376,
+        "cached": 2373,
+        "output": 121,
+        "reasoning": 10
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472873415,
+        "effort": "high",
+        "request_bytes": 15631,
+        "end_ms": 1798472885219,
+        "ms": 11804,
+        "status": "received",
+        "input": 3040,
+        "cached": 2373,
+        "output": 168,
+        "reasoning": 11
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472865713,
+        "effort": "high",
+        "request_bytes": 12200,
+        "end_ms": 1798472878674,
+        "ms": 12960,
+        "status": "received",
+        "input": 2382,
+        "cached": 2379,
+        "output": 142,
+        "reasoning": 16
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472878681,
+        "effort": "high",
+        "request_bytes": 15471,
+        "end_ms": 1798472885173,
+        "ms": 6492,
+        "status": "received",
+        "input": 3008,
+        "cached": 2379,
+        "output": 174,
+        "reasoning": 17
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472865695,
+        "effort": "high",
+        "request_bytes": 12267,
+        "end_ms": 1798472878664,
+        "ms": 12968,
+        "status": "received",
+        "input": 2400,
+        "cached": 2397,
+        "output": 157,
+        "reasoning": 16
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472878673,
+        "effort": "high",
+        "request_bytes": 17445,
+        "end_ms": 1798472889434,
+        "ms": 10760,
+        "status": "received",
+        "input": 3494,
+        "cached": 3491,
+        "output": 311,
+        "reasoning": 19
+      }
+    ],
+    "dispatch_ms": 27085,
+    "wall_ms": 27354,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": true
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": true,
+      "diagnostics": []
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [
+      "bulk",
+      "route"
+    ],
+    "sha256": {
+      "bulk": "8df60c3ead779c3ec4519418f43deb7579bf4beedbdebfaa4501b5d52bf20353",
+      "footer": "67635fe7a787658f564265cabb7041f0af5f427b684877af40254117cf5401ca",
+      "route": "20b8b8d1f0a478b7c3164c84eddb5c3ad779b35210b5e082467faad607549567",
+      "write": "d91c64b4a579e1ce9a9b451d5dc8e7a77d7d63966c58f3ac68cb858a0877711b"
+    }
+  },
+  {
+    "name": "a2",
+    "arm": "single",
+    "engine": {},
+    "new_delegations": 1,
+    "proofs": [
+      {
+        "job": "bulk+footer+route+write",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. bulk_source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. footer_source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. route_source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. write_source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "bulk_source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "bulk_source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "bulk_source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "bulk_source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "footer_source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "footer_source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "footer_source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "footer_source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "route_source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "route_source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "route_source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "route_source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "route_source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "write_source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "write_source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "write_source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "write_source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "write_source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "write_source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "e0c99601480f7cc439412896658b8537dbfcba05c9e303a906ff046bce06522e"
+        },
+        "request_sha256": "16c465eb83fba2b338ffee0af7347a7195b474dd368de41d8c07a6da5ad1cab4",
+        "final_sha256": "84e71c162ccb4651c933929f60375ea194daee8771753def1f7c2e058b5d1bcb",
+        "log_sha256": "974f441f98caee00e9b8026e3e9df23e67dbcf373d89e2873e4eeb5088e891ca",
+        "proof_sha256": "617ab9c39a8d68aa5db87405813581bf1cfd27058347e0aef4a0a0e66a12492c",
+        "raw": {
+          "bulk": "9f175593c7fc4e1a8196653a13e6098a679d331d1932508a3a8b50478970a1cb",
+          "footer": "0dfe5f6e5bf3bb1f44c7d2267cc33bb6159b276e9b510ba5b434b78458c9fb8f",
+          "route": "b0addea92638451a00aaa75b87963e57fb9f515c25faf1462e2126551ee12d5d",
+          "write": "3d68bc6d0fca566c868610ffa988fe23534e0a9f546436db91946342f28cded4"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798472936900,
+        "effort": "high",
+        "request_bytes": 13083,
+        "end_ms": 1798472952127,
+        "ms": 15226,
+        "status": "received",
+        "input": 2614,
+        "cached": 2611,
+        "output": 346,
+        "reasoning": 20
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798472952185,
+        "effort": "high",
+        "request_bytes": 24913,
+        "end_ms": 1798472961315,
+        "ms": 9129,
+        "status": "received",
+        "input": 4981,
+        "cached": 2611,
+        "output": 118,
+        "reasoning": 22
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 3,
+        "start_ms": 1798472961334,
+        "effort": "high",
+        "request_bytes": 27445,
+        "end_ms": 1798472979518,
+        "ms": 18183,
+        "status": "received",
+        "input": 5548,
+        "cached": 4978,
+        "output": 812,
+        "reasoning": 43
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 4,
+        "start_ms": 1798472979563,
+        "effort": "high",
+        "request_bytes": 30925,
+        "end_ms": 1798472992387,
+        "ms": 12824,
+        "status": "received",
+        "input": 6425,
+        "cached": 5545,
+        "output": 18,
+        "reasoning": null
+      }
+    ],
+    "dispatch_ms": 56385,
+    "wall_ms": 56803,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": false
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [],
+    "sha256": {
+      "bulk": "9f175593c7fc4e1a8196653a13e6098a679d331d1932508a3a8b50478970a1cb",
+      "footer": "0dfe5f6e5bf3bb1f44c7d2267cc33bb6159b276e9b510ba5b434b78458c9fb8f",
+      "route": "b0addea92638451a00aaa75b87963e57fb9f515c25faf1462e2126551ee12d5d",
+      "write": "3d68bc6d0fca566c868610ffa988fe23534e0a9f546436db91946342f28cded4"
+    }
+  },
+  {
+    "name": "c3",
+    "arm": "swarm",
+    "engine": {
+      "integrated": true,
+      "new_delegations": 4,
+      "local_repairs": 0,
+      "formatted_modules": 0,
+      "clippy_fixes": 0,
+      "final_fixes": [
+        "route.rs clippy::unnecessary_map_or",
+        "bulk.rs clippy::unnecessary_map_or"
+      ],
+      "peak_dispatched": 4,
+      "elapsed_ms": 45824,
+      "passed": 4
+    },
+    "new_delegations": 4,
+    "proofs": [
+      {
+        "job": "bulk",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. ",
+        "inputs": {
+          "source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "lib.rs": "f9e3794197b324f2e4b2e6f94a9ca74ca7de695c703503e0683b925b2b4386ff"
+        },
+        "request_sha256": "2b1aea56cd1e13918b382d776f287090e228ae6fbdf5a28beeb7671b5c8ede41",
+        "final_sha256": "24d7e834bf5d670b9410bd8584dbf4e792d830e8de66c0cc30b5f07cc1e59d6a",
+        "log_sha256": "4e65131d7dac0650f1cd27f53ee0e609e0c84e9685c6f1d917c8d48a54868a2f",
+        "proof_sha256": "e0b1e56c97e98b14a4886ab079c204f1f8555f6d7bf8018de4718729f3729ac4",
+        "raw": {
+          "bulk": "6563701f109a7b884fc8ebee1b9cf200239a19cfe4808bdce549d60b3dc12b50"
+        }
+      },
+      {
+        "job": "footer",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. ",
+        "inputs": {
+          "source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "lib.rs": "6bb33108401e7ececea396ffc18190ebf3bcbae0ec724763de94c5baeb8c2182"
+        },
+        "request_sha256": "7b45a9c11ea77489423d96179f937c93770d1bc6962f5777c32ec50f6c466682",
+        "final_sha256": "140b99d802d1c63e3aa490897a2ce4c817b978b0669a58ba101cbb1cb8e0dba6",
+        "log_sha256": "1b97caf7f87aa15c0e6f34f785e657038ec5f673befb9fb8725fef91541431fd",
+        "proof_sha256": "25c4c17cef99f7a828e85a1961d7c8fb3bee6080149becedd891dbd9fa8ecdf0",
+        "raw": {
+          "footer": "871658a1edd1b2ac9c9f8413ca7402d62d8a5083be1d32dc0feac281bf14c2ce"
+        }
+      },
+      {
+        "job": "route",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. ",
+        "inputs": {
+          "source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "lib.rs": "ea518b4f2102e9dc216fce6433653e30b0bd1c44c0751c575bcc935289346298"
+        },
+        "request_sha256": "d9865d2220a797e801cea6687fdc347bf9f1eb857541e8a7b84b559d48d51758",
+        "final_sha256": "978f1ab991d12667798e532f44c38dd759dd5830fc639490068b1c73ce11b1ac",
+        "log_sha256": "b868a5b5b82c1ad987aa6d1b4c305289b90d86a0ad3e8c058b1c302426e1f1e7",
+        "proof_sha256": "5c9785ef011722c26519e181d7225dbe7d1c84a7addf1a5cb26e69bca2d6bb6d",
+        "raw": {
+          "route": "95ffdf76499b5356f2639c6f8dbaf8d7c0453a07520aa62436e6c65c2326618c"
+        }
+      },
+      {
+        "job": "write",
+        "state": "SUCCEEDED",
+        "task": "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible. Read all required inputs together. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "7bffe42e7a5efd8479eef1140f98a0ff6549205b6c7424d0cc111c3bfbe8ccdf"
+        },
+        "request_sha256": "85680f52b8b9b3ad6afa7536b5e2b0aba074daa7bde90ea6b071204149060048",
+        "final_sha256": "7a6372995e26541d7abafad0c5e062f1a0f3dae84c02084796dd5ecc6a409723",
+        "log_sha256": "072cda1fff1588977a4ad1264216df22ffae5d6e12343e1bf53530677fc158c7",
+        "proof_sha256": "13dc4c6c2e6c1157ff04258cb263dfa105925435e8e54e5e4522181ef489d73c",
+        "raw": {
+          "write": "2486fdb11a4ae7f89b21aa2eee62930af5a3f8a8499226bc05379f5c9ad25151"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473039025,
+        "effort": "high",
+        "request_bytes": 12202,
+        "end_ms": 1798473057424,
+        "ms": 18398,
+        "status": "received",
+        "input": 2385,
+        "cached": 2382,
+        "output": 130,
+        "reasoning": 19
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473057433,
+        "effort": "high",
+        "request_bytes": 15549,
+        "end_ms": 1798473078136,
+        "ms": 20703,
+        "status": "received",
+        "input": 3082,
+        "cached": 3079,
+        "output": 140,
+        "reasoning": null
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473039039,
+        "effort": "high",
+        "request_bytes": 12207,
+        "end_ms": 1798473057080,
+        "ms": 18040,
+        "status": "received",
+        "input": 2376,
+        "cached": 2373,
+        "output": 141,
+        "reasoning": 30
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473057086,
+        "effort": "high",
+        "request_bytes": 15630,
+        "end_ms": 1798473083229,
+        "ms": 26143,
+        "status": "received",
+        "input": 3040,
+        "cached": 2373,
+        "output": 173,
+        "reasoning": 17
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473039051,
+        "effort": "high",
+        "request_bytes": 12200,
+        "end_ms": 1798473056558,
+        "ms": 17507,
+        "status": "received",
+        "input": 2382,
+        "cached": 2379,
+        "output": 140,
+        "reasoning": 14
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473056565,
+        "effort": "high",
+        "request_bytes": 15466,
+        "end_ms": 1798473078719,
+        "ms": 22153,
+        "status": "received",
+        "input": 3008,
+        "cached": 3005,
+        "output": 172,
+        "reasoning": 15
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473039046,
+        "effort": "high",
+        "request_bytes": 12267,
+        "end_ms": 1798473055691,
+        "ms": 16644,
+        "status": "received",
+        "input": 2400,
+        "cached": 2397,
+        "output": 159,
+        "reasoning": 18
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473055702,
+        "effort": "high",
+        "request_bytes": 17438,
+        "end_ms": 1798473083059,
+        "ms": 27357,
+        "status": "received",
+        "input": 3494,
+        "cached": 3491,
+        "output": 317,
+        "reasoning": 21
+      }
+    ],
+    "dispatch_ms": 45961,
+    "wall_ms": 46185,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": true
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": true,
+      "diagnostics": []
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [
+      "bulk",
+      "route"
+    ],
+    "sha256": {
+      "bulk": "05da67273c968bfa4abb463e4787fcf1bed228b1fa032de95bb9133e679769db",
+      "footer": "871658a1edd1b2ac9c9f8413ca7402d62d8a5083be1d32dc0feac281bf14c2ce",
+      "route": "975406491a3661bd764cd6faf1b99e2801521074cd8c0272cad0f564090fad24",
+      "write": "2486fdb11a4ae7f89b21aa2eee62930af5a3f8a8499226bc05379f5c9ad25151"
+    }
+  },
+  {
+    "name": "a3",
+    "arm": "single",
+    "engine": {},
+    "new_delegations": 1,
+    "proofs": [
+      {
+        "job": "bulk+footer+route+write",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. bulk_source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. footer_source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. route_source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. write_source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "bulk_source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "bulk_source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "bulk_source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "bulk_source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "footer_source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "footer_source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "footer_source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "footer_source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "route_source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "route_source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "route_source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "route_source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "route_source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "write_source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "write_source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "write_source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "write_source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "write_source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "write_source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "e0c99601480f7cc439412896658b8537dbfcba05c9e303a906ff046bce06522e"
+        },
+        "request_sha256": "b7e3924fe3f9218990b9ced9f6a6180a66c4fa78a3ee0b79e621fb0e21ac81db",
+        "final_sha256": "92ac68b05cadc478974712c2c95b194d742247a34f07f0532248cab3c39df73a",
+        "log_sha256": "86f0274786a3b9d4803946ea69bc7bb492aeee89b4d6232a3495f9bcfc0a569a",
+        "proof_sha256": "f1bc9f1b6148092c411ed985486e09feb2cf969b75df2ad895fa375f25268a9a",
+        "raw": {
+          "bulk": "9f175593c7fc4e1a8196653a13e6098a679d331d1932508a3a8b50478970a1cb",
+          "footer": "0dfe5f6e5bf3bb1f44c7d2267cc33bb6159b276e9b510ba5b434b78458c9fb8f",
+          "route": "b0addea92638451a00aaa75b87963e57fb9f515c25faf1462e2126551ee12d5d",
+          "write": "8c542b661adf076a1e9c2476566ac28831670ad8216e6dc236b31cfad3de271f"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473130033,
+        "effort": "high",
+        "request_bytes": 13083,
+        "end_ms": 1798473175010,
+        "ms": 44977,
+        "status": "received",
+        "input": 2614,
+        "cached": 2611,
+        "output": 337,
+        "reasoning": 11
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473175057,
+        "effort": "high",
+        "request_bytes": 24913,
+        "end_ms": 1798473183655,
+        "ms": 8597,
+        "status": "received",
+        "input": 4981,
+        "cached": 4978,
+        "output": 137,
+        "reasoning": 41
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 3,
+        "start_ms": 1798473183704,
+        "effort": "high",
+        "request_bytes": 27441,
+        "end_ms": 1798473202011,
+        "ms": 18306,
+        "status": "received",
+        "input": 5548,
+        "cached": 5545,
+        "output": 821,
+        "reasoning": 58
+      },
+      {
+        "job": "bulk+footer+route+write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 4,
+        "start_ms": 1798473202089,
+        "effort": "high",
+        "request_bytes": 30899,
+        "end_ms": 1798473205046,
+        "ms": 2957,
+        "status": "received",
+        "input": 6419,
+        "cached": 5545,
+        "output": 18,
+        "reasoning": null
+      }
+    ],
+    "dispatch_ms": 76344,
+    "wall_ms": 78207,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": false
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [],
+    "sha256": {
+      "bulk": "9f175593c7fc4e1a8196653a13e6098a679d331d1932508a3a8b50478970a1cb",
+      "footer": "0dfe5f6e5bf3bb1f44c7d2267cc33bb6159b276e9b510ba5b434b78458c9fb8f",
+      "route": "b0addea92638451a00aaa75b87963e57fb9f515c25faf1462e2126551ee12d5d",
+      "write": "8c542b661adf076a1e9c2476566ac28831670ad8216e6dc236b31cfad3de271f"
+    }
+  },
+  {
+    "name": "b3",
+    "arm": "plain",
+    "engine": {},
+    "new_delegations": 4,
+    "proofs": [
+      {
+        "job": "bulk",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. ",
+        "inputs": {
+          "source0.txt": "9223395f41c1d58ff588206abf84248d04ccc33da832048272460cbb82260f3b",
+          "source1.txt": "82f8e7571ff86c12d6078f5a192ec7b9ba0def621c56d217cc2619cf0964bf0d",
+          "source2.txt": "4925b0f4a70f760eac1766712c59d0390ca3c58815010ce5ec6068ac81513761",
+          "source3.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_bulk.rs": "5639e22b83fc253e41f04d0b43f5809702e29061a7288320394383a41135793b",
+          "lib.rs": "f9e3794197b324f2e4b2e6f94a9ca74ca7de695c703503e0683b925b2b4386ff"
+        },
+        "request_sha256": "f078e7472de7f4d6caeceeb3a6692aebb13175a56d9dd7c8b9de366440f66871",
+        "final_sha256": "a41d53a50b2008a6bf4e335d096e5892053df99065ae768a932b6b53575d3e5d",
+        "log_sha256": "0be5b09d2179312c6b3ba278ad6e16e05b4721a9adaebca8cffd9e40df7a981c",
+        "proof_sha256": "1f1abcb092f22dc60ed62c67701edeec4ad9580d4ebc16bc1420089d3917884d",
+        "raw": {
+          "bulk": "78c599a9b20799fc92ad8aa898ef3c5f965ddcb73b60ebb3090000e251b02573"
+        }
+      },
+      {
+        "job": "footer",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. ",
+        "inputs": {
+          "source0.txt": "7c1940a0bf9ef559f9048f7339427ed6f5674e4402c7d242888e16e850f0b0fc",
+          "source1.txt": "a1382dde28c7b971f76f498c7990e9d22bca2ed1b1b176eb0516666833c7cd4b",
+          "source2.txt": "8375237128e62cd95e434d1ec8840a6cb8faab1907717ef86faeb3e71bc0472d",
+          "source3.txt": "dd9a77225723bd99b5b05ff1d0d2a41fe5b120cf8ed0ba61b2aba9afb11f3fab",
+          "accept_footer.rs": "409a4aa35fd912e2481eee2d1332cdbc87481bda750a42ec942a4262bcaf5410",
+          "lib.rs": "6bb33108401e7ececea396ffc18190ebf3bcbae0ec724763de94c5baeb8c2182"
+        },
+        "request_sha256": "67adf2235f3b18c557a2b18337396f198c4b079fb6a9cc63f4a61933917b7932",
+        "final_sha256": "25970411056d8d63a4f2b98f0908c4460b4141629cce3a56f41e44c1ebee9254",
+        "log_sha256": "f0849553a9862c8b0d0753b7d671c806b7696e83af485706ba5c5d575fe734e2",
+        "proof_sha256": "c1804c68569a04a6c69cc7f8453caf228df5ffc354c78bd4ff0a2d29b917213f",
+        "raw": {
+          "footer": "871658a1edd1b2ac9c9f8413ca7402d62d8a5083be1d32dc0feac281bf14c2ce"
+        }
+      },
+      {
+        "job": "route",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. ",
+        "inputs": {
+          "source0.txt": "a9f008331e9ba17b1ffe30d49d72391589f91d28f2396fefc80c6d13e9562909",
+          "source1.txt": "20d7494082621ad2c8e5e9f8f7e9ac030cdaf646086a63262ca35331d61bcc00",
+          "source2.txt": "737d9792ca2ece3d7341560327e75e6cbd10d7f5ec37f158772d859b9f31fb5d",
+          "source3.txt": "70410f80f904b93daacf0e62455259fc1e5d44703c7b88a989e070546ae1405f",
+          "source4.txt": "06d50355ab797c3a0cca505496ccb68eb8c1ae251c2764bb8defa1c059ccc7f1",
+          "accept_route.rs": "5158cb90d8627d2f5fb129517aead62620466a820b8e5848e6359f03ca9da846",
+          "lib.rs": "ea518b4f2102e9dc216fce6433653e30b0bd1c44c0751c575bcc935289346298"
+        },
+        "request_sha256": "584f66ccae562a9be08cff2991e4e2cb03abb52d206b461c16f7714d099e0bb9",
+        "final_sha256": "dd38e3422d1bf594d77b91cf001c13c60972b965ded21e4f613ef8d9610aa4f5",
+        "log_sha256": "17aee472ccedb9f89795b7250eef4c54410596d013c390689824b353a01994e5",
+        "proof_sha256": "bc55fb79f0c7fa7927647327e5f3b797d99682f3f240ed2a6303099da989b779",
+        "raw": {
+          "route": "ac9faaec936c15eab92f94ffb708b8d472d2ee605173a2a5d537a9352b38a74f"
+        }
+      },
+      {
+        "job": "write",
+        "state": "SUCCEEDED",
+        "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. ",
+        "inputs": {
+          "source0.txt": "b7f11f9355e0b87f8878921da933716abccfde0885085332d521fd5470168e43",
+          "source1.txt": "7a0dfba7cd1710c175264f4f6b9a53a2c42f0af9832e54fc8b36f172c8ef478f",
+          "source2.txt": "237f8cd18725d642940afafd5545d7c734ecd73a30f86206d533a92517678981",
+          "source3.txt": "0a0e3c0961e9268b0db28bbc22424ac82f20e3c0de901861c82c380bfc4452c7",
+          "source4.txt": "e3d7a0bbf3f5f5397d86b70342f0bf77e13c652e0b66e632b97862ddea0a65c3",
+          "source5.txt": "0749666cea2de242df231ae74e9ffde12486ac996b303dd2b98f72e90d6e8974",
+          "accept_write.rs": "47a1fa974767e87fe9d40b3c250811166cba1140ea9959d2155797a9b9ec2bc6",
+          "lib.rs": "7bffe42e7a5efd8479eef1140f98a0ff6549205b6c7424d0cc111c3bfbe8ccdf"
+        },
+        "request_sha256": "ce0e9bfdb18c10558016351f0af556009e2e5538ac0f58b317083ad263b96900",
+        "final_sha256": "70db38053516548ab68e4930f885174056367bdd420527d5e3520eff0cb3ebd6",
+        "log_sha256": "0d991517258122e2b86563dfad398fcb6c657999e8a1440e45d0d45d96603856",
+        "proof_sha256": "7b7b2c8befd83b6dfa2d2a223607cf3082701e50652345b03a1239cff4e2c5a6",
+        "raw": {
+          "write": "18be021e7c49a35326d1d7e7194de78fbdf60ef814e02af5e922689a5bd5cd97"
+        }
+      }
+    ],
+    "calls": [
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473253687,
+        "effort": "high",
+        "request_bytes": 12109,
+        "end_ms": 1798473261908,
+        "ms": 8221,
+        "status": "received",
+        "input": 2369,
+        "cached": 2366,
+        "output": 124,
+        "reasoning": 13
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473261916,
+        "effort": "high",
+        "request_bytes": 15451,
+        "end_ms": 1798473275954,
+        "ms": 14037,
+        "status": "received",
+        "input": 3066,
+        "cached": 3063,
+        "output": 181,
+        "reasoning": 12
+      },
+      {
+        "job": "bulk",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 3,
+        "start_ms": 1798473275964,
+        "effort": "high",
+        "request_bytes": 16327,
+        "end_ms": 1798473279218,
+        "ms": 3253,
+        "status": "received",
+        "input": 3262,
+        "cached": 3063,
+        "output": 18,
+        "reasoning": null
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473253679,
+        "effort": "high",
+        "request_bytes": 12114,
+        "end_ms": 1798473260595,
+        "ms": 6918,
+        "status": "received",
+        "input": 2360,
+        "cached": 2357,
+        "output": 133,
+        "reasoning": 22
+      },
+      {
+        "job": "footer",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473260601,
+        "effort": "high",
+        "request_bytes": 15540,
+        "end_ms": 1798473269667,
+        "ms": 9066,
+        "status": "received",
+        "input": 3024,
+        "cached": 3021,
+        "output": 154,
+        "reasoning": null
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473253699,
+        "effort": "high",
+        "request_bytes": 12107,
+        "end_ms": 1798473261066,
+        "ms": 7366,
+        "status": "received",
+        "input": 2366,
+        "cached": 2363,
+        "output": 124,
+        "reasoning": null
+      },
+      {
+        "job": "route",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473261073,
+        "effort": "high",
+        "request_bytes": 15322,
+        "end_ms": 1798473269658,
+        "ms": 8585,
+        "status": "received",
+        "input": 2992,
+        "cached": 2989,
+        "output": 168,
+        "reasoning": 14
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 1,
+        "start_ms": 1798473253708,
+        "effort": "high",
+        "request_bytes": 12174,
+        "end_ms": 1798473259790,
+        "ms": 6082,
+        "status": "received",
+        "input": 2384,
+        "cached": 2381,
+        "output": 124,
+        "reasoning": null
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 2,
+        "start_ms": 1798473259808,
+        "effort": "high",
+        "request_bytes": 16779,
+        "end_ms": 1798473269020,
+        "ms": 9212,
+        "status": "received",
+        "input": 3351,
+        "cached": 2381,
+        "output": 345,
+        "reasoning": 27
+      },
+      {
+        "job": "write",
+        "role": "terra",
+        "model": "codex/gpt-6.1-terra",
+        "attempt": 3,
+        "start_ms": 1798473269026,
+        "effort": "high",
+        "request_bytes": 18081,
+        "end_ms": 1798473273094,
+        "ms": 4068,
+        "status": "received",
+        "input": 3696,
+        "cached": 3348,
+        "output": 18,
+        "reasoning": null
+      }
+    ],
+    "dispatch_ms": 26374,
+    "wall_ms": 26870,
+    "interruption_ms": 0,
+    "stage": "passed",
+    "ok": true,
+    "quality": {
+      "fmt": true,
+      "clippy": false
+    },
+    "independent": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "raw_stage": "passed",
+    "raw_quality": {
+      "fmt": true,
+      "clippy": false,
+      "diagnostics": [
+        "clippy::unnecessary_map_or",
+        "clippy::unnecessary_map_or"
+      ]
+    },
+    "changed": [],
+    "sha256": {
+      "bulk": "78c599a9b20799fc92ad8aa898ef3c5f965ddcb73b60ebb3090000e251b02573",
+      "footer": "871658a1edd1b2ac9c9f8413ca7402d62d8a5083be1d32dc0feac281bf14c2ce",
+      "route": "ac9faaec936c15eab92f94ffb708b8d472d2ee605173a2a5d537a9352b38a74f",
+      "write": "18be021e7c49a35326d1d7e7194de78fbdf60ef814e02af5e922689a5bd5cd97"
+    }
+  }
+]

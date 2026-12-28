@@ -1,0 +1,26 @@
+{
+  "model": "gpt-6.3-astra",
+  "scope": "Codex development, preparation, validation and analysis of the direct control through cutoff. Excludes later work, final answer and earlier studies. Standard API list-price estimate only.",
+  "since_utc": "2026-12-28T15:36:40.468Z",
+  "cutoff_utc": "2026-12-28T15:58:41.041Z",
+  "source": "Codex token_count cumulative delta checked against last_token_usage",
+  "usage": {
+    "input_tokens": 7308253,
+    "cached_input_tokens": 7185660,
+    "output_tokens": 36422,
+    "reasoning_output_tokens": 4662,
+    "total_tokens": 7344675,
+    "cache_write_input_tokens": 0
+  },
+  "max_request_input": 190586,
+  "cached_fraction": 0.9832254,
+  "standard_usd_per_million": {
+    "input": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "main_dialogue_usd": 5.311888,
+  "trial_subtotal_usd": 0.0981731,
+  "combined_priced_subtotal_usd": 5.4100611,
+  "unpriced_calls": 0
+}

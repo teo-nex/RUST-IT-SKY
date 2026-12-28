@@ -1,5 +1,7 @@
 # RUST IT SKY
 
+**[Обычный Sky против RUST IT SKY на ядре TodoMVC](research/stock/README.md)** · [Параллельность](research/stock/comparison.svg) · [9 прогонов](research/stock/runs.csv) · [Расходы](research/stock/calls.csv) · [Методика](research/stock/METHOD.md) · [Пост](research/stock/POST.txt)
+
 **v0.6.0 · [Замеры до и после ускорения](research/latency/README.md)** · [Контроль](research/latency/control/runs.csv) · [Пост](research/latency/POST.txt) · [Журнал задач](research/latency/runs.csv) · [Запросы и расходы](research/latency/calls.csv) · [Проверка без модели](research/latency/local.json)
 
 [Сравнение Astra и Sky на 10 задачах](research/paired/README.md) · [График](research/paired/comparison.svg) · [Пост](research/paired/POST.txt) · [75 запросов](research/paired/calls.csv)

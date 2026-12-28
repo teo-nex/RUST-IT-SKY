@@ -108,7 +108,9 @@ def aggregate(rows):
         else None
     )
     for key in ("fmt", "clippy", "raw_pass", "raw_fmt", "raw_clippy"):
-        result[key + "_passed"] = sum(s[key] is True for s in stats)
+        result["raw_accepted" if key == "raw_pass" else key + "_passed"] = sum(
+            s[key] is True for s in stats
+        )
     result["all_checks"] = sum(
         s["ok"] and bool(s["fmt"]) and bool(s["clippy"]) for s in stats
     )
@@ -369,8 +371,15 @@ def main():
             row.update(extra)
             rows.append(row)
             candidates[name] = files
-        ids = [p["request_sha256"] for row in rows for p in row["proofs"]]
-        assert len(set(ids)) == len(ids) <= 27
+        # Swarm uses a deterministic key scoped to the project. Require fresh events
+        # and final receipts globally, plus unique request IDs within each project.
+        proofs = [p for row in rows for p in row["proofs"]]
+        ids = {
+            (row["name"], p["request_sha256"]) for row in rows for p in row["proofs"]
+        }
+        assert len(ids) == len(proofs) <= 27
+        for key in ("final_sha256", "log_sha256"):
+            assert len({p[key] for p in proofs}) == len(proofs)
         if base and ledger is None:
             ledger = {
                 "method": "No independent gateway export provided",

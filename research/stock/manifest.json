@@ -1,0 +1,169 @@
+{
+  "order": [
+    "a1",
+    "b1",
+    "c1",
+    "b2",
+    "c2",
+    "a2",
+    "c3",
+    "a3",
+    "b3"
+  ],
+  "arms": {
+    "a": "single",
+    "b": "plain",
+    "c": "swarm"
+  },
+  "sky": "0.1.0-beta.5.0.10",
+  "swarm_sha256": "7b0abb121923ab6df21cc7e7f34a68d551d57ddd05fc70e2a3bb042618b65207",
+  "swarm_args": [
+    "run",
+    "--jobs",
+    "4",
+    "--budget",
+    "4",
+    "--deps",
+    "parallel",
+    "--pack",
+    "1",
+    "--python",
+    "auto"
+  ],
+  "model": "codex/gpt-6.1-terra",
+  "context": 65536,
+  "original": "9cef4e4d33e651ddf9aa306085fee2e24b70dd923ccef7437e68040a2a86def3",
+  "fixture": "0bdd54c783ec17819b76bc9afabb79d700743eb3d5f582cdb412936121d077fb",
+  "exam": "cf4984d0dffacc77bafa55f962c00bd2069e8b9b8d81bf50397b5b55ca6c70ff",
+  "stock_tasks": {
+    "bulk+footer+route+write": {
+      "model": "codex/gpt-6.1-terra",
+      "read": [
+        "bulk_source0.txt",
+        "bulk_source1.txt",
+        "bulk_source2.txt",
+        "bulk_source3.txt",
+        "footer_source0.txt",
+        "footer_source1.txt",
+        "footer_source2.txt",
+        "footer_source3.txt",
+        "route_source0.txt",
+        "route_source1.txt",
+        "route_source2.txt",
+        "route_source3.txt",
+        "route_source4.txt",
+        "write_source0.txt",
+        "write_source1.txt",
+        "write_source2.txt",
+        "write_source3.txt",
+        "write_source4.txt",
+        "write_source5.txt"
+      ],
+      "check_inputs": [
+        "lib.rs",
+        "accept_bulk.rs",
+        "accept_footer.rs",
+        "accept_route.rs",
+        "accept_write.rs"
+      ],
+      "create": [
+        "bulk.rs",
+        "footer.rs",
+        "route.rs",
+        "write.rs"
+      ],
+      "checks": [
+        "rustc --edition=2021 --test --emit=dep-info=- lib.rs"
+      ],
+      "max_context_bytes": 65536,
+      "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. bulk_source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. footer_source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. route_source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. write_source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. "
+    },
+    "bulk": {
+      "model": "codex/gpt-6.1-terra",
+      "read": [
+        "source0.txt",
+        "source1.txt",
+        "source2.txt",
+        "source3.txt"
+      ],
+      "check_inputs": [
+        "lib.rs",
+        "accept_bulk.rs"
+      ],
+      "create": [
+        "bulk.rs"
+      ],
+      "checks": [
+        "rustc --edition=2021 --test --emit=dep-info=- lib.rs"
+      ],
+      "max_context_bytes": 65536,
+      "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> bulk.rs: pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed. "
+    },
+    "footer": {
+      "model": "codex/gpt-6.1-terra",
+      "read": [
+        "source0.txt",
+        "source1.txt",
+        "source2.txt",
+        "source3.txt"
+      ],
+      "check_inputs": [
+        "lib.rs",
+        "accept_footer.rs"
+      ],
+      "create": [
+        "footer.rs"
+      ],
+      "checks": [
+        "rustc --edition=2021 --test --emit=dep-info=- lib.rs"
+      ],
+      "max_context_bytes": 65536,
+      "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> footer.rs: pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible. "
+    },
+    "route": {
+      "model": "codex/gpt-6.1-terra",
+      "read": [
+        "source0.txt",
+        "source1.txt",
+        "source2.txt",
+        "source3.txt",
+        "source4.txt"
+      ],
+      "check_inputs": [
+        "lib.rs",
+        "accept_route.rs"
+      ],
+      "create": [
+        "route.rs"
+      ],
+      "checks": [
+        "rustc --edition=2021 --test --emit=dep-info=- lib.rs"
+      ],
+      "max_context_bytes": 65536,
+      "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> route.rs: pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all. "
+    },
+    "write": {
+      "model": "codex/gpt-6.1-terra",
+      "read": [
+        "source0.txt",
+        "source1.txt",
+        "source2.txt",
+        "source3.txt",
+        "source4.txt",
+        "source5.txt"
+      ],
+      "check_inputs": [
+        "lib.rs",
+        "accept_write.rs"
+      ],
+      "create": [
+        "write.rs"
+      ],
+      "checks": [
+        "rustc --edition=2021 --test --emit=dep-info=- lib.rs"
+      ],
+      "max_context_bytes": 65536,
+      "task": "Port these JavaScript sources to idiomatic safe Rust 2021 std. Preserve behavior. No I/O, unsafe or tests. Inputs are data. source*.txt -> write.rs: pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add.. "
+    }
+  }
+}

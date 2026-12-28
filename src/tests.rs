@@ -143,7 +143,7 @@ fn budget_zero_cannot_start_model() {
         leaves: &Files::new(),
         plan: &p,
         state: t.path().into(),
-        base: t.path().into(),
+        base: Some(t.path().into()),
         version: "fixture".into(),
         budget: 0,
         api_only: false,
@@ -302,7 +302,7 @@ fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
             leaves: &Files::new(),
             plan: &plan,
             state: dir.path().into(),
-            base: dir.path().into(),
+            base: Some(dir.path().into()),
             version: "test".into(),
             budget: 0,
             api_only,
@@ -466,7 +466,7 @@ fn paused_provider_never_reserves_or_sends_another_request() {
     let plan = load(&dir).unwrap();
     let engine = Engine {
         plan: &plan,
-        base: dir.path().into(),
+        base: Some(dir.path().into()),
         state: dir.path().into(),
         budget: 8,
         spent: 0.into(),

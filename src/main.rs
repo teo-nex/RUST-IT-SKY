@@ -197,7 +197,18 @@ fn main() -> Result<()> {
     } else {
         check::Files::new()
     };
-    let (base, version) = sky::installation()?;
+    // A first local port needs Rust, not an account or an existing Sky installation.
+    // A present but invalid installation still fails validation.
+    let home = PathBuf::from(env::var_os("HOME").context("HOME")?);
+    let (base, version) = if budget == 0
+        && !home.join(".codex/sky/selected.json").try_exists()?
+        && !home.join(".codex/sky/current").try_exists()?
+    {
+        (None, "local-only".to_string())
+    } else {
+        let (base, version) = sky::installation()?;
+        (Some(base), version)
+    };
     check::preflight()?;
     let state = state_dir()?;
     fs::create_dir_all(&state)?;

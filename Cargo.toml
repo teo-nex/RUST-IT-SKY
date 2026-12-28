@@ -3,6 +3,9 @@ name = "sky-swarm"
 version = "0.6.0"
 edition = "2024"
 publish = false
+description = "Coordinate parallel Rust ports with Sky, local tests and per-request cost reports"
+license = "MPL-2.0"
+readme = "README.md"
 
 [dependencies]
 anyhow = "1"

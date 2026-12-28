@@ -1,204 +1,56 @@
-# RUST IT SKY
+<h1 align="center"><img src="site/assets/rust-it-sky.svg" width="300" alt="RUST IT SKY"></h1>
 
-**[Обычный Sky против RUST IT SKY на ядре TodoMVC](research/stock/README.md)** · [Параллельность](research/stock/comparison.svg) · [9 прогонов](research/stock/runs.csv) · [Расходы](research/stock/calls.csv) · [Методика](research/stock/METHOD.md) · [Пост](research/stock/POST.txt)
+<p align="center"><strong>Port modules to Rust in parallel. Test them together before you apply a change.</strong></p>
+<p align="center"><a href="#quick-start">Try it offline</a> · <a href="docs/SETUP.md">Connect an agent</a> · <a href="docs/RESULTS.md">Benchmarks</a> · <a href="README.ru.md">Русский</a></p>
 
-**v0.6.0 · [Замеры до и после ускорения](research/latency/README.md)** · [Контроль](research/latency/control/runs.csv) · [Пост](research/latency/POST.txt) · [Журнал задач](research/latency/runs.csv) · [Запросы и расходы](research/latency/calls.csv) · [Проверка без модели](research/latency/local.json)
+<p align="center"><img src="site/assets/parallel.jpg" width="940" alt="Four golden paths meet at a mechanical crab and converge on a star."></p>
 
-[Сравнение Astra и Sky на 10 задачах](research/paired/README.md) · [График](research/paired/comparison.svg) · [Пост](research/paired/POST.txt) · [75 запросов](research/paired/calls.csv)
+**RUST IT SKY is a command-line tool and MCP server for Rust migrations.** Your agent chooses the source files, Rust interfaces and tests. The engine translates supported functions locally and can send the rest to [Sky](https://github.com/teo-nex/Sky) within your budget. You get a separate Cargo project, test results and an estimate of API cost. Your source tree stays untouched.
 
-**v0.5.0 · MCP без графического интерфейса** · [Исследование и пределы](HEADLESS.md) · [Текст поста](evidence/v05/POST.txt) · [Результаты](evidence/v05/summary.json) · [242 запроса](evidence/v05/attempts.csv)
+## What four workers cost
 
-Для Codex на этом Mac достаточно открыть новый диалог и вызвать `$sky-swarm`. Проверено 128 заданий Terra в одном запуске. Простые функции ARM64 и часть Python можно переносить без обращения к модели. Пропускная способность провайдера может быть ниже числа слотов.
+We ported the core of TodoMVC from JavaScript to Rust. We gave four ordinary Sky sessions the same tasks, tests and Terra 6.1 model. All nine ports, including a single-worker control, matched the original across 1,547 events each.
 
-## Быстрый запуск для подготовленной очереди
+[![Four Sky sessions cost about $0.01224 per port and took 20.21 seconds. RUST IT SKY cost about $0.01001 and took 29.89 seconds.](site/assets/control.svg)](docs/RESULTS.md)
 
-Сначала вызови `swarm_plan` с `pack=1`. При `parallel_ready=true` начни с такого вызова `swarm_run`
+**Four ordinary Sky sessions delivered faster.** RUST IT SKY used 24 model requests instead of 27 across three ports. Its local checks resolved six Clippy warnings without calling the model again. Estimated savings were **6.8–18.2%** depending on two missing cache counters. These figures cover one prepared application core.
 
-```json
-{"project":"/absolute/path/to/port","jobs":3,"pack":1,"budget":0,"deps":"parallel","python":"auto","native":"auto"}
-```
+[See all nine runs](research/stock/runs.csv) · [Inspect 62 requests](research/stock/calls.csv) · [Read the method](docs/RESULTS.md)
 
-Эквивалент в каталоге со `swarm.json`
+## Quick start
 
-```sh
-sky-swarm plan
-sky-swarm run --budget 0 --deps parallel --python auto --jobs 3
-```
-
-- При `integrated=true` результат готов к ревью. Иначе проверь причины отказов. Для согласованных с провайдером исходников разреши нужное число новых делегирований через `budget` и сохрани параметры. При `provider_pause` новые отправки в текущем запуске приостанавливаются, уже начатые работы завершаются. Смотри `skipped_after_pause`. Увеличение числа потоков при 429 может ухудшить результат.
-- `deps=parallel` позволяет генерировать зависимые модули одновременно. В поле `api` каждой внешней зависимости нужна одна конкретная публичная сигнатура, например `pub fn rows(s: &str) -> Vec<String>; skip blank rows`. После точки с запятой можно добавить пояснение. Допускаются обычные типы, ссылки, срезы, кортежи, Vec, Result, Option и Box. Проверка сверяет сигнатуру и использует принятые реализации. Заблокированный черновик может стоить денег. При `parallel_ready=false` оставь `deps=full`. Для последовательного переноса по уже проверенным сигнатурам есть `deps=api`.
-- `python=auto` включает статический разбор AST в песочнице. Нужны один файл .py до 4096 байт, одна функция без зависимостей с единственным return, локальный holdout и `pack=1`. Вход — i64, &str или &[i32]. Для ограниченной арифметики укажи домен, например `pub fn shift(x: i64) -> i64 for -1000..=1000`. Для некоторых операций над срезом нужна граница длины, например `pub fn count(x: &[i32]) -> usize for 0..=32 elements, full i32 range`. Корректность за пределами контракта не заявляется. Неподдерживаемые функции идут в обычную очередь в пределах бюджета. По умолчанию действует `python=sky`.
-- Для 2–128 независимых локальных функций без старых квитанций возможна групповая проверка. Если она не прошла, движок возвращается к отдельным проверкам. Итоговый отчёт показывает `local_group_check`, `local_python` и `local_after_failure`. Последнее поле учитывает локальное восстановление после сохранённого отказа провайдера. Успешные квитанции проверяются повторно.
-
-## Подключить к агенту
-
-Предварительно нужны Sky с разрешённым маршрутом `codex/gpt-6.1-terra` через локальный OmniRoute, Rust stable для macOS с Clippy и rustfmt, Command Line Tools, Python 3.11+ и Codex. JS-анализ требует установленной REA. Из корня репозитория запусти
+**macOS on Apple silicon** · Command Line Tools · stable Rust via rustup with rustfmt and Clippy. From a checkout, run this example without Sky, API keys or model requests. Cargo may download dependencies on the first build.
 
 ```sh
-python3 scripts/connect.py
+rustup component add --toolchain stable rustfmt clippy
+cargo +stable build --release --locked
+cd examples/offline
+../../target/release/sky-swarm plan
+../../target/release/sky-swarm run --python auto --jobs 2 --budget 0
 ```
 
-Скрипт собирает релиз, устанавливает `~/.local/bin/sky-swarm` и обновляет только одноимённый скилл. Добавляет stdio-сервер `sky_swarm` в выбранный профиль Codex. Существующую регистрацию с другой командой сохраняет. Для другого клиента MCP укажи абсолютный путь к установленному бинарнику, аргумент `mcp` и транспорт stdio. При долгих вызовах поддерживается фоновый запуск.
+The example ports two Python functions and checks Unicode length and integer boundaries. Look for `"integrated":true`, `"local_python":2` and `"new_delegations":0`. The first output line gives the run directory. Inspect `candidate/` and `report.json` there.
 
-| Метод | Действие |
+## Give your agent a task
+
+After [connecting the MCP server](docs/SETUP.md), try this in a new Codex thread.
+
+> Use $sky-swarm on examples/offline. Plan the port, use Python auto with two slots and zero new delegations, then show me the generated Rust, the independent tests and their results. Leave the original files alone.
+
+For a larger port, start with the [three-module example](examples/tiny/swarm.json). Give each module one owner and keep reference cases under `holdout/`. Start small. A slot is a concurrency limit. A delegation can make several API calls.
+
+| Task | Tool |
 | --- | --- |
-| `swarm_reverse` | Статический анализ приложения JS, функции или выбранных вызовов |
-| `swarm_prepare` | Рецепт и эталоны → очередь модулей Rust |
-| `swarm_plan` | Граф, размер входа и верхняя граница делегирований |
-| `swarm_run` | Локальный перевод, кеш и оркестрация Sky в пределах явного бюджета |
-| `swarm_status` | Текущий прогресс и последний завершённый отчёт |
-| `swarm_assemble` | Сборка дерева Cargo из проверенных модулей и адаптера |
-| `swarm_probe` | Проверка 1–128 сессий без вызова модели |
+| Inspect selected JavaScript with REA and stage a port | `swarm_reverse` · `swarm_prepare` |
+| Check dependencies and the upper bound on delegations | `swarm_plan` |
+| Run checks, review progress and inspect cost | `swarm_run` · `swarm_status` |
+| Stage verified modules with an application adapter | `swarm_assemble` |
+| Check local Sky session capacity without generation | `swarm_probe` |
 
-Пример команды агенту
+**0.6.0 preview.** Up to 128 local slots. Live workers need Sky configured for `codex/gpt-6.1-terra` through OmniRoute. Only send approved files and tests. The local Python translator supports a small subset of single-return functions. See [requirements and limits](docs/SETUP.md).
 
-> $sky-swarm Перенеси выбранные функции из разрешённого проекта на Rust. Построй граф, подготовь тесты от оригинала и начни с budget=0. Для остатка разрешаю до 128 новых делегирований Terra через Sky. Используй до 128 полезных слотов. Верни проверенный CLI, время, процент совпадений, токены и стоимость.
+[Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MPL-2.0](LICENSE) · [Credits and artwork](NOTICE.md)
 
-Пример аргументов `swarm_run` для очереди с заранее проверенным `swarm.json`
+**Private development tree.** [Full CLI and native integration notes in Russian](REFERENCE.ru.md) · [Original benchmark notebook](research/stock/README.md). Use the isolated source preview for distribution review.
 
-```json
-{"project":"/absolute/path/to/port","jobs":128,"pack":1,"budget":128,"background":true}
-```
-
-Сохрани полученный `run`. В `swarm_status` с тем же `project` поле `progress` относится к текущему запуску, `summary` к последнему завершённому. Сверяй путь и `integrated`. Бюджет ограничивает новые делегирования, внутри каждого допустимы несколько запросов. При обрыве повтор с `budget=0` проверяет кеш и локальный перевод. Клиенту доступны только результаты и небольшие сводки, полный отчёт находится на диске.
-
-## Реверс нативного кода
-
-```sh
-sky-swarm reverse calls ./kernel op_a op_b
-sky-swarm prepare-native ./kernel ./recipe.json ./port
-cd port
-sky-swarm plan
-sky-swarm run --jobs 128 --budget 0
-```
-
-```json
-{"jobs":[{"id":"a","api":"pub fn op_a(x: i32) -> i32","sources":["op_a"]},{"id":"b","api":"pub fn op_b(x: i32) -> i32","sources":["op_b"]}]}
-```
-
-Рядом с рецептом размести `tests/a.rs` и `tests/b.rs` и дополнительные эталоны `holdout/a.rs` и `holdout/b.rs`. Прямые вызовы между выбранными символами становятся зависимостями. Граф частичный, пропущенные связи задавай в `deps`. На один рецепт доступно до 128 разных символов или стартовых адресов. Нативный анализ только читает файл.
-
-В режиме `--native auto` для коротких арифметических функций ARM64 без зависимостей с сигнатурой `i32 → i32` и локальным эталоном сначала используется локальный перевод. Поддерживаются избранные операции W-регистров, до 32 инструкций без переходов, вызовов и обращения к памяти. Для старой успешной квитанции Sky при провале тестов возможен локальный повторный перевод. Режим `--native sky` отключает оба пути. В отчёте смотри `local_translations`, `local_repairs` и `cache_hits`. Один использованный результат Sky может потребовать исправления и учитывается в двух последних полях. Тесты, сборка и проверка Clippy сохраняются.
-
-## История исследований
-
-**Sky Swarm v0.4.0** · [Нативный порт TodoMVC и сравнение с одним агентом](apps/todomvc/README.md) · [Пост](apps/todomvc/POST.txt) · [Сводка](evidence/app/summary.json)
-
-[Исследование стоимости повторных правок](research/depth/README.md) · [Готовый пост](research/depth/POST.txt) · [Карточки](research/depth/RUST-IT-SKY.pdf)
-
-**Sky Swarm v0.3.0** · [Тяжёлые задачи и повторные правки](HEAVY.md) · [Сводка эксперимента](evidence/v03/comparison.json)
-
-**v0.2.0** · [Бенчмарк 64 потоков и затраты](BENCHMARK.md) · [Результаты по запросам](evidence/v02/attempts.csv)
-
-Локальный движок на Rust для переноса функций и модулей на Rust 2021. Оркестратор Codex задаёт интерфейсы и эталонные тесты. До 128 потоков получают работу из общей очереди. В каждом потоке своя MCP-сессия Sky. Модель задач закреплена за `codex/gpt-6.1-terra` через локальный OmniRoute. Основная модель Codex и глобальный конфиг Sky остаются прежними.
-
-## Запуск в Codex
-
-Вызови установленный скилл в новой сессии. Пример для локальной проверки без генерации
-
-> $sky-swarm Проверь ~/Desktop/SkySwarm/examples/tiny в режиме --pack 3 с бюджетом 0. Покажи, какие модули прошли и где лежит библиотека.
-
-Пример постановки реальной задачи
-
-> $sky-swarm Перенеси публичный модуль из указанного каталога на Rust. Сохрани поведение на граничных данных. Сам составь граф и эталонные тесты. Загружай до 64 потоков полезными задачами. Разрешаю до 64 новых делегирований Terra через Sky. Проверь интеграцию и покажи расходы.
-
-## Быстрый старт на этом Mac
-
-```sh
-cd ~/Desktop/SkySwarm/examples/tiny
-~/.local/bin/sky-swarm plan --pack 3
-~/.local/bin/sky-swarm run --jobs 64 --pack 3 --budget 0
-~/.local/bin/sky-swarm status
-```
-
-Кеш привязан к пути каталога. Для чистого запуска примера требуется бюджет 1 с упаковкой по три модуля или 3 без упаковки. Повтор с бюджетом 0 не отправляет новых заданий. Отсутствие результата даёт ненулевой код выхода. `status` возвращает последний завершённый отчёт этого каталога. Если запуск оборвался раньше записи отчёта, повтори исходную команду с нулевым бюджетом.
-
-- `plan` локально проверяет имена, входы, тесты, циклы, лимиты и показывает верхнюю оценку числа делегирований. `widest_layer` измеряет ширину графа до упаковки. Реальная загрузка зависит от порядка зависимостей, бюджета и провайдера.
-- `probe --jobs 64` открывает сессии Sky до общего барьера, проверяет разрешение Terra и выполняет ping. Модель не вызывается.
-- `run --jobs 64 --pack 1 --budget 64` разрешает максимум 64 новых делегирования. Внутри одного делегирования может быть несколько обращений к модели. Денежного или жёсткого токенного лимита здесь нет. Размер пула по умолчанию 3 в parallel и 64 в остальных режимах, максимум 128, размер пакета 1. Воркеры создаются по мере поступления работы.
-- `--pack 1..8` объединяет соседние модули в топологическом порядке с учётом длины задания и размера выбранных данных. Начни с одного модуля. Короткий одиночный ASCII-исходник встраивается в задание, если оно помещается в 900 байт. На тестовой панели пакеты по две функции оказались медленнее и дороже одиночных. Изменение состава пакета меняет ключ кеша. Сбой модуля блокирует весь пакет и его потребителей. Остальная очередь продолжает работать.
-- До четырёх процессов проверки Rust одновременно ограничивают локальную нагрузку. MCP-сессии не резервируются для простоя заранее. Учитывай доступную память, квоты и ограничения OmniRoute.
-
-## Экономия при частых изменениях
-
-По умолчанию `--deps full` передаёт реализации прямых и косвенных зависимостей. Для часто меняющихся проектов с небольшими публичными функциями укажи `--deps api` с первого запуска и сохрани этот режим при повторах. При смене режима меняются ключи квитанций. Попробуй сначала с `--budget 0`.
-
-В режиме `api` воркер получает сигнатуры публичных функций прямых зависимостей. Вместо их тел в проверке Sky используются заглушки. Локально движок каждый раз собирает модуль со всеми настоящими реализациями, затем проверяет всю библиотеку. Изменения тела при неизменной сигнатуре не требуют повторной генерации потребителей. Если изменилось поведение, обнови эталоны и текст контракта затронутых модулей. Без таких тестов семантическое расхождение может остаться незамеченным.
-
-Режим предназначен для свободных функций с конкретными простыми типами, кортежами, срезами, ссылками и контейнерами `Vec`, `Box`, `Option`, `Result`. Методы, пользовательские типы, обобщения и условные интерфейсы требуют `full`. Сигнатуры, названия и выбранные исходники доступны провайдеру. Этот режим не заменяет проверку разрешений на данные.
-
-## Контракт переноса
-
-Создай отдельный каталог с разрешёнными входами. Из него выполни `sky-swarm init clip.js distance.py`, заполни `api` в `swarm.json` и добавь `tests/clip.rs` и `tests/distance.rs`. Вместо генератора можно сразу написать манифест по образцу [tiny](examples/tiny/swarm.json).
-
-```json
-{"jobs":[{"id":"clip","read":["clip.js"],"api":"pub fn clip(n: i64) -> u8","deps":[],"context":24000,"attempt":0}]}
-```
-
-```rust
-#[test]
-fn bounds() {
-    assert_eq!(crate::clip::clip(-10), 0);
-    assert_eq!(crate::clip::clip(300), 255);
-}
-```
-
-Один модуль владеет единственным файлом `id.rs`. Зависимости доступны как `crate::other::function`. В `read` можно перечислить 1–32 относительных файла UTF-8 на любом языке. Для больших проектов заранее выделяй нужные части. Воркеры видят копии с именами `source0.txt`, `source1.txt` и т. д., контракт, тесты и транзитивные зависимости. В пакете добавляется префикс модуля. Ограничение `context` задаётся в байтах от 1024 до 192000, по умолчанию 24000. Перед отправкой повторно проверяется размер с учётом созданных зависимостей. Не передавай секреты или закрытые данные без отдельного разрешения. Отбор точных файлов не гарантирует удаление секретов из их содержимого.
-
-### Независимая проверка
-
-Для каждого модуля можно положить дополнительные тесты с `#[test]` в `holdout/ID.rs`. Формат такой же, как в `tests/ID.rs`. Считай эталонные значения на исходной реализации и проверяй граничные случаи. Движок подключает эти тесты локально после проверки квитанции, повторяет их на собранной библиотеке и исключает из `candidate/`. В диагностике сбоев могут остаться локальные значения. Изменение только holdout позволяет перепроверить результат с `--budget 0`.
-
-## Перенос приложений
-
-Для JS-проектов доступны локальные команды. Первая строит карту по графу REA. Вторая готовит очередь из рецепта. Третья соединяет проверенный результат run с файлами адаптера. Ни одна из этих трёх команд не вызывает модель и не выполняет код приложения.
-
-```sh
-sky-swarm reverse app JS_ROOT ENTRY.js
-sky-swarm prepare JS_ROOT ENTRY.js RECIPE.json NEW_DIR
-sky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR
-```
-
-- Пути JS указываются относительно корня. Нужен каталог с доступными исходниками. Граф учитывает однозначные локальные относительные импорты известных файлов, в том числе без расширения. Сверяй пропущенные связи и циклы. Не полагайся на статический анализ для вызовов через параметры или события.
-- [Рецепт](apps/todomvc/contracts/recipe.json) задаёт jobs с полями id, api, sources и необязательным deps. В sources допустимы имена целых файлов и точные селекторы вида controller.js#addItem. Срез включает диапазон выбранной функции, замыкания и константы при необходимости добавляет автор рецепта. Для целых модулей с назначенным владельцем автоматически добавляются зависимости по импорту. В корне можно указать общий context в байтах от 1024 до 192000, по умолчанию 24000. Папки tests и holdout располагаются рядом с рецептом. Команда prepare требует новый каталог за пределами исходников и создаёт analysis.json, входы, проверки и swarm.json.
-- Перед run проверь разрешения на передачу. Между prepare и assemble выполни plan и run в каталоге очереди. В качестве RUN_DIR используй summary.run из status. [Адаптер](apps/todomvc/adapter.json) задаёт список текстовых файлов относительно своего каталога и модули из candidate. Требуются Cargo.toml и src/main.rs. Команда assemble проверяет успешный отчёт Terra и хеш каждого выбранного модуля. Новые файлы появляются в src/. Для сборки нужны отдельные проверка кода и запуск Cargo.
-- Статический анализ нативного файла через `sky-swarm reverse calls FILE SYMBOL1 SYMBOL2` показывает прямые вызовы между 1–128 явно выбранными символами или адресами. Косвенные и выходящие за выборку вызовы учитываются отдельно. Покрытие частичное.
-
-## Реверс
-
-Извлекай только выбранную функцию из разрешённого локального артефакта. Команды возвращают JSON и не исполняют анализируемый объект. Сохраняй результат в новый файл вне анализируемого дерева.
-
-```sh
-cd ~/Desktop/SkySwarm
-work=$(mktemp -d)
-cc -O1 -o "$work/scale" examples/native/scale.c
-sky-swarm reverse native "$work/scale" scale > "$work/scale.json"
-sky-swarm reverse js examples/tiny/original clip.js clip > "$work/clip.json"
-```
-
-- SkyRe разбирает Mach-O и ELF arm64/x86-64 по символу или начальному адресу вида `0x...`. На выходе ассемблер и границы функции. Шесть модулей исходного кода взяты из экспериментальной ветки частного SkyRe, версия и лицензия зафиксированы в [NOTICE](vendor/skyre-native/NOTICE.md). Не публиковать частные исходники.
-- REA CLI выбирает функцию в точном JS-файле каталога приложения, сверяет хеш текста, возвращает диапазон и идентификаторы Evidence. Неполные данные о связях сохраняют статус неопределённости. Полноценная декомпиляция приложения и восстановление всех типов не проверялись.
-- В [примере реверса](examples/native/swarm.json) проверяются две функции. Входы воркера — два JSON и тест. C-файл служит локальным эталоном. Перенос в другой каталог создаёт новый ключ проекта.
-
-## Проверки и восстановление
-
-Sky проверяет разбор Rust и зависимости командой `rustc --test --emit=dep-info=-`. Движок принимает только SUCCEEDED в FINAL.json, успешную проверку Sky, нужную модель, отсутствие применения, точные пути и SHA-256 по VERIFIED-CANDIDATE. Затем запускает Clippy и rustfmt. Движок применяет замены `clippy::manual_is_multiple_of` только для распознанных ненулевых делителей. При конкретной ошибке времени жизни у однострочного строкового замыкания добавляет тип функции и повторяет компиляцию. В общей сборке поддерживает выделение локального типа элемента вектора и парные подсказки Clippy для `Option::map_or`. Итоговые изменения отражены в `summary.final_fixes`. В отчёте лежат хеши до и после обработки каждого пакета и отдельные `candidate_sha256` готовых файлов. Другие предупреждения остаются в отчёте. Далее отдельно компилирует и запускает Rust-тесты каждого пакета и общей библиотеки в macOS Seatbelt. Исполняемым тестам недоступны сеть и запись файлов. Финальная сборка библиотеки также проверяется без тестового режима. Автоматического применения в проект нет. Перед интеграцией проверь diff и тесты целевого проекта. Считай все файлы, отправленные в Sky, доступными провайдеру. Используй дополнительные независимые проверки для важных инвариантов.
-
-Первая строка запуска показывает каталог в `~/.local/state/sky-swarm/<hash>/run-...`. В нём `report.json` и при полном успехе `candidate/` с Cargo.toml, lib.rs, модулями и тестами. Рабочие файлы воркеров и квитанции остаются локально. Не удаляй состояние Sky, пока оно нужно для кеша. Проверенные результаты переиспользуются при совпадении входов, контракта, зависимостей, версии Sky, модели и номера попытки. При обрыве после отправки движок запрашивает статус и результат по исходному ID. Новый запрос автоматически не отправляется. Повреждённую или неуспешную попытку изучи по отчёту. Для осознанной повторной генерации измени вход или увеличь `attempt` соответствующего модуля. В одном каталоге допускается один активный запуск.
-
-В `summary.meter` указаны число новых запросов модели, пик одновременно ожидающих запросов Sky, нижняя граница доли кешированного входа, пропуски и оценка стоимости Terra по прайсу Standard. Источник ставок и условия расчёта приведены в [бенчмарке](BENCHMARK.md). Значение `null` в `api_usd_est` означает неполное покрытие, известная часть расходов доступна в `priced_subtotal_usd`. История отдельных обращений находится в `batches.<id>.attempts`.
-
-Смотри `summary.reported_new_tokens` и покрытие `reported_attempts_by_counter`. Счётчики внутри кешированных квитанций исторические. Неизвестный счётчик нельзя считать доказанным нулём. Пик назначенных задач не показывает число одновременных генераций.
-
-## Сборка
-
-Версия 0.6.0 проверена на macOS arm64, rustup stable 1.101.0 с компонентами rustfmt и clippy, Command Line Tools, Sky 0.1.0-beta.5.0.10 с локальным launcher и REA 6.7.0. Используются пути текущего Mac. Другие ОС и версии API не проверены. Задачи воркеров ограничены стандартной библиотекой Rust. Внешние зависимости подключаются через отдельный адаптер приложения. FFI и окружение конкретного продукта надо интегрировать отдельно.
-
-```sh
-export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.local/bin:$PATH"
-cargo build --release --locked --offline
-cargo test --locked --offline
-cargo clippy --locked --offline --all-targets -- -D warnings
-```
-
-[Первые проверки v0.1.0](ACCEPTANCE.md) · [Машиночитаемые квитанции](evidence/acceptance.json) · [Скилл оркестратора](skill/sky-swarm/SKILL.md)
+[OSS preview checklist](docs/OSS-PREVIEW.md) · [View the isolated preview](https://github.com/teo-nex/RUST-IT-SKY/tree/oss-preview)

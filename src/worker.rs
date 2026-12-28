@@ -56,7 +56,7 @@ pub struct Engine<'a> {
     pub leaves: &'a Files,
     pub spent: AtomicUsize,
     pub paused: std::sync::OnceLock<String>,
-    pub base: PathBuf,
+    pub base: Option<PathBuf>,
     pub version: String,
 }
 impl Engine<'_> {
@@ -288,6 +288,12 @@ impl Engine<'_> {
                 }
             }
         }
+        // Without a verified installation never open a session, recover work
+        // or trust a receipt from disk, even if local state already exists.
+        let base = self
+            .base
+            .as_deref()
+            .context("no local translation available; install Sky before delegating this module")?;
         let reply = if receipt.exists() {
             row["mode"] = json!("cache");
             read_receipt(&receipt)?
@@ -311,7 +317,7 @@ impl Engine<'_> {
                 bail!("new delegations paused after {reason}; no request sent")
             }
             if self.budget > 0 {
-                sky::check_storage(&self.base)?;
+                sky::check_storage(base)?;
             }
             self.spent
                 .try_update(Ordering::SeqCst, Ordering::SeqCst, |n| {
@@ -395,7 +401,11 @@ impl Engine<'_> {
         ids: &[String],
         row: &mut Value,
     ) -> Result<Files> {
-        let runs = self.base.join("runs");
+        let runs = self
+            .base
+            .as_deref()
+            .context("missing Sky installation")?
+            .join("runs");
         let evidence = Path::new(
             r["evidence_directory"]
                 .as_str()

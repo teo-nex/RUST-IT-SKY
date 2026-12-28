@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {
+      "id": "shift",
+      "api": "pub fn shift(x: i64) -> i64 for -1000..=1000",
+      "read": ["shift.py"]
+    },
+    {
+      "id": "length",
+      "api": "pub fn length(input: &str) -> usize",
+      "read": ["length.py"]
+    }
+  ]
+}

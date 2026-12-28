@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 230" role="img" aria-labelledby="title desc">
+<title id="title">TodoMVC port · four concurrent workers</title>
+<desc id="desc">Sky: $0.01224 per port, 20.21 seconds to delivery. Rust It Sky: $0.01001, 29.89 seconds. Both passed three of three functional checks.</desc>
+<defs>
+  <linearGradient id="panel" x2="1" y2=".6"><stop stop-color="#0d1119"/><stop offset="1" stop-color="#161922"/></linearGradient>
+  <linearGradient id="gold"><stop stop-color="#c4935a"/><stop offset="1" stop-color="#ffe2aa"/></linearGradient>
+</defs>
+<rect width="940" height="230" rx="20" fill="url(#panel)"/>
+<g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#f3f5fa">
+  <g font-size="15" font-weight="600" letter-spacing="1.5" fill="#b6bfd2">
+    <text x="34" y="38">TODOMVC</text><text x="235" y="38">USD / PORT</text>
+    <text x="551" y="38">DELIVERY</text><text x="829" y="38">PASS</text>
+  </g>
+  <g font-size="20" font-weight="600">
+    <text x="34" y="90">Sky × 4</text><text x="34" y="145" fill="#ffdda4">RUST IT SKY × 4</text>
+  </g>
+  <g fill="#8d9cb6"><rect x="235" y="74" width="176" height="18" rx="4"/><rect x="551" y="74" width="108.2" height="18" rx="4"/></g>
+  <g fill="url(#gold)"><rect x="235" y="129" width="144.03" height="18" rx="4"/><rect x="551" y="129" width="160" height="18" rx="4"/></g>
+  <g font-size="21" text-anchor="end">
+    <text x="517" y="90">$0.01224</text><text x="793" y="90">20.21 s</text><text x="892" y="90">3 / 3</text>
+    <g fill="#ffdda4"><text x="517" y="145">$0.01001</text><text x="793" y="145">29.89 s</text><text x="892" y="145">3 / 3</text></g>
+  </g>
+  <path d="M34 172H906" stroke="#333946"/>
+  <text x="34" y="206" fill="#b6bfd2" font-size="16">Terra 6.1   ·   Standard API estimates   ·   1,547 events per port   ·   3 runs per setup</text>
+</g>
+</svg>

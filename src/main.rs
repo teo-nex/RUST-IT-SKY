@@ -3,6 +3,7 @@ mod arithmetic;
 mod check;
 mod gate;
 mod interface;
+mod local;
 mod mcp;
 mod meter;
 mod plan;
@@ -204,6 +205,13 @@ fn main() -> Result<()> {
     publish(0, 0)?;
     println!("run {}", run.display());
     std::io::Write::flush(&mut std::io::stdout())?;
+    let t = Instant::now();
+    let leaves = check::Files::new();
+    let group = if pack == 1 {
+        local::group(&plan, &state, &leaves, native == "auto").unwrap_or_default()
+    } else {
+        None
+    };
     let engine = Engine {
         plan: &plan,
         state,
@@ -215,10 +223,13 @@ fn main() -> Result<()> {
         spent: 0.into(),
         paused: Default::default(),
     };
-    let t = Instant::now();
     let result = pool::execute(&plan, count, batches, parallel, |lane, id, step, row| {
         let generating = matches!(step, pool::Step::Generate);
-        let result = engine.dispatch(lane, id, step, row, &declarations);
+        let result = if let Some(local) = group.as_ref().and_then(|g| g.get(id, row)) {
+            Ok(local)
+        } else {
+            engine.dispatch(lane, id, step, row, &declarations)
+        };
         if generating && result.is_ok() {
             return result;
         }
@@ -295,7 +306,7 @@ fn main() -> Result<()> {
         "skipped_after_pause":result.records.values().filter(|r| r["stage"]=="provider_paused").count(),
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
         "cache_hits":result.records.values().filter(|r|r["mode"]=="cache" && r["state"]=="passed").count(),
-        "native":native,
+        "native":native,"local_group_check":group.is_some(),
         "local_translations":result.records.values().filter(|r|r["mode"]=="local" && r["state"]=="passed").count(),
         "local_repairs":result.records.values().filter(|r|r["local_repair"]==true && r["state"]=="passed").count(),
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),

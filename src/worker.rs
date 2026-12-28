@@ -54,16 +54,45 @@ pub struct Engine<'a> {
     pub api_only: bool,
     pub native_auto: bool,
     pub spent: AtomicUsize,
+    pub paused: std::sync::OnceLock<String>,
     pub base: PathBuf,
     pub version: String,
 }
 impl Engine<'_> {
+    pub fn dispatch(
+        &self,
+        lane: &mut Lane,
+        ids: &[String],
+        step: crate::pool::Step,
+        row: &mut Value,
+        declared: &Files,
+    ) -> Result<Files> {
+        use crate::pool::Step;
+        match step {
+            Step::Normal(deps) => self.job(lane, ids, deps, row, false),
+            Step::Generate => {
+                let deps = crate::interface::declared_deps(self.plan, ids, declared);
+                ensure!(
+                    self.api_only && !deps.is_empty(),
+                    "missing parallel declarations"
+                );
+                self.job(lane, ids, deps, row, true)
+            }
+            Step::Verify(deps, proposal) => {
+                row["stage"] = json!("confirm_interfaces");
+                crate::interface::confirm(self.plan, ids, declared, &deps)?;
+                row["implementation_bytes"] = json!(deps.values().map(String::len).sum::<usize>());
+                self.verify(self.plan.suite(&deps, ids), proposal, ids, row)
+            }
+        }
+    }
     pub fn job(
         &self,
         lane: &mut Lane,
         ids: &[String],
         deps: Files,
         row: &mut Value,
+        defer: bool,
     ) -> Result<Files> {
         let job = &self.plan.jobs[&ids[0]];
         let suite = self.plan.suite(&deps, ids);
@@ -272,6 +301,10 @@ impl Engine<'_> {
             save_receipt(&receipt, &r)?;
             r
         } else {
+            if let Some(reason) = self.paused.get() {
+                row["stage"] = json!("provider_paused");
+                bail!("new delegations paused after {reason}; no request sent")
+            }
             if self.budget > 0 {
                 sky::check_storage(&self.base)?;
             }
@@ -292,6 +325,10 @@ impl Engine<'_> {
         let modules = self.accept(&reply, &req, &inputs, ids, row)?;
         for (id, code) in &modules {
             row["sky_sha256"][id] = json!(sha(code));
+        }
+        if defer {
+            row["stage"] = json!("waiting_for_dependencies");
+            return Ok(modules);
         }
         let first = self.verify(suite.clone(), modules, ids, row);
         if first.is_err()
@@ -371,6 +408,15 @@ impl Engine<'_> {
             }
         }
         if fin["state"] != "SUCCEEDED" {
+            // A cached failure says nothing about current provider availability.
+            let code = result["error_code"]
+                .as_str()
+                .or_else(|| result["error"].as_str())
+                .unwrap_or_default();
+            if row["mode"] == "new" && matches!(code, "MODEL_RATE_LIMITED" | "MODEL_PROVIDER_ERROR")
+            {
+                self.paused.get_or_init(|| code.to_owned());
+            }
             bail!("Sky {} {}", fin["state"], result["error"])
         }
         ensure!(

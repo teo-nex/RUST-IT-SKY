@@ -40,7 +40,7 @@ fn full_pool_and_refill() {
     let plan = load(&fixture).unwrap();
     let barrier = std::sync::Barrier::new(MAX_JOBS);
     let count = AtomicUsize::new(0);
-    let r = pool::execute::<()>(&plan, MAX_JOBS, 1, |_, ids, _, _| {
+    let r = pool::execute::<()>(&plan, MAX_JOBS, plan.batches(1), false, |_, ids, _, _| {
         if count.fetch_add(1, Ordering::SeqCst) < MAX_JOBS {
             barrier.wait();
         }
@@ -68,7 +68,7 @@ fn isolates_failure() {
         job("d", &[])
     ]));
     let p = load(&t).unwrap();
-    let r = pool::execute::<()>(&p, 2, 1, |_, ids, _, _| {
+    let r = pool::execute::<()>(&p, 2, p.batches(1), false, |_, ids, _, _| {
         ensure!(ids[0] != "a", "broken");
         Ok(answer(ids))
     });
@@ -82,7 +82,10 @@ fn isolates_failure() {
 fn packs_in_dependency_order() {
     let t = fixture(json!([job("a", &["c"]), job("b", &["a"]), job("c", &[])]));
     let p = load(&t).unwrap();
-    let r = pool::execute::<()>(&p, 2, 2, |_, ids, deps, _| {
+    let r = pool::execute::<()>(&p, 2, p.batches(2), false, |_, ids, deps, _| {
+        let pool::Step::Normal(deps) = deps else {
+            panic!()
+        };
         if ids[0] == "b" {
             ensure!(
                 deps.contains_key("a") && deps.contains_key("c"),
@@ -144,6 +147,7 @@ fn budget_zero_cannot_start_model() {
         budget: 0,
         api_only: false,
         spent: 0.into(),
+        paused: Default::default(),
     };
     let mut row = json!({});
     assert!(
@@ -152,7 +156,8 @@ fn budget_zero_cannot_start_model() {
                 &mut worker::Lane::default(),
                 &["a".into()],
                 Files::new(),
-                &mut row
+                &mut row,
+                false
             )
             .unwrap_err()
             .to_string()
@@ -300,6 +305,7 @@ fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
             budget: 0,
             api_only,
             spent: 0.into(),
+            paused: Default::default(),
         };
         let mut row = json!({});
         let deps = Files::from([("base".into(), format!("// {}\n{body}", "x".repeat(30000)))]);
@@ -309,6 +315,7 @@ fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
                 &["part".into()],
                 deps,
                 &mut row,
+                false,
             )
             .unwrap_err();
         (error.to_string(), row)
@@ -326,4 +333,158 @@ fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
         row["request_id"],
         dry(true, "pub fn convert(n:u64)->u64{n*2}").1["request_id"]
     );
+}
+
+#[test]
+fn parallel_generates_across_chain_and_accepts_real_modules_in_order() {
+    let dir = fixture(json!([job("a", &[]), job("b", &["a"]), job("c", &["b"])]));
+    let plan = load(&dir).unwrap();
+    let groups = plan.batches(1);
+    let stubs = interface::declarations(&plan, &groups).unwrap();
+    let start = std::sync::Barrier::new(3);
+    let report = pool::execute::<()>(&plan, 3, groups, true, |_, ids, step, row| {
+        let id = &ids[0];
+        match step {
+            pool::Step::Normal(deps) => {
+                start.wait();
+                ensure!(deps.is_empty() && id == "a", "unexpected root");
+                Ok(answer(ids))
+            }
+            pool::Step::Generate => {
+                start.wait();
+                let partial = interface::declared_deps(&plan, ids, &stubs);
+                ensure!(
+                    partial.len() == 1 && partial.values().all(|s| s.contains("unimplemented!")),
+                    "not a direct stub"
+                );
+                row["request_id"] = json!(id);
+                Ok(answer(ids))
+            }
+            pool::Step::Verify(deps, proposal) => {
+                ensure!(
+                    row["request_id"] == *id && proposal == answer(ids),
+                    "lost proposal"
+                );
+                ensure!(
+                    deps.len() == plan.ancestors[id].len()
+                        && deps.values().all(|s| s.contains("42")),
+                    "missing implementation"
+                );
+                interface::confirm(&plan, ids, &stubs, &deps)?;
+                Ok(proposal)
+            }
+        }
+    });
+    assert_eq!((report.peak, report.modules.len()), (3, 3));
+    assert_eq!(report.records["c"]["stage"], Value::Null);
+    assert!(
+        report.records["b"]["generation_ms"].is_number()
+            && report.records["b"]["verification_ms"].is_number()
+    );
+}
+
+#[test]
+fn failed_parent_keeps_billed_draft_and_never_releases_descendants() {
+    let dir = fixture(json!([
+        job("a", &[]),
+        job("b", &["a"]),
+        job("c", &["b"]),
+        job("d", &[])
+    ]));
+    let plan = load(&dir).unwrap();
+    let report = pool::execute::<()>(&plan, 4, plan.batches(1), true, |_, ids, step, row| {
+        ensure!(!matches!(step, pool::Step::Verify(..)), "unexpected verify");
+        if ids[0] == "a" {
+            anyhow::bail!("parent failed")
+        }
+        row["mode"] = json!("new");
+        row["usage"] = json!({"state":"complete","observed_attempts":1});
+        row["attempts"] = json!([{"start_ms":0,"end_ms":1,"api_usd_est":0.001}]);
+        Ok(answer(ids))
+    });
+    assert_eq!(report.modules, answer(&["d".into()]));
+    for key in ["b", "c"] {
+        let row = &report.records[key];
+        assert_eq!(row["state"], "blocked");
+        assert_eq!(meter::aggregate(&[row])["api_usd_est"], 0.001);
+    }
+    let one = pool::execute::<()>(&plan, 1, plan.batches(1), true, |_, ids, _, _| {
+        if ids[0] == "a" {
+            anyhow::bail!("failed")
+        }
+        assert_eq!(ids[0], "d");
+        Ok(answer(ids))
+    });
+    assert_eq!(one.records["b"]["state"], "blocked");
+    assert_eq!(one.records["c"]["state"], "blocked");
+}
+
+#[test]
+fn parallel_contracts_are_checked_before_and_after_generation() {
+    let mut a = job("base", &[]);
+    a["api"] = json!("pub fn f(x:&str) -> Vec<(String, i64)>; returns rows");
+    let dir = fixture(json!([a, job("part", &["base"])]));
+    let mut plan = load(&dir).unwrap();
+    let deps = interface::declarations(&plan, &plan.batches(1)).unwrap();
+    let ids = ["part".into()];
+    assert!(interface::confirm(&plan, &ids, &deps, &answer(&["base".into()])).is_err());
+    let matching = Files::from([(
+        "base".into(),
+        "pub fn f(s: &str)->Vec<(String,i64)>{vec![]}".into(),
+    )]);
+    interface::confirm(&plan, &ids, &deps, &matching).unwrap();
+    assert_eq!(
+        interface::direct(&plan, &ids, &matching).unwrap(),
+        interface::direct(&plan, &ids, &deps).unwrap()
+    );
+    for bad in [
+        "fn f()",
+        "pub fn f<T>(x:T)",
+        "pub fn f(x:Label)",
+        "pub fn f()->u32 {0}",
+        "#[cfg(test)] pub fn f()",
+        "pub unsafe fn f()",
+        "not a function",
+    ] {
+        plan.jobs.get_mut("base").unwrap().api = bad.into();
+        assert!(
+            interface::declarations(&plan, &plan.batches(1)).is_err(),
+            "{bad}"
+        );
+        assert!(
+            interface::declarations(&plan, &plan.batches(2))
+                .unwrap()
+                .is_empty()
+        );
+    }
+}
+
+#[test]
+fn paused_provider_never_reserves_or_sends_another_request() {
+    let dir = fixture(json!([job("a", &[])]));
+    let plan = load(&dir).unwrap();
+    let engine = Engine {
+        plan: &plan,
+        base: dir.path().into(),
+        state: dir.path().into(),
+        budget: 8,
+        spent: 0.into(),
+        paused: std::sync::OnceLock::from("MODEL_RATE_LIMITED".to_owned()),
+        native_auto: true,
+        api_only: true,
+        version: "fixture".into(),
+    };
+    let mut row = json!({});
+    engine
+        .job(
+            &mut worker::Lane::default(),
+            &["a".into()],
+            Files::new(),
+            &mut row,
+            false,
+        )
+        .unwrap_err();
+    assert_eq!(row["stage"], "provider_paused");
+    assert_eq!(engine.spent.load(Ordering::SeqCst), 0);
+    assert!(!std::path::Path::new(row["folder"].as_str().unwrap()).exists());
 }

@@ -67,7 +67,7 @@ fn probe(count: usize) -> Result<()> {
     );
     Ok(())
 }
-const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api] [--native auto|sky] [--jobs 64] [--pack 1..8]\n1..128 slots (default 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
+const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api|parallel] [--native auto|sky] [--jobs 64] [--pack 1..8]\n1..128 slots (default 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
 fn state_dir() -> Result<PathBuf> {
     let root = env::current_dir()?.canonicalize()?;
     Ok(PathBuf::from(env::var_os("HOME").context("HOME")?)
@@ -161,12 +161,22 @@ fn main() -> Result<()> {
         .find(|p| p[0] == "--deps")
         .map(|p| p[1].as_str())
         .unwrap_or("full");
-    ensure!(matches!(dep_policy, "full" | "api"), "--deps full|api");
+    ensure!(
+        matches!(dep_policy, "full" | "api" | "parallel"),
+        "--deps full|api|parallel"
+    );
     let native = args
         .windows(2)
         .find(|p| p[0] == "--native")
         .map_or("auto", |p| p[1].as_str());
     ensure!(matches!(native, "auto" | "sky"), "--native auto|sky");
+    let parallel = dep_policy == "parallel";
+    let batches = plan.batches(pack);
+    let declarations = if parallel {
+        interface::declarations(&plan, &batches)?
+    } else {
+        check::Files::new()
+    };
     let (base, version) = sky::installation()?;
     check::preflight()?;
     let state = state_dir()?;
@@ -201,12 +211,17 @@ fn main() -> Result<()> {
         version,
         budget,
         native_auto: native == "auto",
-        api_only: dep_policy == "api",
+        api_only: dep_policy != "full",
         spent: 0.into(),
+        paused: Default::default(),
     };
     let t = Instant::now();
-    let result = pool::execute(&plan, count, pack, |lane, id, deps, row| {
-        let result = engine.job(lane, id, deps, row);
+    let result = pool::execute(&plan, count, batches, parallel, |lane, id, step, row| {
+        let generating = matches!(step, pool::Step::Generate);
+        let result = engine.dispatch(lane, id, step, row, &declarations);
+        if generating && result.is_ok() {
+            return result;
+        }
         if let Ok(mut tally) = completed.lock() {
             if result.is_ok() {
                 tally.0 += id.len()
@@ -275,7 +290,9 @@ fn main() -> Result<()> {
     }
     let summary = json!({
         "run":run,"model":sky::MODEL,"sky":engine.version,
-        "deps":dep_policy,"elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
+        "deps":dep_policy,"parallel_drafts":result.records.values().filter(|r|r["generation_ms"].is_number()).count(),"elapsed_ms":t.elapsed().as_millis(),"peak_dispatched":result.peak,
+        "provider_pause":engine.paused.get(),
+        "skipped_after_pause":result.records.values().filter(|r| r["stage"]=="provider_paused").count(),
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
         "cache_hits":result.records.values().filter(|r|r["mode"]=="cache" && r["state"]=="passed").count(),
         "native":native,

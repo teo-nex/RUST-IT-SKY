@@ -100,12 +100,7 @@ fn describe(source: &str) -> Result<String> {
 pub fn direct(plan: &Loaded, ids: &[String], deps: &Files) -> Result<(Files, String)> {
     let mut stubs = Files::new();
     let mut api = String::new();
-    let direct = ids
-        .iter()
-        .flat_map(|id| &plan.jobs[id].deps)
-        .filter(|id| !ids.contains(id))
-        .collect::<std::collections::BTreeSet<_>>();
-    for id in direct {
+    for id in external(plan, ids) {
         let sigs = describe(deps.get(id).context("missing dependency")?).with_context(|| {
             format!("{id}: --deps api supports only simple public functions, use --deps full")
         })?;
@@ -135,4 +130,61 @@ fn api_identity() {
     ] {
         assert!(describe(src).is_err())
     }
+}
+
+/// Parse just the public contract of each cross-batch dependency. No executable
+/// code from the API field is spliced into the scaffold.
+pub fn declarations(plan: &Loaded, batches: &[Vec<String>]) -> Result<Files> {
+    let mut out = Files::new();
+    for batch in batches {
+        for dep in external(plan, batch) {
+            if out.contains_key(dep) {
+                continue;
+            }
+            let api = plan.jobs[dep].api.split(';').next().unwrap().trim();
+            let func = syn::parse_str::<syn::ForeignItemFn>(&format!("{api};"))
+                .with_context(|| format!("{dep}: parallel needs a public function signature before ';', use --deps full"))?;
+            ensure!(
+                func.attrs.is_empty() && matches!(func.vis, Visibility::Public(_)),
+                "{dep}: expected a plain public function"
+            );
+            let sig = func.sig;
+            // Reuse the exact canonicalization used by --deps api.
+            let normalized = describe(&quote::quote!(pub #sig { unimplemented!() }).to_string())
+                .with_context(|| {
+                    format!("{dep}: unsupported parallel signature, use --deps full")
+                })?;
+            out.insert(
+                dep.clone(),
+                format!("{normalized} {{ unimplemented!() }}\n"),
+            );
+        }
+    }
+    Ok(out)
+}
+
+fn external<'a>(plan: &'a Loaded, ids: &[String]) -> std::collections::BTreeSet<&'a String> {
+    ids.iter()
+        .flat_map(|id| &plan.jobs[id].deps)
+        .filter(|id| !ids.contains(id))
+        .collect()
+}
+
+pub fn declared_deps(plan: &Loaded, ids: &[String], declared: &Files) -> Files {
+    external(plan, ids)
+        .into_iter()
+        .map(|id| (id.clone(), declared[id].clone()))
+        .collect()
+}
+
+pub fn confirm(plan: &Loaded, ids: &[String], declared: &Files, actual: &Files) -> Result<()> {
+    for id in external(plan, ids) {
+        let expected = describe(&declared[id])?;
+        let received = describe(&actual[id])?;
+        ensure!(
+            received.split("; ").any(|s| s == expected),
+            "{id}: generated dependency differs from the declared signature"
+        );
+    }
+    Ok(())
 }

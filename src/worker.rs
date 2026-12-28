@@ -53,6 +53,7 @@ pub struct Engine<'a> {
     pub budget: usize,
     pub api_only: bool,
     pub native_auto: bool,
+    pub leaves: &'a Files,
     pub spent: AtomicUsize,
     pub paused: std::sync::OnceLock<String>,
     pub base: PathBuf,
@@ -255,7 +256,11 @@ impl Engine<'_> {
         req["project"] = json!(project);
         row["request_id"] = json!(ident);
         row["folder"] = json!(dir);
-        let local = if self.native_auto {
+        let local = if ids.len() == 1
+            && let Some(src) = self.leaves.get(&ids[0])
+        {
+            Some(Files::from([(ids[0].clone(), src.clone())]))
+        } else if self.native_auto {
             crate::arithmetic::candidate(self.plan, ids)
         } else {
             None

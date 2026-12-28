@@ -31,8 +31,7 @@ def main():
             out = subprocess.run(
                 [exe, "run", "--budget", "0", "--jobs", "128"],
                 cwd=root,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                capture_output=True,
                 timeout=140,
                 check=True,
             )

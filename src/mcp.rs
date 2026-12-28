@@ -42,7 +42,7 @@ fn tools() -> Vec<Value> {
         spec(
             "swarm_run",
             "Run one Rust port queue through Sky / Terra 6.1. Use only provider-approved sources, APIs and tests. budget explicitly caps NEW delegations (multiple calls possible). 0 rechecks locally. For long runs use background=true to return a run path immediately, then swarm_status. Otherwise waits for candidate and cost summary. Check status after interruption.",
-            json!({"project":path,"background":{"type":"boolean","default":false},"native":{"type":"string","enum":["auto","sky"],"default":"auto","description":"auto can translate simple arm64 i32 arithmetic locally with holdout tests. sky disables local translation."},"budget":{"type":"integer","minimum":0,"maximum":4096},"jobs":jobs,"pack":pack,"deps":{"type":"string","enum":["api","full","parallel"],"description":"full uses real code. api uses verified signatures. parallel starts consumers from declared public signatures, then verifies on real dependencies. A blocked proposal can consume budget."}}),
+            json!({"project":path,"python":{"type":"string","enum":["auto","sky"],"default":"sky","description":"auto tries a static subset of simple Python leaves first. Requires pack=1 and local holdouts."},"background":{"type":"boolean","default":false},"native":{"type":"string","enum":["auto","sky"],"default":"auto","description":"auto can translate simple arm64 i32 arithmetic locally with holdout tests. sky disables local translation."},"budget":{"type":"integer","minimum":0,"maximum":4096},"jobs":jobs,"pack":pack,"deps":{"type":"string","enum":["api","full","parallel"],"description":"full uses real code. api uses verified signatures. parallel starts consumers from declared public signatures, then verifies on real dependencies. A blocked proposal can consume budget."}}),
             &["project", "budget"],
         ),
         spec(
@@ -195,7 +195,7 @@ fn invoke(name: &str, a: &Value) -> Result<(Value, bool)> {
         }
         _ => {
             cmd.arg(name.strip_prefix("swarm_").unwrap());
-            for k in ["jobs", "pack", "budget", "deps", "native"] {
+            for k in ["jobs", "pack", "budget", "deps", "native", "python"] {
                 if let Some(v) = a.get(k) {
                     cmd.arg(format!("--{k}")).arg(
                         v.as_str()

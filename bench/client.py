@@ -6,7 +6,8 @@ from pathlib import Path
 
 
 class Client:
-    def __init__(self):
+    def __init__(self, binary=None):
+        self.binary = binary
         self.counter = 0
 
     def request(self, method, **params):
@@ -23,8 +24,17 @@ class Client:
         raise RuntimeError("Codex stopped")
 
     def __enter__(self):
+        cmd = ["codex", "app-server"]
+        if self.binary is not None:
+            cmd.extend(
+                [
+                    "-c",
+                    "mcp_servers.sky_swarm.command="
+                    + json.dumps(str(self.binary.resolve(strict=True))),
+                ]
+            )
         self.proc = subprocess.Popen(
-            ["codex", "app-server"],
+            cmd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             text=True,
@@ -53,7 +63,8 @@ class Client:
                 detail="toolsAndAuthOnly",
             )
             (server,) = status["data"]
-            self.tools = sorted(server["tools"])
+            self.schemas = server["tools"]
+            self.tools = sorted(self.schemas)
             if "swarm_run" not in self.tools:
                 raise RuntimeError("sky_swarm missing in Codex")
             return self

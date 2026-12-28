@@ -73,3 +73,30 @@ pub fn group(plan: &Loaded, state: &Path, leaves: &Files, native: bool) -> Resul
     check::verify(&suite, &tests)?;
     Ok(Some(Group { modules, formatted }))
 }
+
+pub fn python(plan: &Loaded) -> Result<Files> {
+    let mut sources = std::collections::BTreeMap::new();
+    for (id, j) in &plan.jobs {
+        if j.deps.is_empty()
+            && j.read.len() == 1
+            && j.read[0].ends_with(".py")
+            && plan.holdout.contains_key(id)
+            && plan.inputs[id]["source0.txt"].len() <= 4096
+        {
+            sources.insert(id.clone(), json!([j.api, plan.inputs[id]["source0.txt"]]));
+        }
+    }
+    let mut leaves = Files::new();
+    for chunk in sources.into_iter().collect::<Vec<_>>().chunks(128) {
+        let data = Value::Object(chunk.iter().cloned().collect());
+        let compiled = check::python_leaves(&data)?;
+        for (id, code) in compiled {
+            anyhow::ensure!(
+                data.get(&id).is_some() && code.len() <= 8192,
+                "invalid translation"
+            );
+            leaves.insert(id, code);
+        }
+    }
+    Ok(leaves)
+}

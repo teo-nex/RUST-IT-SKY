@@ -140,6 +140,7 @@ fn budget_zero_cannot_start_model() {
     let p = load(&t).unwrap();
     let engine = Engine {
         native_auto: true,
+        leaves: &Files::new(),
         plan: &p,
         state: t.path().into(),
         base: t.path().into(),
@@ -298,6 +299,7 @@ fn api_mode_fits_a_large_dependency_and_reuses_unchanged_signatures() {
     let dry = |api_only: bool, body: &str| {
         let engine = Engine {
             native_auto: true,
+            leaves: &Files::new(),
             plan: &plan,
             state: dir.path().into(),
             base: dir.path().into(),
@@ -471,6 +473,7 @@ fn paused_provider_never_reserves_or_sends_another_request() {
         spent: 0.into(),
         paused: std::sync::OnceLock::from("MODEL_RATE_LIMITED".to_owned()),
         native_auto: true,
+        leaves: &Files::new(),
         api_only: true,
         version: "fixture".into(),
     };
@@ -487,4 +490,98 @@ fn paused_provider_never_reserves_or_sends_another_request() {
     assert_eq!(row["stage"], "provider_paused");
     assert_eq!(engine.spent.load(Ordering::SeqCst), 0);
     assert!(!std::path::Path::new(row["folder"].as_str().unwrap()).exists());
+}
+
+#[test]
+fn python_static_translation_is_bounded_and_needs_local_evidence() {
+    let mut cases = Vec::new();
+    let specs = [
+        (
+            "rotate",
+            "pub fn rotate(x: &str) -> String",
+            "return x[3:] + x[:3]",
+            r#"assert_eq!(crate::rotate::rotate("💡b中xα"), "xα💡b中");"#,
+        ),
+        (
+            "offset",
+            "pub fn offset(x: i64) -> i64 for -500..=500",
+            "return (x-19)//7",
+            r#"assert_eq!(crate::offset::offset(-4), -4);"#,
+        ),
+        (
+            "drop",
+            "pub fn drop(x: &[i32]) -> Vec<i32>",
+            "return [n for n in x if n < -2]",
+            r#"assert_eq!(crate::drop::drop(&[-3,0,-4]), vec![-3,-4]);"#,
+        ),
+        (
+            "blocks",
+            "pub fn blocks(x: &[i32]) -> Vec<i32>",
+            "return [z for j in range(0,len(x),3) for z in reversed(x[j:j+3])]",
+            r#"assert_eq!(crate::blocks::blocks(&[1,2,3,4,5]), vec![3,2,1,5,4]);"#,
+        ),
+        (
+            "prefix",
+            "pub fn prefix(x: &[i32]) -> Vec<i32>",
+            "return [min(x[:j+1]) for j in range(len(x))]",
+            r#"assert_eq!(crate::prefix::prefix(&[5,4,7]),vec![5,4,4]);"#,
+        ),
+        (
+            "words",
+            "pub fn words(x: &str) -> String",
+            r#"return "/".join(reversed(x.split()))"#,
+            r#"assert_eq!(crate::words::words("α\u{1d}β\u{85}猫"), "猫/β/α");"#,
+        ),
+    ];
+    for (id, api, _, _) in specs {
+        cases.push(json!({"id":id,"api":api,"read":[format!("{id}.py")]}));
+    }
+    let dir = fixture(json!(cases));
+    fs::create_dir(dir.path().join("holdout")).unwrap();
+    for (id, _, body, test) in specs {
+        fs::write(
+            dir.path().join(format!("{id}.py")),
+            format!("def {id}(x):\n    {body}\n"),
+        )
+        .unwrap();
+        for folder in ["tests", "holdout"] {
+            fs::write(
+                dir.path().join(format!("{folder}/{id}.rs")),
+                format!("#[test] fn check() {{ {test} }}"),
+            )
+            .unwrap();
+        }
+    }
+    let mut plan = load(&dir).unwrap();
+    let leaves = local::python(&plan).unwrap();
+    assert_eq!(leaves.len(), specs.len());
+    let group = local::group(&plan, dir.path(), &leaves, false)
+        .unwrap()
+        .unwrap();
+    assert_eq!(group.modules.len(), specs.len());
+    plan.holdout.insert(
+        "words".into(),
+        "#[test] fn reject(){assert!(false);}".into(),
+    );
+    assert!(local::group(&plan, dir.path(), &leaves, false).is_err());
+    plan.holdout.remove("rotate");
+    assert!(!local::python(&plan).unwrap().contains_key("rotate"));
+}
+
+#[test]
+fn unknown_python_or_unbounded_overflow_falls_back() {
+    let api = "pub fn f(x: i64) -> i64";
+    let jobs = json!({
+        "write":[api,"def f(x): return open('foo','w').write('ignored')"],
+        "shadow":[api,"def f(abs): return abs(abs)"],
+        "overflow":[api,"def f(x): return x+1"],
+        "div":[api,"def f(x): return x//0"],
+        "top":[api,"raise Exception()\ndef f(x): return x"],
+        "syntax":[api,"def f("],
+        "modified":[api,"@modify\ndef f(x): return x"],
+        "cast":[api,"def f(x): return int(x)"],
+        "supported":[api,"def f(arg): return arg%97"]
+    });
+    let outputs = check::python_leaves(&jobs).unwrap();
+    assert_eq!(outputs.keys().collect::<Vec<_>>(), ["supported"]);
 }

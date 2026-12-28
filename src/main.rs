@@ -68,7 +68,7 @@ fn probe(count: usize) -> Result<()> {
     );
     Ok(())
 }
-const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api|parallel] [--native auto|sky] [--jobs 64] [--pack 1..8]\n1..128 slots (default 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
+const HELP: &str = "sky-swarm mcp | prepare-native BINARY RECIPE.json NEW_DIR\nsky-swarm reverse native FILE SYMBOL | reverse calls FILE SYMBOL... | reverse js APP_DIR PATH FUNCTION | reverse app JS_ROOT ENTRY\nsky-swarm prepare JS_ROOT ENTRY RECIPE.json NEW_DIR\nsky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR\nsky-swarm status | init SOURCE... | plan [--pack 1..8] | probe [--jobs 64] | run --budget NEW_DELEGATIONS [--deps full|api|parallel] [--native auto|sky] [--python sky|auto] [--jobs 64] [--pack 1..8]\n1..128 slots (default 64). Run from the directory containing swarm.json. Only use approved inputs. Budget 0 rechecks cached work.";
 fn state_dir() -> Result<PathBuf> {
     let root = env::current_dir()?.canonicalize()?;
     Ok(PathBuf::from(env::var_os("HOME").context("HOME")?)
@@ -133,8 +133,10 @@ fn main() -> Result<()> {
             pair.len() == 2
                 && ((pair[0] == "--jobs" && cmd != "plan")
                     || (pair[0] == "--pack" && cmd != "probe")
-                    || (matches!(pair[0].as_str(), "--budget" | "--deps" | "--native")
-                        && cmd == "run"))
+                    || (matches!(
+                        pair[0].as_str(),
+                        "--budget" | "--deps" | "--native" | "--python"
+                    ) && cmd == "run"))
                 && args.iter().filter(|v| *v == &pair[0]).count() == 1,
             "{HELP}"
         );
@@ -171,6 +173,15 @@ fn main() -> Result<()> {
         .find(|p| p[0] == "--native")
         .map_or("auto", |p| p[1].as_str());
     ensure!(matches!(native, "auto" | "sky"), "--native auto|sky");
+    let python = args
+        .windows(2)
+        .find(|p| p[0] == "--python")
+        .map_or("sky", |p| p[1].as_str());
+    ensure!(matches!(python, "auto" | "sky"), "--python auto|sky");
+    ensure!(
+        python == "sky" || pack == 1,
+        "--python auto requires --pack 1"
+    );
     let parallel = dep_policy == "parallel";
     let batches = plan.batches(pack);
     let declarations = if parallel {
@@ -206,7 +217,11 @@ fn main() -> Result<()> {
     println!("run {}", run.display());
     std::io::Write::flush(&mut std::io::stdout())?;
     let t = Instant::now();
-    let leaves = check::Files::new();
+    let leaves = if python == "auto" {
+        local::python(&plan).context("Python static translator unavailable; use --python sky")?
+    } else {
+        check::Files::new()
+    };
     let group = if pack == 1 {
         local::group(&plan, &state, &leaves, native == "auto").unwrap_or_default()
     } else {
@@ -219,6 +234,7 @@ fn main() -> Result<()> {
         version,
         budget,
         native_auto: native == "auto",
+        leaves: &leaves,
         api_only: dep_policy != "full",
         spent: 0.into(),
         paused: Default::default(),
@@ -306,7 +322,9 @@ fn main() -> Result<()> {
         "skipped_after_pause":result.records.values().filter(|r| r["stage"]=="provider_paused").count(),
         "reserved":engine.spent.load(Ordering::SeqCst),"new_delegations":new.len(),
         "cache_hits":result.records.values().filter(|r|r["mode"]=="cache" && r["state"]=="passed").count(),
-        "native":native,"local_group_check":group.is_some(),
+        "native":native,"python":python,
+        "local_python":result.modules.keys().filter(|id|leaves.contains_key(*id) && result.records[*id]["mode"]=="local").count(),
+        "local_group_check":group.is_some(),
         "local_translations":result.records.values().filter(|r|r["mode"]=="local" && r["state"]=="passed").count(),
         "local_repairs":result.records.values().filter(|r|r["local_repair"]==true && r["state"]=="passed").count(),
         "recovered":result.records.values().filter(|r|r["mode"]=="recovery").count(),

@@ -333,3 +333,29 @@ pub fn preflight() -> Result<()> {
 fn isolated_toolchain() {
     preflight().unwrap()
 }
+
+/// Parse approved, bounded Python source as data. The helper is embedded at build
+/// time; the project contributes neither imports nor executable script text.
+pub(crate) fn python_leaves(input: &serde_json::Value) -> Result<Files> {
+    let _permit = BUILD_GATE.acquire();
+    let tmp = tempfile::tempdir()?;
+    let dir = tmp.path().canonicalize()?;
+    fs::write(dir.join("parse.py"), include_str!("leaf.py"))?;
+    fs::write(dir.join("sources.json"), serde_json::to_vec(input)?)?;
+    let mut cmd = Command::new("/usr/bin/sandbox-exec");
+    cmd.args([
+        "-D",
+        &format!("TC={}", dir.display()),
+        "-D",
+        &format!("OUT={}", dir.display()),
+        "-p",
+        BUILD,
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "parse.py",
+    ]);
+    let text = bounded(&mut cmd, &dir, 8)?;
+    Ok(serde_json::from_str(&text)?)
+}

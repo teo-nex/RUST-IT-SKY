@@ -1,0 +1,7 @@
+{
+  "jobs": [
+    {"id":"clip", "read":["original/clip.js"], "api":"pub fn clip(n: i64) -> u8"},
+    {"id":"distance", "read":["original/distance.py"], "api":"pub fn distance(x: i32, y: i32) -> i64. Exact for all i32 pairs."},
+    {"id":"intensity", "read":["original/intensity.py"], "api":"pub fn intensity(x: i32, y: i32) -> u8. Call crate::distance::distance and crate::clip::clip.", "deps":["clip","distance"]}
+  ]
+}

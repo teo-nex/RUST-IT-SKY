@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 707 142" role="img" aria-labelledby="t">
+  <title id="t">RUST IT SKY</title>
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#c58b47"/><stop offset=".32" stop-color="#ffdfa5"/><stop offset=".73" stop-color="#d5a260"/><stop offset="1" stop-color="#ac733a"/>
+    </linearGradient>
+    <radialGradient id="spark"><stop stop-color="#fff6d6"/><stop offset="1" stop-color="#cf9048"/></radialGradient>
+    <path id="word" d="M15 119V52H51C80 52 80 88 51 88H15M43 88L75 119 M98 52V94C98 130 155 130 155 94V52 M235 52H199C172 52 172 85 199 85H217C244 85 244 119 217 119H180 M258 52H314 M286 52V119 M360 52V119 M383 52H439 M411 52V119 M541 52H505C478 52 478 85 505 85H523C550 85 550 119 523 119H486 M568 52V119 M617 52L568 98 M589 79L620 119 M638 52L666 86L694 52 M666 86V119"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="square" fill="none">
+    <use xlink:href="#word" stroke="#825929" stroke-width="9"/>
+    <use xlink:href="#word" stroke="url(#metal)" stroke-width="7.5"/>
+  </g>
+  <path d="M666 3C668 32 669 36 695 38C669 40 668 43 666 66C664 43 663 40 637 38C663 36 664 32 666 3Z" fill="url(#spark)" stroke="#c58b47" stroke-width="1"/>
+</svg>

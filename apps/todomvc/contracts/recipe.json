@@ -1,0 +1,24 @@
+{
+  "jobs": [
+    {
+      "id": "write",
+      "sources": ["controller.js#addItem","controller.js#editItemSave","controller.js#removeItem","model.js#create","store.js#save","store.js#remove"],
+      "api": "pub fn save(v:&mut Vec<(u64,String,bool)>,id:u64,s:&str,new:bool). JS trim incl BOM except U+0085. new adds unique id, else edit. Blank drops edit target, skips add."
+    },
+    {
+      "id": "bulk",
+      "sources": ["controller.js#toggleAll","controller.js#toggleComplete","controller.js#removeCompletedItems","store.js#remove"],
+      "api": "pub fn set(v:&mut [(u64,String,bool)],id:Option<u64>,done:bool) None=all. pub fn clear(v:&mut Vec<(u64,String,bool)>) removes completed"
+    },
+    {
+      "id": "route",
+      "sources": ["controller.js#setView","controller.js#showActive","controller.js#showCompleted","controller.js#showAll","store.js#find"],
+      "api": "pub fn visible(v:&[(u64,String,bool)],hash:&str)->Vec<u64> ids in order for #/, #/active, #/completed. Default all"
+    },
+    {
+      "id": "footer",
+      "sources": ["controller.js#_updateCount","template.js#itemCounter","template.js#clearCompletedButton","model.js#getCount"],
+      "api": "pub fn stats(v:&[(u64,String,bool)])->(String,bool,bool,bool) plain itemCounter (no HTML), clear visible, all checked, content visible"
+    }
+  ]
+}

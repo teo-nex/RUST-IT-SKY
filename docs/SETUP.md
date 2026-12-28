@@ -1,0 +1,82 @@
+# Connect an agent
+
+[English](../README.md) · [Русский](../README.ru.md) · [Example queue](../examples/tiny/swarm.json)
+
+## What you need
+
+| Operation | Prerequisites |
+| --- | --- |
+| Build, plan and run the offline example | macOS on Apple silicon, Command Line Tools at `/Library/Developer/CommandLineTools`, rustup stable with Clippy and rustfmt. Tested with Rust 1.101.0. |
+| Codex installer | Python 3.11+, Cargo, Codex with stdio MCP. Start with a checkout and the default Cargo target directory. |
+| New model delegations | A local [Sky](https://github.com/teo-nex/Sky) installation supporting session projects. Tested with 0.1.0-beta.5.0.10, a local OmniRoute launcher and the `codex/gpt-6.1-terra` grant. |
+| JavaScript inventory and slicing | An optional REA installation at `~/.local/bin/rea` providing `analyze-javascript-application`. Tested with 6.7.0. |
+| Replay the published outputs | Python 3.11+, macOS with rustup stable and Node 22.22.3 or compatible. |
+
+The build uses macOS Seatbelt and the stable toolchain under `~/.rustup/toolchains`. Linux, Windows and nonstandard toolchain layouts have not been tested. The offline example uses the Command Line Tools Python interpreter to parse two small functions as data. It does not import the input files.
+
+## Install for Codex
+
+From the checkout root, review and run [the installer](../scripts/connect.py).
+
+```sh
+python3 scripts/connect.py
+```
+
+It builds the locked release, replaces the user-local `~/.local/bin/sky-swarm` executable and the two files in `skills/sky-swarm`, and adds the `sky_swarm` stdio server to `$CODEX_HOME/config.toml`. The default profile is `~/.codex`. It stops on a conflicting command. A custom CODEX_HOME selects the client profile, while Sky itself still uses `~/.codex/sky`. Open a new thread to load the [skill](../skill/sky-swarm/SKILL.md).
+
+To disconnect, remove only the `mcp_servers.sky_swarm` entry you added, then restart the client. Keep the executable and skill if another profile uses them.
+
+## Other MCP clients
+
+Build with `cargo +stable build --release --locked`. Use the absolute path to the resulting binary. Replace the example path and adapt the surrounding JSON to your client.
+
+```json
+{
+  "mcpServers": {
+    "sky_swarm": {
+      "command": "/absolute/path/to/target/release/sky-swarm",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Call `swarm_plan` with `{"project":"/absolute/path/to/examples/offline","pack":1}`. Expect two modules. For the local port, pass the same project to `swarm_run` with `{"jobs":2,"pack":1,"budget":0,"python":"auto"}` in the same object.
+
+## Your first model-backed port
+
+The Sky launcher owns gateway authentication. Install Sky separately. The engine checks `~/.codex/sky/current` against `~/.codex/sky/selected.json`. It starts `~/.local/bin/sky` with an explicit Terra grant. It does not set up the gateway, install Sky or change your primary model. If your provider does not grant that route, use the local example. Do not paste tokens into a task, manifest or MCP configuration.
+
+From the checkout root, check connectivity without generating code.
+
+```sh
+./target/release/sky-swarm probe --jobs 1
+cd examples/tiny
+../../target/release/sky-swarm plan
+```
+
+This queue has two independent functions and one consumer. An empty cache and a zero budget cannot finish this mixed example. The following command allows up to three **new delegations**, chargeable under your provider's terms. Only run it if the selected inputs and the budget are approved.
+
+```sh
+../../target/release/sky-swarm run --jobs 2 --budget 3 --deps full
+../../target/release/sky-swarm status
+```
+
+## Write a contract
+
+Keep a separate queue directory. Copy only the selected UTF-8 files. Add `swarm.json`, visible tests in `tests/ID.rs` and local reference cases in `holdout/ID.rs`. The [offline example](../examples/offline/swarm.json) includes both. Match the source on empty inputs, Unicode, rounding, error paths and overflow within a stated domain.
+
+- One job owns one file `ID.rs`. Refer to another module as `crate::other::function` and list its ID in `deps`. Group cycles into one job. Start with `pack=1`.
+- Each job takes 1–32 relative inputs. The default context limit is 24,000 bytes per delegation, including dependent code and visible test inputs. A job may override it within 1,024–192,000 bytes.
+- `--python auto` requires one small .py file, one supported single-return function, no dependencies, local reference tests and `pack=1`. Unsupported jobs stay unresolved at zero budget. With a positive budget they may reach Sky.
+- `--deps full` waits for accepted dependencies. Use `--deps parallel` when the plan reports `parallel_ready=true` and every dependency has a precise Rust signature. A consumer can spend budget before its dependency passes. The final build checks actual implementations.
+- Set `jobs` explicitly. Try 2–3 slots first. The maximum is 128. The defaults are 3 for parallel dependencies and 64 otherwise. The provider can serve fewer requests. On rate limits inspect `provider_pause` and reduce concurrency.
+- For long runs, use `background=true` in `swarm_run`. Save the returned run path. Compare it with `summary.run` from `swarm_status`. While a run is active, the last completed summary can belong to an earlier run.
+
+## Accept a result
+
+Require `integrated=true` and inspect the diff, `clippy`, `final_fixes`, the original program's reference tests and your target project's tests. Under the run directory, `candidate/` contains Cargo sources and public tests. `report.json` contains module checks, output hashes and usage. A successful build does not establish complete behavioral equivalence.
+
+A zero budget prevents new delegations. With Sky installed the engine may consult existing receipts or recover an interrupted request. Leave the project, attempt and batch settings unchanged for recovery. Inspect failures before authorizing a fresh attempt. Avoid committing reports from real projects. They can contain paths and private diagnostics.
+
+For JavaScript, the optional REA tools identify static imports and selected functions. Give `swarm_reverse` a JavaScript root with `kind=app` and `entry=app.js`, or `kind=js` with a relative `source` and `symbol`. Use `swarm_prepare` with a [recipe](../apps/todomvc/contracts/recipe.json), entry and a fresh output directory. Review the inferred dependencies, especially dynamic imports. The source-only preview omits binary extraction.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUST IT SKY"
+  short_description: "Port source modules to Rust with local checks"
+  default_prompt: "Use $sky-swarm to plan this Rust port, start with zero new delegations, and verify the assembled result."

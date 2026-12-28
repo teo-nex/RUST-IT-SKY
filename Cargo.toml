@@ -1,0 +1,19 @@
+[package]
+name = "sky-swarm"
+version = "0.6.0"
+edition = "2024"
+publish = false
+description = "Coordinate parallel Rust ports with Sky, local tests and per-request cost reports"
+license = "MPL-2.0"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+sha2 = "0.10"
+libc = "0.2"
+
+tempfile = "3"
+syn = { version = "2", features = ["full"] }
+quote = "1"

@@ -1,0 +1,341 @@
+{
+  "jobs": [
+    {
+      "job": "arrivals",
+      "state": "blocked",
+      "sky_state": "SUCCEEDED"
+    },
+    {
+      "job": "bookings",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_RATE_LIMITED"
+    },
+    {
+      "job": "evaluate",
+      "state": "blocked",
+      "sky_state": "SUCCEEDED"
+    },
+    {
+      "job": "lex",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "occupancy",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "postfix",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "records",
+      "state": "passed",
+      "sky_state": "SUCCEEDED"
+    },
+    {
+      "job": "risk",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "services",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "settle",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "shortlist",
+      "state": "failed",
+      "sky_state": "FAILED",
+      "provider_failure": "MODEL_PROVIDER_ERROR"
+    },
+    {
+      "job": "transfers",
+      "state": "passed",
+      "sky_state": "SUCCEEDED"
+    }
+  ],
+  "wall_ms": 27518,
+  "attempts": 18,
+  "new_delegations": 12,
+  "peak": 12,
+  "passed": 2,
+  "integrated": false,
+  "api_usd": null,
+  "priced_subtotal_usd": 0.0330501,
+  "unpriced": 8,
+  "reported_tokens": {
+    "cached_input_tokens": 13642,
+    "input_tokens": 26740,
+    "output_tokens": 3854,
+    "reasoning_tokens": 485
+  },
+  "calls": [
+    {
+      "job": "arrivals",
+      "attempt": 1,
+      "start_ms": 1798420636065,
+      "end_ms": 1798420639369,
+      "ms": 3311,
+      "input": 2347,
+      "output": 93,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.002812
+    },
+    {
+      "job": "arrivals",
+      "attempt": 2,
+      "start_ms": 1798420639375,
+      "end_ms": 1798420652617,
+      "ms": 13241,
+      "input": 3094,
+      "output": 631,
+      "cached": 2344,
+      "reasoning": 113,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.0040222
+    },
+    {
+      "job": "bookings",
+      "attempt": 1,
+      "start_ms": 1798420636131,
+      "end_ms": 1798420639840,
+      "ms": 3709,
+      "input": 2352,
+      "output": 77,
+      "cached": null,
+      "reasoning": 10,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.002737
+    },
+    {
+      "job": "bookings",
+      "attempt": 2,
+      "start_ms": 1798420639843,
+      "end_ms": 1798420652322,
+      "ms": 12478,
+      "input": 2978,
+      "output": 621,
+      "cached": 2349,
+      "reasoning": 79,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.00385145
+    },
+    {
+      "job": "bookings",
+      "attempt": 3,
+      "start_ms": 1798420652332,
+      "end_ms": 1798420652354,
+      "ms": 22,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "evaluate",
+      "attempt": 1,
+      "start_ms": 1798420636108,
+      "end_ms": 1798420639554,
+      "ms": 3453,
+      "input": 2346,
+      "output": 94,
+      "cached": 1920,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.000992
+    },
+    {
+      "job": "evaluate",
+      "attempt": 2,
+      "start_ms": 1798420639559,
+      "end_ms": 1798420662216,
+      "ms": 22657,
+      "input": 2923,
+      "output": 1184,
+      "cached": 2343,
+      "reasoning": 182,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.00661715
+    },
+    {
+      "job": "lex",
+      "attempt": 1,
+      "start_ms": 1798420636125,
+      "end_ms": 1798420641601,
+      "ms": 5480,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "occupancy",
+      "attempt": 1,
+      "start_ms": 1798420636108,
+      "end_ms": 1798420641898,
+      "ms": 5790,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "postfix",
+      "attempt": 1,
+      "start_ms": 1798420636162,
+      "end_ms": 1798420641380,
+      "ms": 5218,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "records",
+      "attempt": 1,
+      "start_ms": 1798420636097,
+      "end_ms": 1798420640623,
+      "ms": 4527,
+      "input": 2344,
+      "output": 76,
+      "cached": null,
+      "reasoning": 10,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.002724
+    },
+    {
+      "job": "records",
+      "attempt": 2,
+      "start_ms": 1798420640626,
+      "end_ms": 1798420649586,
+      "ms": 8960,
+      "input": 2971,
+      "output": 405,
+      "cached": 2341,
+      "reasoning": 30,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.00277205
+    },
+    {
+      "job": "risk",
+      "attempt": 1,
+      "start_ms": 1798420636153,
+      "end_ms": 1798420641819,
+      "ms": 5666,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "services",
+      "attempt": 1,
+      "start_ms": 1798420636158,
+      "end_ms": 1798420641654,
+      "ms": 5495,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "settle",
+      "attempt": 1,
+      "start_ms": 1798420636168,
+      "end_ms": 1798420641707,
+      "ms": 5538,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "shortlist",
+      "attempt": 1,
+      "start_ms": 1798420636131,
+      "end_ms": 1798420641871,
+      "ms": 5740,
+      "input": null,
+      "output": null,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": null
+    },
+    {
+      "job": "transfers",
+      "attempt": 1,
+      "start_ms": 1798420636128,
+      "end_ms": 1798420639406,
+      "ms": 3281,
+      "input": 2348,
+      "output": 93,
+      "cached": null,
+      "reasoning": null,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.002813
+    },
+    {
+      "job": "transfers",
+      "attempt": 2,
+      "start_ms": 1798420639410,
+      "end_ms": 1798420651166,
+      "ms": 11756,
+      "input": 3037,
+      "output": 580,
+      "cached": 2345,
+      "reasoning": 61,
+      "role": "terra",
+      "model": "codex/gpt-6.1-terra",
+      "usd": 0.00370925
+    }
+  ]
+}

@@ -171,7 +171,7 @@ def summarize(pairs):
     return answer
 
 
-def collect(base, manifest):
+def collect(base, manifest, *, allow_missing=False):
     pairs = []
     for spec in manifest:
         root = base / spec["name"]
@@ -232,7 +232,9 @@ def collect(base, manifest):
                     and not s["cache_hits"]
                     and not s["recovered"]
                 )
-                assert not s["meter"]["coverage_gaps"] and not s["usage_incomplete"]
+                gaps = s["meter"]["coverage_gaps"] or s["usage_incomplete"]
+                if gaps:
+                    assert allow_missing and s["meter"]["api_usd_est"] is None
                 assert (
                     s["model"] == "codex/gpt-6.1-terra"
                     and s["sky"] == "0.1.0-beta.5.0.10"
@@ -274,14 +276,19 @@ def collect(base, manifest):
                             effort_requested=stored.get("effort"),
                             cache_write=stored["usage"].get("cache_write_tokens"),
                         )
-                        assert math.isclose(
-                            dollars(fee(c)), x["api_usd_est"], abs_tol=1e-10
-                        )
+                        if x["api_usd_est"] is None:
+                            assert gaps and stored["status"] == "error"
+                            assert c["input"] is None and c["output"] is None
+                            c["status"] = "error"
+                        else:
+                            assert math.isclose(
+                                dollars(fee(c)), x["api_usd_est"], abs_tol=1e-10
+                            )
                         calls.append(c)
                 assert len(calls) - 1 == s["meter"]["attempts"]
                 assert math.isclose(
-                    total([sanitized])["terra_usd"],
-                    s["meter"]["api_usd_est"],
+                    dollars(sum(fee(c) for c in calls[1:] if c["input"] is not None)),
+                    s["meter"]["priced_subtotal_usd" if gaps else "api_usd_est"],
                     abs_tol=1e-10,
                 )
                 for k, rawkey in (

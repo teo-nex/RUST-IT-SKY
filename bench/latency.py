@@ -3,6 +3,7 @@
 import argparse
 import os
 import shutil
+import time
 from pathlib import Path
 
 from client import Client
@@ -49,6 +50,12 @@ def main():
     parser.add_argument("old", type=Path)
     parser.add_argument("new", type=Path)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument(
+        "--spacing",
+        type=int,
+        default=0,
+        help="Idle seconds between independent Terra runs outside measured calls",
+    )
     args = parser.parse_args()
     base = args.base.resolve()
     tc = toolchain()
@@ -74,12 +81,23 @@ def main():
             save(base / "bins.json", bins)
         if bins != read(base / "bins.json") or read(base / "panel.json") != PANEL:
             raise ValueError("changed executable or task set")
+        resume_at = 0
         for spec, variant in schedule():
             path = location(base, spec, variant)
             if tree_hash(path.parent / "port") != spec["fixture"]:
                 raise ValueError("unapproved fixture")
+            tool_path = path / "tool.json"
             if not args.live or (path / "result.json").exists():
+                if tool_path.exists() and read(tool_path)["summary"]["new_delegations"]:
+                    resume_at = tool_path.stat().st_mtime + args.spacing
                 continue
+            if (
+                variant != "solo"
+                and spec["budget"]
+                and (delay := resume_at - time.time()) > 0
+            ):
+                print("spacing", round(delay, 1), flush=True)
+                time.sleep(delay)
             # Existing partial directories cause attempt() to fail closed, never retry.
             print("starting", spec["name"], variant, flush=True)
             row = attempt(base / variant, spec, path.name, tools[variant], tc)
@@ -98,6 +116,8 @@ def main():
                     s["meter"]["attempts"],
                     flush=True,
                 )
+                if s["new_delegations"]:
+                    resume_at = time.time() + args.spacing
                 if (
                     s.get("provider_pause")
                     or s["meter"]["coverage_gaps"]

@@ -1,0 +1,84 @@
+{
+  "fixture": "057fb7b12cc09a917d41ee454d9657571e34828a5a5aad79f6678eba2e7d5467",
+  "binary_sha256": [
+    "7f69d090884aecec13abe24d7481bfb2357fa445af99b57f14b3babcf674e090",
+    "7b0abb121923ab6df21cc7e7f34a68d551d57ddd05fc70e2a3bb042618b65207"
+  ],
+  "rows": [
+    {
+      "pair": 1,
+      "arm": "A",
+      "wall_ms": 6864,
+      "engine_ms": 6737,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 1,
+      "arm": "B",
+      "wall_ms": 1545,
+      "engine_ms": 1438,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 2,
+      "arm": "B",
+      "wall_ms": 1567,
+      "engine_ms": 1452,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 2,
+      "arm": "A",
+      "wall_ms": 6911,
+      "engine_ms": 6800,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 3,
+      "arm": "A",
+      "wall_ms": 6842,
+      "engine_ms": 6733,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 3,
+      "arm": "B",
+      "wall_ms": 1584,
+      "engine_ms": 1469,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 4,
+      "arm": "B",
+      "wall_ms": 1554,
+      "engine_ms": 1443,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    },
+    {
+      "pair": 4,
+      "arm": "A",
+      "wall_ms": 6890,
+      "engine_ms": 6763,
+      "passed": 128,
+      "calls": 0,
+      "candidate": "b47434833357626991c9d947c23c55883936ca6094e292f4674e697e85a855ec"
+    }
+  ],
+  "old_median_ms": 6877.0,
+  "new_median_ms": 1560.5,
+  "speedup": 4.406920858699135
+}

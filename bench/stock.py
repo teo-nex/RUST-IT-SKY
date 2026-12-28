@@ -31,9 +31,21 @@ BASE = (Path.home() / ".codex/sky/current").resolve()
 SKY = Path.home() / ".local/bin/sky"
 VERSION = "0.1.0-beta.5.0.10"
 ORDER = ["a1", "b1", "c1", "b2", "c2", "a2", "c3", "a3", "b3"]
-ARMS = dict(a="single", b="plain", c="swarm")
+ARMS = {"a": "single", "b": "plain", "c": "swarm"}
 CHECK = "rustc --edition=2021 --test --emit=dep-info=- lib.rs"
-SWARM = ["run", "--jobs", "4", "--budget", "4", "--deps", "parallel", "--pack", "1", "--python", "auto"]
+SWARM = [
+    "run",
+    "--jobs",
+    "4",
+    "--budget",
+    "4",
+    "--deps",
+    "parallel",
+    "--pack",
+    "1",
+    "--python",
+    "auto",
+]
 LAB = ROOT / ".lab/stock"
 LOCK = RESEARCH / "manifest.json"
 
@@ -54,15 +66,15 @@ def specs(port, ids):
         files[f"accept_{k}.rs"] = (port / "tests" / (k + ".rs")).read_bytes()
     files["lib.rs"] = lib.encode()
     assert len(task.encode()) <= 1000 and sum(map(len, files.values())) <= CONTEXT
-    req = dict(
-        model=MODEL,
-        read=sorted(f for f in files if f.endswith(".txt")),
-        check_inputs=["lib.rs"] + [f"accept_{k}.rs" for k in ids],
-        create=[k + ".rs" for k in ids],
-        checks=[CHECK],
-        max_context_bytes=CONTEXT,
-        task=task,
-    )
+    req = {
+        "model": MODEL,
+        "read": sorted(f for f in files if f.endswith(".txt")),
+        "check_inputs": ["lib.rs"] + [f"accept_{k}.rs" for k in ids],
+        "create": [k + ".rs" for k in ids],
+        "checks": [CHECK],
+        "max_context_bytes": CONTEXT,
+        "task": task,
+    }
     return req, files
 
 
@@ -79,21 +91,21 @@ def fixture(base):
         exam(base / "exam")
     pin = read(Path.home() / ".codex/sky/selected.json")
     assert pin["version"] == VERSION and pin["prefix"] == str(BASE)
-    return dict(
-        order=ORDER,
-        arms=ARMS,
-        sky=VERSION,
-        swarm_sha256=digest(SS.read_bytes()),
-        swarm_args=SWARM,
-        model=MODEL,
-        context=CONTEXT,
-        original=tree_hash(APP / "original"),
-        fixture=tree_hash(port),
-        exam=tree_hash(base / "exam"),
-        stock_tasks={
+    return {
+        "order": ORDER,
+        "arms": ARMS,
+        "sky": VERSION,
+        "swarm_sha256": digest(SS.read_bytes()),
+        "swarm_args": SWARM,
+        "model": MODEL,
+        "context": CONTEXT,
+        "original": tree_hash(APP / "original"),
+        "fixture": tree_hash(port),
+        "exam": tree_hash(base / "exam"),
+        "stock_tasks": {
             "+".join(grp): specs(port, grp)[0] for grp in [IDS, *[(k,) for k in IDS]]
         },
-    )
+    }
 
 
 async def session(folder, req=None):
@@ -114,7 +126,7 @@ async def session(folder, req=None):
         )
 
         async def rpc(n, method, params):
-            msg = dict(jsonrpc="2.0", method=method, params=params)
+            msg = {"jsonrpc": "2.0", "method": method, "params": params}
             if n:
                 msg["id"] = n
             p.stdin.write(json.dumps(msg).encode() + b"\n")
@@ -136,11 +148,11 @@ async def session(folder, req=None):
             hello = await rpc(
                 1,
                 "initialize",
-                dict(
-                    protocolVersion="2025-03-26",
-                    capabilities={},
-                    clientInfo=dict(name="stock-benchmark", version="1.0.0"),
-                ),
+                {
+                    "protocolVersion": "2025-03-26",
+                    "capabilities": {},
+                    "clientInfo": {"name": "stock-benchmark", "version": "1.0.0"},
+                },
             )
             assert hello["serverInfo"]["version"] == VERSION
             await rpc(None, "notifications/initialized", {})
@@ -150,7 +162,9 @@ async def session(folder, req=None):
             if req is None:
                 return await rpc(3, "ping", {})
             (folder / "sent").touch(exist_ok=False)
-            data = await rpc(3, "tools/call", dict(name="sky_delegate", arguments=req))
+            data = await rpc(
+                3, "tools/call", {"name": "sky_delegate", "arguments": req}
+            )
             if data.get("isError"):
                 raise RuntimeError("MCP error, inspect saved receipt")
             save(folder / "receipt.json", json.loads(data["content"][0]["text"]))
@@ -208,15 +222,15 @@ def events(path, job):
         if e["event"] == "model_request":
             assert e["model"] == MODEL
             calls.append(
-                dict(
-                    job=job,
-                    role="terra",
-                    model=MODEL,
-                    attempt=len(calls) + 1,
-                    start_ms=e["ts_ms"],
-                    effort=e.get("effort"),
-                    request_bytes=e.get("request_bytes"),
-                )
+                {
+                    "job": job,
+                    "role": "terra",
+                    "model": MODEL,
+                    "attempt": len(calls) + 1,
+                    "start_ms": e["ts_ms"],
+                    "effort": e.get("effort"),
+                    "request_bytes": e.get("request_bytes"),
+                }
             )
         if e["event"] == "model_response":
             u = e.get("usage") or {}
@@ -259,15 +273,15 @@ def extract(port, folder, ids, swarm):
     job = "+".join(ids)
     calls = events(log, job)
     assert r["usage"]["observed_attempts"] == len(calls)
-    detail = dict(
-        job=job,
-        state=final["state"],
-        task=req["task"],
-        inputs={k: digest(v) for k, v in inputs.items()},
-        request_sha256=digest(req["request_id"].encode()),
-        final_sha256=digest((ev / "FINAL.json").read_bytes()),
-        log_sha256=digest(log.read_bytes()),
-    )
+    detail = {
+        "job": job,
+        "state": final["state"],
+        "task": req["task"],
+        "inputs": {k: digest(v) for k, v in inputs.items()},
+        "request_sha256": digest(req["request_id"].encode()),
+        "final_sha256": digest((ev / "FINAL.json").read_bytes()),
+        "log_sha256": digest(log.read_bytes()),
+    }
     if final["state"] != "SUCCEEDED":
         detail["failure"] = r.get("error_code") or "SKY_FAILED"
         return detail, calls, {}
@@ -287,7 +301,7 @@ def extract(port, folder, ids, swarm):
         "prepared",
         "workspace",
     )
-    proof = (wd.parents[2] / "VERIFIED-CANDIDATE.json").read_bytes()
+    proof = (wd.parents[1] / "VERIFIED-CANDIDATE.json").read_bytes()
     assert digest(proof) == r["candidate_receipt_sha256"]
     receipt = json.loads(proof)
     assert receipt["revision"] == r["candidate_revision"]
@@ -315,7 +329,12 @@ def collect(root, port, name):
         run = Path(
             (root / "stdout.log").read_text().splitlines()[0].removeprefix("run ")
         )
-        assert run.resolve().is_relative_to(root)
+        state = (
+            Path.home()
+            / ".local/state/sky-swarm"
+            / digest(os.fsencode((root / "app").resolve()))
+        )
+        assert run.resolve().parent == state and run.name.startswith("run-")
         report = read(run / "report.json")
         s = report["summary"]
         assert s["model"] == MODEL and s["sky"] == VERSION and s["new_delegations"] <= 4
@@ -328,6 +347,7 @@ def collect(root, port, name):
                 "local_repairs",
                 "formatted_modules",
                 "clippy_fixes",
+                "final_fixes",
                 "peak_dispatched",
                 "elapsed_ms",
                 "passed",
@@ -348,18 +368,15 @@ def collect(root, port, name):
     details = []
     calls = []
     for folder, ids in jobs:
-        assert folder.resolve().is_relative_to(root)
+        assert folder.resolve().parent == (state if swarm else root)
         detail, c, files = extract(port, folder, ids, swarm)
         details.append(detail)
         raw.update(files)
         calls.extend(c)
     mods = raw if set(raw) == set(IDS) else {}
     if swarm:
-        assert (
-            s["meter"]["attempts"] == len(calls)
-            if "attempts" in s["meter"]
-            else s["observed_new_attempts"] == len(calls)
-        )
+        assert s["meter"]["attempts"] == s["observed_new_attempts"] == len(calls)
+        assert (int((root / "code").read_text()) == 0) == s["integrated"]
         mods = {}
         if s["integrated"]:
             for k in IDS:
@@ -368,14 +385,14 @@ def collect(root, port, name):
                 assert digest(f.read_bytes()) == report["candidate_sha256"][f.name]
                 mods[k] = f.read_bytes().decode()
     return (
-        dict(
-            name=name,
-            arm=ARMS[name[0]],
-            engine=info,
-            new_delegations=len(jobs),
-            proofs=details,
-            calls=calls,
-        ),
+        {
+            "name": name,
+            "arm": ARMS[name[0]],
+            "engine": info,
+            "new_delegations": len(jobs),
+            "proofs": details,
+            "calls": calls,
+        },
         mods,
         raw,
     )
@@ -394,7 +411,12 @@ def trial(base, name, tc):
             (root / "stderr.log").open("wb") as err,
         ):
             p = subprocess.run(
-                [SS, *SWARM], cwd=root / "app", stdout=out, stderr=err, timeout=900
+                [SS, *SWARM],
+                cwd=root / "app",
+                stdout=out,
+                stderr=err,
+                check=False,
+                timeout=900,
             )
             (root / "code").write_text(str(p.returncode))
     else:
@@ -402,12 +424,19 @@ def trial(base, name, tc):
         asyncio.run(vanilla(port, root, groups))
     stop = time.monotonic_ns()
     (root / "dispatch_ns").write_text(str(stop - start))
+    return finish(base, name, tc, start, stop)
+
+
+def finish(base, name, tc, start, stop, interruption=0):
+    root = base / name
+    port = base / "port"
     row, mods, raw = collect(root, port, name)
     stage = grade(base / "exam", mods, tc, root) if mods else "incomplete"
     end = time.monotonic_ns()
     row.update(
         dispatch_ms=round((stop - start) / 1e6),
         wall_ms=round((end - start) / 1e6),
+        interruption_ms=round(interruption / 1e6),
         stage=stage,
         ok=stage == "passed",
     )
@@ -420,6 +449,13 @@ def trial(base, name, tc):
     return row
 
 
+def pause_needed(row):
+    return any(c["input"] is None or c["output"] is None for c in row["calls"]) or any(
+        d.get("failure") in ("MODEL_RATE_LIMITED", "MODEL_PROVIDER_ERROR")
+        for d in row["proofs"]
+    )
+
+
 def run(base, lock):
     tc = toolchain()
     for index, name in enumerate(ORDER):
@@ -427,7 +463,8 @@ def run(base, lock):
             continue
         if index:
             last = base / ORDER[index - 1] / "result.json"
-            time.sleep(max(0, last.stat().st_mtime + 45 - time.time()))
+            delay = 120 if pause_needed(read(last)) else 45
+            time.sleep(max(0, last.stat().st_mtime + delay - time.time()))
         assert (
             tree_hash(base / "port") == lock["fixture"]
             and tree_hash(base / "exam") == lock["exam"]
@@ -445,10 +482,7 @@ def run(base, lock):
             row["quality"],
             flush=True,
         )
-        if any(c["input"] is None or c["output"] is None for c in row["calls"]) or any(
-            d.get("failure") in ("MODEL_RATE_LIMITED", "MODEL_PROVIDER_ERROR")
-            for d in row["proofs"]
-        ):
+        if pause_needed(row):
             raise SystemExit("Check gateway before proceeding. No resubmission.")
 
 

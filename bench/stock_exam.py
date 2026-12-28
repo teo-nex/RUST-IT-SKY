@@ -154,7 +154,7 @@ def grade(project, mods, tc, where):
         return str(e)
 
 
-def quality(mods, tc):
+def quality(mods, tc, *, explain=False):
     # Independent style review after the timer, with no edits to the generated output.
     with tempfile.TemporaryDirectory() as tmp:
         wd = Path(tmp).resolve()
@@ -179,6 +179,7 @@ def quality(mods, tc):
                 cwd=wd,
                 env={"HOME": str(wd), "TMPDIR": str(wd), "PATH": "/usr/bin:/bin"},
                 capture_output=True,
+                check=False,
                 timeout=30,
             )
 
@@ -192,9 +193,18 @@ def quality(mods, tc):
             "--crate-type=lib",
             "--emit=metadata",
             "-Dwarnings",
+            "--error-format=json",
             "lib.rs",
         )
-        return {"fmt": fmt.returncode == 0, "clippy": lint.returncode == 0}
+        result = {"fmt": fmt.returncode == 0, "clippy": lint.returncode == 0}
+        if explain:
+            codes = []
+            for line in lint.stderr.splitlines():
+                record = json.loads(line)
+                if record.get("code"):
+                    codes.append(record["code"]["code"])
+            result["diagnostics"] = sorted(codes)
+        return result
 
 
 def selftest():

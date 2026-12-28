@@ -39,3 +39,17 @@ class Latency(unittest.TestCase):
         self.assertEqual(result["fast_vs_previous"]["fast_wins_time"], 1)
         self.assertEqual(result["fast_vs_previous"]["both_passed"], 1)
         self.assertEqual(result["fast_vs_previous"]["per_accepted_ms_saving_pct"], 0)
+
+    def test_overlap_is_not_removed_twice(self):
+        from latency_score import workload
+
+        trial = {
+            "calls": [
+                {"role": "terra", "start_ms": a, "end_ms": b}
+                for a, b in [(0, 13), (2, 8), (4, 6), (15, 18), (16, 19)]
+            ]
+        }
+        value = workload([trial])
+        self.assertEqual(value["terra_busy_ms"], 17)
+        self.assertEqual(value["terra_interval_ms"], 27)
+        self.assertEqual(value["terra_overlap_ms"], 10)

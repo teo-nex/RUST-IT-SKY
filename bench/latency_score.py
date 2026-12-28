@@ -15,6 +15,26 @@ from paired_score import total as metered_total
 BASE = DATA / "latency"
 
 
+def workload(rows):
+    """Sum worker intervals once per in-flight request, then once per wall clock."""
+    span = busy = 0
+    for row in rows:
+        workers = sorted(
+            (c["start_ms"], c["end_ms"]) for c in row["calls"] if c["role"] == "terra"
+        )
+        end = 0
+        for a, b in workers:
+            assert 0 <= a <= b
+            span += b - a
+            busy += max(0, b - max(a, end))
+            end = max(b, end)
+    return {
+        "terra_interval_ms": span,
+        "terra_busy_ms": busy,
+        "terra_overlap_ms": span - busy,
+    }
+
+
 def total(rows):
     # No guesses about unmetered attempts. Time and failures remain in all totals.
     known = [
@@ -178,6 +198,7 @@ def group(items):
         if not sub:
             continue
         a = result[variant] = total(sub)
+        a.update(workload(sub))
         a["median_ms"] = statistics.median(r["wall_ms"] for r in sub)
         a["parent_ms"] = sum(r["calls"][0]["ms"] for r in sub)
         a["engine_ms"] = sum(r.get("engine_ms", 0) for r in sub)
@@ -294,6 +315,7 @@ def output(records, dest):
                 "engine_ms": r.get("engine_ms"),
                 "local_python": r.get("local_python", 0),
                 "peak_sky": r.get("peak_sky", 0),
+                **workload([r]),
                 **total([r]),
             }
         )

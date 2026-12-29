@@ -12,6 +12,26 @@ from collections import Counter
 from pathlib import Path
 
 
+class PublicRefs:
+    """Assign one opaque reference per local path within a report."""
+
+    def __init__(self):
+        self.ids = {"job": {}, "run": {}}
+
+    def ref(self, kind, value):
+        if not value:
+            return value
+        ids = self.ids[kind]
+        return ids.setdefault(value, f"{kind}-{len(ids) + 1:04d}")
+
+    def redact(self, stats, jobs, calls):
+        for row in stats:
+            row["run"] = self.ref("run", row["run"])
+        for rows in (jobs, calls):
+            for row in rows:
+                row["evidence"] = self.ref("job", row["evidence"])
+
+
 def read(path):
     return json.loads(Path(path).read_bytes())
 
@@ -245,6 +265,7 @@ def main():
         )
     if len({(c["evidence"], c["attempt"]) for c in calls}) != len(calls):
         raise ValueError("duplicate attempts")
+    PublicRefs().redact(stats, jobs, calls)
     args.out.mkdir(exist_ok=True, parents=True)
     (args.out / "runs.json").write_text(json.dumps(stats, indent=2) + "\n")
     for name, rows in [("jobs", jobs), ("attempts", calls)]:

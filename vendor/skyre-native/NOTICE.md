@@ -1,4 +1,4 @@
-Derived from teo-nex/SkyRe, branch feat/pr1-cache-accounting, commit
+Derived from SkyRe by teo-nex, commit
 54496abc375e778cd29f96e252825f07548d8911 (MPL-2.0, see LICENSE).
 The files below retain their original bytes from crates/skyre/src.
 The crate manifest and library root are local integration files.

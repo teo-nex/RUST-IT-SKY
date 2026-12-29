@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -74,9 +75,13 @@ def request(jobs, arm, budget):
 def invoke(payload, record):
     # The helper's text-only mode does not support tools. Use its standard key
     # reader with the gateway Responses endpoint. No keys in artifacts.
-    sys.path.insert(
-        0, str(Path.home() / "Desktop/CanvasFolder /omni-route-harness/scripts")
-    )
+    root = os.environ.get("MRHOME")
+    if not root or not Path(root).is_absolute():
+        raise ValueError("Set MRHOME to the absolute path of the OmniRoute harness")
+    scripts = Path(root) / "scripts"
+    if not (scripts / "omniroute_text.py").is_file():
+        raise FileNotFoundError("Expected omniroute_text.py in MRHOME/scripts")
+    sys.path.insert(0, str(scripts))
     from omniroute_text import gateway_key
 
     if payload["model"] != ROUTE:

@@ -1,7 +1,7 @@
 [
   {
     "label": "baseline",
-    "run": "/Users/nexcore/.local/state/sky-swarm/7b081f213ed75b85b7be5141605b8367770826a6c927188b024902de40cec07b/run-1798375571043800000",
+    "run": "run-0001",
     "ok": true,
     "passed": 8,
     "total": 8,
@@ -32,7 +32,7 @@
   },
   {
     "label": "baseline_verified",
-    "run": "/Users/nexcore/.local/state/sky-swarm/7b081f213ed75b85b7be5141605b8367770826a6c927188b024902de40cec07b/run-1798376140631380000",
+    "run": "run-0002",
     "ok": true,
     "passed": 8,
     "total": 8,
@@ -61,7 +61,7 @@
   },
   {
     "label": "pack2",
-    "run": "/Users/nexcore/.local/state/sky-swarm/d75c74a5fbb58171383e38b311072a4f8be93cbc9a88a7e9d6864d5f7e731d99/run-1798375804601602000",
+    "run": "run-0003",
     "ok": true,
     "passed": 8,
     "total": 8,
@@ -94,7 +94,7 @@
   },
   {
     "label": "full",
-    "run": "/Users/nexcore/.local/state/sky-swarm/08e888698e05b79c5fa41d3cbc939a6b04216becf80bf71f4f1fe691dd4b83fb/run-1798375827572939000",
+    "run": "run-0004",
     "ok": true,
     "passed": 64,
     "total": 64,
@@ -127,7 +127,7 @@
   },
   {
     "label": "optimized",
-    "run": "/Users/nexcore/.local/state/sky-swarm/5398439755c4c6aef7ed4d76eb278e099c62182d7527ffcba77ec6bdf096eaea/run-1798375969714137000",
+    "run": "run-0005",
     "ok": true,
     "passed": 8,
     "total": 8,
@@ -158,7 +158,7 @@
   },
   {
     "label": "extra",
-    "run": "/Users/nexcore/.local/state/sky-swarm/4052fab8a884b7f8c671c383e04a8fac2fa8f641f3dd3e67d3128e831ab12823/run-1798376100788461000",
+    "run": "run-0006",
     "ok": true,
     "passed": 4,
     "total": 4,
@@ -189,7 +189,7 @@
   },
   {
     "label": "negative_control",
-    "run": "/Users/nexcore/.local/state/sky-swarm/5398439755c4c6aef7ed4d76eb278e099c62182d7527ffcba77ec6bdf096eaea/run-1798376139818775000",
+    "run": "run-0007",
     "ok": false,
     "passed": 7,
     "total": 8,
@@ -218,7 +218,7 @@
   },
   {
     "label": "full_cached",
-    "run": "/Users/nexcore/.local/state/sky-swarm/08e888698e05b79c5fa41d3cbc939a6b04216becf80bf71f4f1fe691dd4b83fb/run-1798376143234332000",
+    "run": "run-0008",
     "ok": true,
     "passed": 64,
     "total": 64,
@@ -247,7 +247,7 @@
   },
   {
     "label": "release64",
-    "run": "/Users/nexcore/.local/state/sky-swarm/08e888698e05b79c5fa41d3cbc939a6b04216becf80bf71f4f1fe691dd4b83fb/run-1798376623216672000",
+    "run": "run-0009",
     "ok": true,
     "passed": 64,
     "total": 64,
@@ -276,7 +276,7 @@
   },
   {
     "label": "release4",
-    "run": "/Users/nexcore/.local/state/sky-swarm/4052fab8a884b7f8c671c383e04a8fac2fa8f641f3dd3e67d3128e831ab12823/run-1798376629642792000",
+    "run": "run-0010",
     "ok": true,
     "passed": 4,
     "total": 4,

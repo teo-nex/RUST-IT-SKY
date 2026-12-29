@@ -71,7 +71,7 @@
 python3 apps/todomvc/bench/report.py | cmp - evidence/app/summary.json
 cargo test --manifest-path apps/todomvc/Cargo.toml --release --locked --offline
 cargo run --manifest-path apps/todomvc/Cargo.toml --release --locked --offline -- --demo
-apps/todomvc/package.sh "$HOME/Desktop/Sky Todos local.app"
+apps/todomvc/package.sh "$HOME/Applications/Todos.app"
 ```
 
 Команда упаковки требует новый путь. Для первой сборки с пустым локальным кешем зависимостей нужен cargo fetch с тем же манифестом и lock-файлом.

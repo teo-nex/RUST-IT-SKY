@@ -96,16 +96,18 @@ sky-swarm run --jobs 128 --budget 0
 
 Вызови установленный скилл в новой сессии. Пример для локальной проверки без генерации
 
-> $sky-swarm Проверь ~/Desktop/SkySwarm/examples/tiny в режиме --pack 3 с бюджетом 0. Покажи, какие модули прошли и где лежит библиотека.
+> $sky-swarm Проверь examples/tiny в режиме --pack 3 с бюджетом 0. Покажи, какие модули прошли и где лежит библиотека.
 
 Пример постановки реальной задачи
 
 > $sky-swarm Перенеси публичный модуль из указанного каталога на Rust. Сохрани поведение на граничных данных. Сам составь граф и эталонные тесты. Загружай до 64 потоков полезными задачами. Разрешаю до 64 новых делегирований Terra через Sky. Проверь интеграцию и покажи расходы.
 
-## Быстрый старт на этом Mac
+## Быстрый старт
+
+Выполняй каждый пример из корня репозитория.
 
 ```sh
-cd ~/Desktop/SkySwarm/examples/tiny
+cd examples/tiny
 ~/.local/bin/sky-swarm plan --pack 3
 ~/.local/bin/sky-swarm run --jobs 64 --pack 3 --budget 0
 ~/.local/bin/sky-swarm status
@@ -169,7 +171,6 @@ sky-swarm assemble RUN_DIR ADAPTER.json NEW_DIR
 Извлекай только выбранную функцию из разрешённого локального артефакта. Команды возвращают JSON и не исполняют анализируемый объект. Сохраняй результат в новый файл вне анализируемого дерева.
 
 ```sh
-cd ~/Desktop/SkySwarm
 work=$(mktemp -d)
 cc -O1 -o "$work/scale" examples/native/scale.c
 sky-swarm reverse native "$work/scale" scale > "$work/scale.json"

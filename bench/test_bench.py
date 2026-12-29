@@ -72,6 +72,17 @@ class Bench(unittest.TestCase):
                 (b / "holdout/evaluate.rs").read_text(),
             )
 
+    def test_public_refs(self):
+        stats = [{"run": "/local/study"}]
+        jobs = [{"run": "live", "evidence": p} for p in
+                ("/local/one/job", "/local/two/job", None)]
+        calls = [{"evidence": "/local/two/job", "attempt": 1}]
+        report.PublicRefs().redact(stats, jobs, calls)
+        self.assertEqual(stats, [{"run": "run-0001"}])
+        self.assertEqual([j["evidence"] for j in jobs], ["job-0001", "job-0002", None])
+        self.assertEqual(calls, [{"evidence": "job-0002", "attempt": 1}])
+        self.assertEqual(jobs[0]["run"], "live")
+
     def test_peak(self):
         self.assertEqual(report.concurrency([(0, 2), (2, 5), (5, 5)]), (1, 5))
         self.assertEqual(report.concurrency([(0, 6), (1, 2), (3, 5)]), (2, 3))

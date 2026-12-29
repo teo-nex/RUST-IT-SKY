@@ -25,6 +25,25 @@ fn save_receipt(path: &Path, r: &Value) -> Result<()> {
 fn read(path: &Path) -> Result<Value> {
     Ok(serde_json::from_slice(&fs::read(path)?)?)
 }
+// A different order of tool results breaks the provider prefix after turn one.
+// Only name public inputs already in scope. Inline tasks skip the read turn.
+fn ordered_task(goal: &str, paths: &[&String]) -> Option<String> {
+    let names = paths
+        .iter()
+        .map(|p| p.as_str())
+        .collect::<Vec<_>>()
+        .join(", ");
+    let order = format!(
+        "First turn: read once per path, path only, in one batch in this exact order: {names}. No prose. "
+    );
+    let task = format!("{order}{goal}");
+    (task.len() <= 1000).then_some(task)
+}
+
+fn recorded(dir: &Path) -> bool {
+    dir.join("sent").exists() || dir.join("receipt.json").exists()
+}
+
 #[derive(Default)]
 pub struct Lane {
     session: Option<Session>,
@@ -182,7 +201,8 @@ impl Engine<'_> {
         };
         // Preserve old receipts, including in-flight requests. Never pay just for a prompt upgrade.
         let mut key = fingerprint(&req)?;
-        if !self.state.join(&key).join("sent").exists() {
+        if !recorded(&self.state.join(&key)) {
+            let mut inlined = false;
             let brief = "Idiomatic Rust 2021 std. Preserve Unicode, signed division, empty inputs and overflow semantics. No I/O, unsafe or tests. Batch code_change then code_verify in one turn if possible.";
             let mut goal = format!("{brief} Read all required inputs together. ");
             for id in ids {
@@ -206,6 +226,7 @@ impl Engine<'_> {
                 );
                 if inline.len() <= 900 && src.is_ascii() && !src.contains(char::from(0)) {
                     goal = inline;
+                    inlined = true;
                 }
             }
             if use_api {
@@ -233,6 +254,7 @@ impl Engine<'_> {
                     && inline.len() <= 980
                     && inline.is_ascii()
                 {
+                    inlined = true;
                     inline
                 } else {
                     format!(
@@ -251,6 +273,20 @@ impl Engine<'_> {
                 req["task"] = json!(goal);
             }
             key = fingerprint(&req)?;
+            // Keep the 0.6.1 key for completed and in-flight work, too.
+            if !inlined && !recorded(&self.state.join(&key)) {
+                let mut paths = read.clone();
+                paths.extend(
+                    private
+                        .iter()
+                        .filter(|p| *p == "lib.rs" || p.starts_with("accept_")),
+                );
+                let goal = req["task"].as_str().context("missing task")?;
+                if let Some(ordered) = ordered_task(goal, &paths) {
+                    req["task"] = json!(ordered);
+                    key = fingerprint(&req)?;
+                }
+            }
         }
         let dir = self.state.join(&key);
         let project = dir.join("project");
@@ -586,4 +622,25 @@ fn sky6_compact_and_recovered_deliveries_must_match_evidence() {
     validate_delivery(&recovered, &record, &id).unwrap();
     recovered["final"]["result"]["checks"][0]["passed"] = json!(false);
     assert!(validate_delivery(&recovered, &record, &id).is_err());
+}
+
+#[test]
+fn ordered_prompt_preserves_the_contract_and_respects_the_byte_limit() {
+    let files = ["source0.txt", "source1.txt", "lib.rs", "accept_a.rs"].map(String::from);
+    let paths = files.iter().collect::<Vec<_>>();
+    let task = ordered_task("make a.rs", &paths).unwrap();
+    assert!(task.contains("source0.txt, source1.txt, lib.rs, accept_a.rs"));
+    assert!(task.ends_with("make a.rs"));
+    assert!(ordered_task(&"я".repeat(490), &paths).is_none());
+}
+
+#[test]
+fn prior_prompts_with_inflight_or_completed_work_are_retained() {
+    let t = tempfile::tempdir().unwrap();
+    assert!(!recorded(t.path()));
+    for marker in ["sent", "receipt.json"] {
+        let dir = tempfile::tempdir_in(t.path()).unwrap();
+        fs::write(dir.path().join(marker), "{}").unwrap();
+        assert!(recorded(dir.path()));
+    }
 }

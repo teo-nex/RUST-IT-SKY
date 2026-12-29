@@ -14,6 +14,21 @@
 
 The build uses macOS Seatbelt and the stable toolchain under `~/.rustup/toolchains`. Linux, Windows and nonstandard toolchain layouts have not been tested. The offline example uses the Command Line Tools Python interpreter to parse two small functions as data. It does not import the input files.
 
+## Release archives
+
+Download the macOS 13+ archive matching your CPU and `SHA256SUMS` from the [v0.6.2 release](https://github.com/teo-nex/RUST-IT-SKY/releases/tag/v0.6.2). Choose `arm64` for Apple silicon or `x86_64` for Intel. The Intel build is experimental. Both require the matching native stable Rust toolchain for checks. These binaries have no Developer ID signature or notarization. Build from the tagged source if your Mac requires it.
+
+For Apple silicon, run the following in the download directory. For Intel, replace `arm64` with `x86_64`. Stop if verification fails.
+
+```sh
+name=rust-it-sky-0.6.2-macos-arm64
+grep "  $name.tar.gz$" SHA256SUMS | shasum -a 256 -c - &&
+  tar -xzf "$name.tar.gz" && cd "$name" &&
+  (cd examples/offline && ../../bin/sky-swarm plan)
+```
+
+From inside the unpacked folder, use `python3 scripts/connect.py --prebuilt` to install for Codex. The same profile changes described below apply.
+
 ## Install for Codex
 
 From the checkout root, review and run [the installer](../scripts/connect.py).
@@ -42,6 +57,12 @@ Build with `cargo +stable build --release --locked`. Use the absolute path to th
 ```
 
 Call `swarm_plan` with `{"project":"/absolute/path/to/examples/offline","pack":1}`. Expect two modules. For the local port, pass the same project to `swarm_run` with `{"jobs":2,"pack":1,"budget":0,"python":"auto"}` in the same object.
+
+## Cache and usage
+
+New non-inline jobs request one ordered batch of reads when it fits the Sky task limit. A stable prefix can improve provider reuse across similar requests. Provider retention and hit rates vary. Existing Sky 6 receipts still take precedence, including pending requests. Replaying a project revalidates the candidate and tests. Changing the inputs, attempt or Sky version changes the key.
+
+`cache_hits` counts locally reused batches that passed. The two `meter.provider_cached_input_fraction_min` and `_max` values bound the share of **new** provider input tokens served from cache. Missing cache counters contribute zero to the lower bound and their full input to the upper bound. See `cache_counter_missing_calls` and `cache_counter_missing_input_tokens`. Without usable totals the fractions are null. The cost estimate assumes zero hits on missing counters.
 
 ## Your first model-backed port
 

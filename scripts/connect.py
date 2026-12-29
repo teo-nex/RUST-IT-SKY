@@ -1,5 +1,6 @@
 """Install the local release and skill, adding only our own Codex stdio server."""
 
+import argparse
 import json
 import os
 import shutil
@@ -21,6 +22,9 @@ def install(source, dest):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prebuilt", action="store_true", help="use bin/sky-swarm from a verified release archive")
+    args = parser.parse_args()
     home = Path.home()
     profile = Path(os.environ.get("CODEX_HOME", home / ".codex")).resolve()
     exe = home / ".local/bin/sky-swarm"
@@ -41,8 +45,14 @@ tool_timeout_sec = 1200.0
 """.encode()
     if server is None:
         tomllib.loads((before + block).decode())
-    subprocess.run(["cargo", "build", "--release", "--locked"], cwd=ROOT, check=True)
-    install(ROOT / "target/release/sky-swarm", exe)
+    if args.prebuilt:
+        binary = ROOT / "bin/sky-swarm"
+        if not binary.is_file() or binary.is_symlink() or not os.access(binary, os.X_OK):
+            raise SystemExit("Missing executable bin/sky-swarm. Check the release archive.")
+    else:
+        subprocess.run(["cargo", "build", "--release", "--locked"], cwd=ROOT, check=True)
+        binary = ROOT / "target/release/sky-swarm"
+    install(binary, exe)
     for name in ("SKILL.md", "agents/openai.yaml"):
         install(ROOT / "skill/sky-swarm" / name, profile / "skills/sky-swarm" / name)
     if server is None:

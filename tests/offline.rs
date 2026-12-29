@@ -24,3 +24,34 @@ fn first_run_needs_no_sky_and_cannot_spend() {
     assert_eq!(summary["meter"]["attempts"], 0);
     assert!(!run("1").status.success());
 }
+
+#[test]
+fn probe_rejects_selected_sky_before_launching_it() {
+    use std::fs;
+
+    let home = tempfile::tempdir().unwrap();
+    let current = home.path().join(".codex/sky/current");
+    fs::create_dir_all(&current).unwrap();
+    let canonical_current = current.canonicalize().unwrap();
+    let selected = serde_json::json!({
+        "version": "0.1.0-beta.5.0.10",
+        "prefix": canonical_current,
+    });
+    fs::write(
+        current.parent().unwrap().join("selected.json"),
+        serde_json::to_vec(&selected).unwrap(),
+    )
+    .unwrap();
+
+    let output = Command::new(env!("CARGO_BIN_EXE_sky-swarm"))
+        .env("HOME", home.path())
+        .args(["probe", "--jobs", "1"])
+        .output()
+        .unwrap();
+    assert!(!output.status.success(), "{output:?}");
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        stderr.contains("0.1.0-beta.6.0.0"),
+        "guard must report the required version, got: {stderr}"
+    );
+}

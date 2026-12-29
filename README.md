@@ -47,6 +47,6 @@ For a larger port, start with the [three-module example](examples/tiny/swarm.jso
 | Stage verified modules with an application adapter | `swarm_assemble` |
 | Check local Sky session capacity without generation | `swarm_probe` |
 
-**0.6.0 preview.** Up to 128 local slots. Live workers need Sky configured for `codex/gpt-6.1-terra` through OmniRoute. Only send approved files and tests. The local Python translator supports a small subset of single-return functions. See [requirements and limits](docs/SETUP.md).
+**0.6.1 preview.** Up to 128 local slots. Live workers need Sky 6.0.0 configured for `codex/gpt-6.1-terra` through OmniRoute. Only send approved files and tests. The local Python translator supports a small subset of single-return functions. See [requirements and limits](docs/SETUP.md).
 
 [Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MPL-2.0](LICENSE) · [Credits and artwork](NOTICE.md)

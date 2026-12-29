@@ -8,7 +8,7 @@
 | --- | --- |
 | Build, plan and run the offline example | macOS on Apple silicon, Command Line Tools at `/Library/Developer/CommandLineTools`, rustup stable with Clippy and rustfmt. Tested with Rust 1.101.0. |
 | Codex installer | Python 3.11+, Cargo, Codex with stdio MCP. Start with a checkout and the default Cargo target directory. |
-| New model delegations | A local [Sky](https://github.com/teo-nex/Sky) installation supporting session projects. Tested with 0.1.0-beta.5.0.10, a local OmniRoute launcher and the `codex/gpt-6.1-terra` grant. |
+| New model delegations | [Sky 6.0.0](https://github.com/teo-nex/Sky/releases/tag/v0.1.0-beta.6.0.0) (`0.1.0-beta.6.0.0`) with session projects, a local OmniRoute launcher and a `codex/gpt-6.1-terra` grant. |
 | JavaScript inventory and slicing | An optional REA installation at `~/.local/bin/rea` providing `analyze-javascript-application`. Tested with 6.7.0. |
 | Replay the published outputs | Python 3.11+, macOS with rustup stable and Node 22.22.3 or compatible. |
 
@@ -45,9 +45,9 @@ Call `swarm_plan` with `{"project":"/absolute/path/to/examples/offline","pack":1
 
 ## Your first model-backed port
 
-The Sky launcher owns gateway authentication. Install Sky separately. The engine checks `~/.codex/sky/current` against `~/.codex/sky/selected.json`. It starts `~/.local/bin/sky` with an explicit Terra grant. It does not set up the gateway, install Sky or change your primary model. If your provider does not grant that route, use the local example. Do not paste tokens into a task, manifest or MCP configuration.
+The Sky launcher owns gateway authentication. Install Sky separately. The engine uses Sky 6.0.0 session projects and checks `~/.codex/sky/current` against `~/.codex/sky/selected.json`. It starts `~/.local/bin/sky` with an existing explicit Terra 6.1 grant (`codex/gpt-6.1-terra`) via OmniRoute. It does not set up OmniRoute, create that grant, install Sky or change your primary model. If your provider does not grant that route, use the local example. Do not paste tokens into a task, manifest or MCP configuration.
 
-From the checkout root, check connectivity without generating code.
+From the checkout root, check connectivity without generating code. The probe reports the detected `sky` and `model` after checking the MCP version, delegation and recovery tools. It does not test provider availability.
 
 ```sh
 ./target/release/sky-swarm probe --jobs 1
@@ -55,7 +55,14 @@ cd examples/tiny
 ../../target/release/sky-swarm plan
 ```
 
-This queue has two independent functions and one consumer. An empty cache and a zero budget cannot finish this mixed example. The following command allows up to three **new delegations**, chargeable under your provider's terms. Only run it if the selected inputs and the budget are approved.
+This queue has two independent functions and one consumer. An empty cache and a zero budget cannot finish this mixed example. The old Sky 5 cache is separate and is not reused by Sky 6.0.0. Start with a zero budget to prevent new delegations. Expect a nonzero exit on a cold cache.
+
+```sh
+../../target/release/sky-swarm run --jobs 2 --budget 0 --deps full
+../../target/release/sky-swarm status
+```
+
+The following command allows up to three **new delegations**, chargeable under your provider's terms. Only run it if the selected inputs and the budget are approved.
 
 ```sh
 ../../target/release/sky-swarm run --jobs 2 --budget 3 --deps full

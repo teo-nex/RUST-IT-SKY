@@ -9,6 +9,7 @@ use std::{
     time::{Duration, Instant},
 };
 
+pub const VERSION: &str = "0.1.0-beta.6.0.0";
 pub const MODEL: &str = "codex/gpt-6.1-terra";
 // The Python launcher is considerably heavier than the long-lived MCP pipe.
 static LAUNCH: crate::gate::Gate = crate::gate::Gate::new(12);
@@ -58,10 +59,41 @@ pub fn installation() -> Result<(PathBuf, String)> {
         pin["prefix"] == base.to_str().context("Sky path")?,
         "Sky prefix mismatch"
     );
-    Ok((
-        base,
-        pin["version"].as_str().context("Sky version")?.to_owned(),
-    ))
+    ensure!(
+        pin["version"] == VERSION,
+        "Expected Sky {VERSION}, selected {}. Check ~/.codex/sky/current and selected.json",
+        pin["version"]
+    );
+    Ok((base, VERSION.to_owned()))
+}
+fn check_tools(tools: &[Value]) -> Result<()> {
+    for name in ["sky_delegate", "sky_status", "sky_result"] {
+        let tool = tools
+            .iter()
+            .find(|t| t["name"] == name)
+            .with_context(|| format!("Sky {VERSION} missing {name}"))?;
+        let props = &tool["inputSchema"]["properties"];
+        for key in ["project", "request_id"] {
+            ensure!(props.get(key).is_some(), "{name} missing {key}");
+        }
+        if name == "sky_delegate" {
+            ensure!(
+                props["model"]["enum"] == json!([MODEL]),
+                "Terra grant unavailable"
+            );
+            for key in [
+                "task",
+                "read",
+                "check_inputs",
+                "create",
+                "checks",
+                "max_context_bytes",
+            ] {
+                ensure!(props.get(key).is_some(), "{name} missing {key}");
+            }
+        }
+    }
+    Ok(())
 }
 impl Session {
     pub fn open() -> Result<Self> {
@@ -85,8 +117,11 @@ impl Session {
         };
         let r=s.rpc("initialize",json!({"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"sky-swarm","version":env!("CARGO_PKG_VERSION")}}))?;
         ensure!(
-            r["serverInfo"]["version"] == s.version,
-            "Sky version changed"
+            r["serverInfo"]["name"] == "sky"
+                && r["serverInfo"]["version"] == s.version
+                && r["protocolVersion"] == "2025-03-26",
+            "expected Sky {VERSION} with MCP 2025-03-26, got {}",
+            r["serverInfo"]
         );
         writeln!(
             s.child.stdin.as_mut().unwrap(),
@@ -95,11 +130,7 @@ impl Session {
         )?;
         let r = s.rpc("tools/list", json!({}))?;
         let tools = r["tools"].as_array().context("Sky tools")?;
-        ensure!(
-            tools.iter().any(|t| t["name"] == "sky_delegate"
-                && t["inputSchema"]["properties"]["model"]["enum"] == json!([MODEL])),
-            "Terra grant unavailable"
-        );
+        check_tools(tools)?;
         Ok(s)
     }
     fn rpc(&mut self, method: &str, params: Value) -> Result<Value> {
@@ -162,4 +193,29 @@ impl Session {
         self.rpc("ping", json!({}))?;
         Ok(())
     }
+}
+
+#[test]
+fn sky6_requires_session_scope_and_recovery_tools() {
+    let mut tools = vec![];
+    for name in ["sky_delegate", "sky_status", "sky_result"] {
+        tools
+            .push(json!({"name":name,"inputSchema":{"properties":{"project":{},"request_id":{}}}}));
+    }
+    let props = &mut tools[0]["inputSchema"]["properties"];
+    props["model"] = json!({"enum":[MODEL]});
+    for field in [
+        "task",
+        "read",
+        "check_inputs",
+        "create",
+        "checks",
+        "max_context_bytes",
+    ] {
+        props[field] = json!({});
+    }
+    check_tools(&tools).unwrap();
+    assert!(check_tools(&tools[..2]).is_err());
+    tools[1]["inputSchema"]["properties"] = json!({"request_id":{}});
+    assert!(check_tools(&tools).is_err());
 }

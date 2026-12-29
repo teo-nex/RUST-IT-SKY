@@ -31,7 +31,7 @@ pub struct Lane {
     used: usize,
 }
 impl Lane {
-    fn call(&mut self, tool: &str, args: &Value) -> Result<Value> {
+    fn ready(&mut self) -> Result<()> {
         if self.used >= 64 {
             self.session = None;
             self.used = 0;
@@ -39,6 +39,10 @@ impl Lane {
         if self.session.is_none() {
             self.session = Some(Session::open()?)
         }
+        Ok(())
+    }
+    fn call(&mut self, tool: &str, args: &Value) -> Result<Value> {
+        self.ready()?;
         self.used += 1;
         let reply = self.session.as_mut().unwrap().call(tool, args);
         if reply.is_err() {
@@ -324,6 +328,8 @@ impl Engine<'_> {
                     (n < self.budget).then_some(n + 1)
                 })
                 .map_err(|_| anyhow::anyhow!("new delegation budget exhausted"))?;
+            // A failed Sky handshake has no request to recover.
+            lane.ready()?;
             fs::create_dir_all(&project)?;
             check::write(&project, &inputs)?;
             fs::write(dir.join("request.json"), req.to_string())?;
@@ -451,8 +457,12 @@ impl Engine<'_> {
             }
             bail!("Sky {} {}", fin["state"], result["error"])
         }
+        validate_delivery(r, &fin, &req["request_id"])?;
         ensure!(
             result["model"] == sky::MODEL
+                && result["model_source"] == "override"
+                && result["model_provider"] == "gateway"
+                && result["checks_scope"] == "verified_candidate"
                 && result["version"] == self.version
                 && result["ok"] == true
                 && result["applied"] == false
@@ -469,7 +479,14 @@ impl Engine<'_> {
         let workspace =
             Path::new(result["candidate"].as_str().context("candidate")?).canonicalize()?;
         ensure!(
-            workspace.starts_with(&runs) && workspace.ends_with("state/prepared/workspace"),
+            workspace.starts_with(&runs)
+                && workspace
+                    == Path::new(
+                        result["artifacts"]
+                            .as_str()
+                            .context("missing Sky artifacts")?
+                    )
+                    .join("state/prepared/workspace"),
             "invalid candidate"
         );
         let bytes = fs::read(
@@ -487,7 +504,9 @@ impl Engine<'_> {
         let proof: Value = serde_json::from_slice(&bytes)?;
         let hashes = proof["files"].as_object().context("file hashes")?;
         ensure!(
-            proof["revision"] == result["candidate_revision"]
+            proof["receipt_version"] == 2
+                && proof["revision"].is_string()
+                && proof["revision"] == result["candidate_revision"]
                 && hashes.len() == inputs.len() + ids.len()
                 && fs::read_dir(&workspace)?.count() == hashes.len(),
             "scope mismatch"
@@ -517,6 +536,54 @@ impl Engine<'_> {
         Ok(modules)
     }
 }
+// Sky 6 returns a summary for sky_delegate and a nested final for sky_result.
+// In both cases bind the MCP delivery to the same on-disk verification.
+fn validate_delivery(reply: &Value, record: &Value, id: &Value) -> Result<()> {
+    ensure!(
+        reply["request_id"] == *id && reply["state"] == "SUCCEEDED",
+        "Sky delivery identity or state mismatch"
+    );
+    if let Some(full) = reply.get("final") {
+        ensure!(full == record, "Sky recovery record mismatch");
+    } else {
+        for field in [
+            "run_id",
+            "candidate",
+            "candidate_revision",
+            "candidate_receipt_sha256",
+            "checks",
+            "model",
+        ] {
+            ensure!(
+                !reply[field].is_null() && reply[field] == record["result"][field],
+                "Sky delivery mismatch: {field}"
+            );
+        }
+    }
+    Ok(())
+}
 fn read_receipt(path: &Path) -> Result<Value> {
     read(path).context("damaged receipt; inspect Sky evidence")
+}
+
+#[test]
+fn sky6_compact_and_recovered_deliveries_must_match_evidence() {
+    let result = json!({
+        "run_id":"run-test","candidate":"workspace","candidate_revision":"revision",
+        "candidate_receipt_sha256":"digest","checks":[{"passed":true}],"model":sky::MODEL
+    });
+    let record = json!({"state":"SUCCEEDED","result":result});
+    let id = json!("ss_test");
+    let mut compact = result.clone();
+    compact["request_id"] = id.clone();
+    compact["state"] = json!("SUCCEEDED");
+    validate_delivery(&compact, &record, &id).unwrap();
+    assert!(validate_delivery(&compact, &record, &json!("other")).is_err());
+    compact["candidate_receipt_sha256"] = json!("stale");
+    assert!(validate_delivery(&compact, &record, &id).is_err());
+
+    let mut recovered = json!({"request_id":id,"state":"SUCCEEDED","final":record});
+    validate_delivery(&recovered, &record, &id).unwrap();
+    recovered["final"]["result"]["checks"][0]["passed"] = json!(false);
+    assert!(validate_delivery(&recovered, &record, &id).is_err());
 }

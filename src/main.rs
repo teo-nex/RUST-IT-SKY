@@ -65,7 +65,7 @@ fn probe(count: usize) -> Result<()> {
     })?;
     println!(
         "{}",
-        json!({"simultaneous_mcp":count,"model_calls":0,"elapsed_ms":t.elapsed().as_millis()})
+        json!({"sky":sky::VERSION,"model":sky::MODEL,"simultaneous_mcp":count,"model_calls":0,"elapsed_ms":t.elapsed().as_millis()})
     );
     Ok(())
 }
@@ -168,7 +168,7 @@ fn main() -> Result<()> {
     if cmd == "plan" {
         println!(
             "{}",
-            json!({"model":sky::MODEL,"modules":plan.jobs.len(),"holdout_modules":plan.holdout.len(),"widest_layer":plan.width,"max_new_delegations":batches.len(),"parallel_ready":interface::declarations(&plan, &batches).is_ok(),"parallel_default_jobs":PARALLEL_JOBS,"selected_bytes":plan.inputs.values().flat_map(|f|f.values()).map(String::len).sum::<usize>()})
+            json!({"required_sky":sky::VERSION,"model":sky::MODEL,"modules":plan.jobs.len(),"holdout_modules":plan.holdout.len(),"widest_layer":plan.width,"max_new_delegations":batches.len(),"parallel_ready":interface::declarations(&plan, &batches).is_ok(),"parallel_default_jobs":PARALLEL_JOBS,"selected_bytes":plan.inputs.values().flat_map(|f|f.values()).map(String::len).sum::<usize>()})
         );
         return Ok(());
     }

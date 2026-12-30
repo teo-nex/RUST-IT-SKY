@@ -16,7 +16,7 @@ The build uses macOS Seatbelt and the stable toolchain under `~/.rustup/toolchai
 
 ## Release archives
 
-Download the macOS 13+ archive matching your CPU and `SHA256SUMS` from the [v0.6.2 release](https://github.com/teo-nex/RUST-IT-SKY/releases/tag/v0.6.2). Choose `arm64` for Apple silicon or `x86_64` for Intel. The Intel build is experimental. Both require the matching native stable Rust toolchain for checks. These binaries have no Developer ID signature or notarization. Build from the tagged source if your Mac requires it.
+Download the macOS 13+ archive matching your CPU and `SHA256SUMS` from the [v0.6.2 release](https://github.com/teo-nex/RUST-IT-SKY/releases/tag/v0.6.2). Choose `arm64` for Apple silicon or `x86_64` for Intel. The Intel build is experimental. Checks use the native stable Rust toolchain of the host, including when the Intel CLI runs under Rosetta on Apple silicon. These binaries have no Developer ID signature or notarization. Build from the tagged source if your Mac requires it.
 
 For Apple silicon, run the following in the download directory. For Intel, replace `arm64` with `x86_64`. Stop if verification fails.
 

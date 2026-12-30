@@ -76,13 +76,13 @@ fn toolchain() -> Result<std::path::PathBuf> {
     Ok(Path::new(&env::var_os("HOME").context("HOME")?)
         .join(format!(
             ".rustup/toolchains/stable-{}-apple-darwin",
-            env::consts::ARCH
+            host_arch()
         ))
         .canonicalize()?)
 }
 fn tool(dir: &Path, bin: &str) -> Result<Command> {
     let tc = toolchain()?;
-    let mut cmd = Command::new("/usr/bin/sandbox-exec");
+    let mut cmd = sandbox();
     cmd.args([
         "-D",
         &format!("TC={}", tc.display()),
@@ -305,7 +305,7 @@ fn compile(files: &Files, tests: Option<&[String]>) -> Result<()> {
     ]);
     bounded(&mut build, &dir, 60).context("rustc")?;
     let Some(tests) = tests else { return Ok(()) };
-    let mut run = Command::new("/usr/bin/sandbox-exec");
+    let mut run = sandbox();
     run.args(["-D", &format!("BIN={}", exe.display()), "-p", TEST])
         .arg(exe)
         .args(["--test-threads=1", "--include-ignored"]);
@@ -342,7 +342,7 @@ pub(crate) fn python_leaves(input: &serde_json::Value) -> Result<Files> {
     let dir = tmp.path().canonicalize()?;
     fs::write(dir.join("parse.py"), include_str!("leaf.py"))?;
     fs::write(dir.join("sources.json"), serde_json::to_vec(input)?)?;
-    let mut cmd = Command::new("/usr/bin/sandbox-exec");
+    let mut cmd = sandbox();
     cmd.args([
         "-D",
         &format!("TC={}", dir.display()),
@@ -358,4 +358,33 @@ pub(crate) fn python_leaves(input: &serde_json::Value) -> Result<Files> {
     ]);
     let text = bounded(&mut cmd, &dir, 8)?;
     Ok(serde_json::from_str(&text)?)
+}
+
+// A translated Intel process on Apple silicon must use the native toolchain.
+// Keep Rosetta and its translation service outside the build and test profiles.
+fn host_arch() -> &'static str {
+    #[cfg(target_arch = "x86_64")]
+    {
+        static TRANSLATED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        if *TRANSLATED.get_or_init(|| {
+            Command::new("/usr/sbin/sysctl")
+                .args(["-n", "sysctl.proc_translated"])
+                .env_clear()
+                .output()
+                .is_ok_and(|r| r.status.success() && r.stdout == b"1\n")
+        }) {
+            return "aarch64";
+        }
+    }
+    env::consts::ARCH
+}
+
+fn sandbox() -> Command {
+    #[cfg(target_arch = "x86_64")]
+    if host_arch() == "aarch64" {
+        let mut cmd = Command::new("/usr/bin/arch");
+        cmd.args(["-arm64", "/usr/bin/sandbox-exec"]);
+        return cmd;
+    }
+    Command::new("/usr/bin/sandbox-exec")
 }
